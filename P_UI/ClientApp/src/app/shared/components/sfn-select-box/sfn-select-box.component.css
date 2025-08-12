@@ -1,0 +1,12 @@
+.sfn-select-wrapper {
+  width: 100%;
+  max-width: 350px;
+  margin: 8px 0;
+}
+
+.sfn-select {
+  width: 100%;
+  font-family: "IRANSans", "Tahoma", sans-serif;
+  font-size: 14px;
+  direction: rtl;
+}

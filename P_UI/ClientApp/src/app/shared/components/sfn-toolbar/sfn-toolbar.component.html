@@ -1,0 +1,9 @@
+<div class="toolbar">
+  <button *ngFor="let tool of toolbars"
+          (click)="tool.onClick()"
+          class="toolbar-btn"
+          nz-tooltip
+          [nzTooltipTitle]="tool.title">
+    <i [ngClass]="tool.icon" [ngStyle]="{'color': tool.iconColor }"></i>
+  </button>
+</div>

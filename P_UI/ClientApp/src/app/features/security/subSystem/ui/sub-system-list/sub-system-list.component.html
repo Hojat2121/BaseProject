@@ -1,0 +1,12 @@
+<div class="sfn-entity-list">
+  <sfn-toolbar [toolbars]="toolbars"></sfn-toolbar>
+  <sfn-search-box [(searchValue)]="searchValue"></sfn-search-box>
+
+  <sfn-data-grid *ngIf="apiUrl"
+                 [filterModel]="filterModel"
+                 [columns]="columns"
+                 (rowSelected)="onRowSelected($event)"
+                 [apiUrl]="apiUrl">
+  </sfn-data-grid>
+</div>
+

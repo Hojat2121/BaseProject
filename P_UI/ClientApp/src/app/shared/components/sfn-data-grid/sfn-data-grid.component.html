@@ -1,0 +1,11 @@
+<ag-grid-angular style="width: 100%;"
+                 [ngClass]="theme === 'dark' ? 'ag-theme-alpine-dark' : 'ag-theme-alpine'"
+                 [enableRtl]="true"
+                 [rowData]="rowData"
+                 [columnDefs]="columns"
+                 [defaultColDef]="defaultColDef"
+                 rowSelection="single"
+                 (selectionChanged)="onRowSelected($event)"
+                 class="sfn-data-grid"
+                 >
+</ag-grid-angular>

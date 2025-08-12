@@ -1,0 +1,16 @@
+<nz-tabs [(nzSelectedIndex)]="selectedIndex" nzType="editable-card" (nzClose)="closeTab($event)">
+
+  <!-- تب پیش فرض برای بستن همه تب‌ها -->
+  <nz-tab *ngIf="tabs.length > 0" nzTitle="بستن تب‌ها" [nzClosable]="false">
+    <button nz-button nzType="primary" class="close-all-button" (click)="closeAllTabs()">
+      بستن همه تب‌ها
+    </button>
+  </nz-tab>
+
+  <!-- تب‌های داینامیک -->
+  <nz-tab *ngFor="let tab of tabs; let i = index" nzClosable [nzTitle]="tab.title">
+    <ng-container *ngComponentOutlet="tab.component;
+                      inputs: { mainModel: tab.mainModel ?? {} }">
+    </ng-container>
+  </nz-tab>
+</nz-tabs>

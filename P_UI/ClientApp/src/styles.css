@@ -1,0 +1,176 @@
+/* You can add global styles to this file, and also import other style files */
+@import "../node_modules/ag-grid-community/styles/ag-grid.css";
+@import "../node_modules/ag-grid-community/styles/ag-theme-alpine.css";
+
+.ti {
+  font-size: 18px;
+}
+
+
+.main-div-them.dark .ant-tabs {
+  background-color: #1f1f1f;
+  color: #ffffff;
+}
+
+.main-div-them.dark .ant-tabs-nav {
+  background-color: #2a2a2a;
+}
+
+.main-div-them.dark .ant-tabs-tab, .main-div-them.dark .ant-tabs-nav-add {
+  color: #cccccc !important;
+  background-color: #2a2a2a !important;
+  border-bottom: 1px solid #d7d7d7 !important; /* خط سفید زیر تب‌های غیرفعال */
+  transition: background-color 0.3s, color 0.3s !important;
+  cursor: pointer !important;
+}
+
+.main-div-them.dark .ant-tabs-tab-remove {
+  color: #cccccc !important;
+}
+
+
+
+
+.main-div-them.dark .ant-tabs-tab:hover {
+  color: #ffffff;
+  background-color: #333333;
+}
+
+.main-div-them.dark .ant-tabs-tab-active {
+  color: #ffffff;
+  background-color: #444444;
+  font-weight: bold;
+  border-bottom: 2px solid #1890ff !important; /* خط رنگی زیر تب فعال */
+}
+
+.main-div-them.dark .ant-tabs-ink-bar {
+  background-color: #1890ff;
+}
+
+.main-div-them.dark .ant-tabs-content-holder {
+  background-color: #2a2a2a;
+  border-top: 1px solid #444444;
+}
+
+.main-div-them .ant-tabs-tabpane {
+  padding: 16px;
+}
+
+.ant-tabs-bottom > .ant-tabs-nav,
+.ant-tabs-bottom > div > .ant-tabs-nav,
+.ant-tabs-top > .ant-tabs-nav,
+.ant-tabs-top > div > .ant-tabs-nav {
+  margin-bottom: 0 !important;
+}
+
+
+
+.main-div-them.dark .ant-tabs-tabpane {
+  color: #e0e0e0;
+}
+
+.main-div-them.dark
+.ant-tabs-bottom > .ant-tabs-nav,
+.main-div-them.dark
+.ant-tabs-bottom > div > .ant-tabs-nav,
+.main-div-them.dark
+.ant-tabs-top > .ant-tabs-nav,
+.main-div-them.dark
+.ant-tabs-top > div > .ant-tabs-nav {
+  margin-bottom: 0px; /* یا 0 */
+  border-bottom: 1px solid #fff; /* اگر میخوای خط سفید باشه */
+}
+
+
+.main-div-them.dark nz-content {
+  background-color: #1f1f1f !important; /* پس‌زمینه تیره */
+  color: #e0e0e0; /* رنگ متن روشن */
+}
+
+.main-div-them.dark user-info-box {
+  background-color: #1f1f1f !important; /* پس‌زمینه تیره */
+  color: #e0e0e0; /* رنگ متن روشن */
+}
+
+
+
+.main-div-them.dark nz-sider {
+  background-color: #141414 !important; /* رنگ پس‌زمینه تیره */
+  color: #e0e0e0; /* رنگ متن روشن */
+}
+
+  .main-div-them.dark nz-sider div,
+  .main-div-them.dark nz-sider ul {
+    background-color: transparent !important; /* اجزای داخلی هم تیره باشند */
+  }
+
+/* حذف خطوط افقی */
+.ag-theme-alpine .ag-cell {
+  border-bottom: none !important;
+}
+
+.ag-theme-alpine-dark .ag-cell {
+  border-bottom: none !important;
+}
+
+/* خطوط عمودی بین ستون‌ها (مثل قبل) */
+.ag-theme-alpine .ag-cell {
+  border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+.ag-theme-alpine-dark .ag-cell {
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+  /* حذف خط سمت راست آخرین ستون */
+  .ag-theme-alpine .ag-cell:last-child,
+  .ag-theme-alpine-dark .ag-cell:last-child {
+    border-right: none;
+  }
+
+.ag-theme-alpine .ag-row,
+.ag-theme-alpine-dark .ag-row {
+  border-bottom: none !important;
+}
+
+
+
+  .ag-theme-alpine .ag-row:nth-child(even) {
+    background-color: #eef4fe; /* یک خاکستری خیلی روشن */
+  }
+
+  .ag-theme-alpine .ag-row:nth-child(odd) {
+    background-color: #ffffff; /* سفید */
+  }
+.ag-theme-alpine .ag-row-hover {
+  background-color: #cce5ff !important; /* رنگ آبی خیلی روشن */
+}
+
+
+
+/* فرم*/
+
+.sfn-entity-form {
+  border: solid 1px rgb(186 191 199);
+  height: calc(100vh - 110px);
+}
+
+.sfn-entity-list {
+  height: calc(100vh - 110px);
+}
+
+.sfn-data-grid {
+  height: calc(100vh - 150px);
+}
+
+.button-group {
+  padding: 7px;
+  bottom: 33px;
+  position: absolute;
+  left: 33px;
+}
+
+.sfn-form-btn {
+  margin-right: 5px;
+}
+/* فرم*/

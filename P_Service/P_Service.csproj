@@ -1,0 +1,23 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aronic.dBASE.NET" Version="1.4.4" />
+    <PackageReference Include="FastMember" Version="1.5.0" />
+    <PackageReference Include="SocialExplorer.FastDBF" Version="1.0.0" />
+    <PackageReference Include="System.Data.OleDb" Version="9.0.7" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+    <PackageReference Include="System.Text.Json" Version="9.0.7" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\P_DAL\P_DAL.csproj" />
+    <ProjectReference Include="..\P_Model\P_Model.csproj" />
+  </ItemGroup>
+
+</Project>

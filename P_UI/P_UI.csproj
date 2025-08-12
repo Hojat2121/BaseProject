@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TypeScriptToolsVersion>5.8</TypeScriptToolsVersion>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="5.8.3">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Microsoft.NET.Sdk.MVC\Microsoft.NET.Sdk.MVC.csproj" />
+		<ProjectReference Include="..\P_Api\P_Api.csproj" />
+		<ProjectReference Include="..\P_Model\P_Model.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="ClientApp\src\app\features\security\login\services\" />
+	</ItemGroup>
+
+</Project>

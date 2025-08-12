@@ -1,0 +1,16 @@
+.close-all-button {
+  background: linear-gradient(90deg, #1890ff, #40a9ff);
+  border: none;
+  color: white;
+  font-weight: bold;
+  padding: 4px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(24 144 255 / 0.3);
+  transition: background 0.3s ease;
+  user-select: none;
+}
+
+  .close-all-button:hover {
+    background: linear-gradient(90deg, #40a9ff, #69c0ff);
+  }

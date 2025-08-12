@@ -1,0 +1,6 @@
+@AOT2025_HostAddress = http://localhost:5078
+
+GET {{AOT2025_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

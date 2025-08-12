@@ -1,0 +1,29 @@
+.search-div {
+}
+
+.search-input {
+  padding-left: 36px;
+  color: var(--base-color-hover);
+  border: 1px solid var(--base-color);
+  border-radius: 5px !important;
+  z-index: 3;
+  height: 36px;
+}
+
+.search-icon {
+  padding: 9px;
+  padding-top: 11px;
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+}
+
+.clear-icon {
+  padding: 9px;
+  padding-top: 11px;
+  position: absolute;
+  z-index: 5;
+  float: left;
+  left: 12px;
+  cursor: pointer;
+}

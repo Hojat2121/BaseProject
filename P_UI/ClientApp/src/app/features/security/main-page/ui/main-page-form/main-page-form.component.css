@@ -1,0 +1,62 @@
+.dark-theme {
+  background-color: #141414 !important;
+  color: #fff !important;
+}
+
+  .dark-theme nz-header {
+    background-color: #1f1f1f !important;
+    color: #fff !important;
+  }
+
+  .dark-theme nz-sider {
+    background-color: #1f1f1f !important;
+    color: #fff !important;
+  }
+
+  .dark-theme nz-content {
+    background-color: #141414 !important;
+    color: #fff !important;
+  }
+
+  .dark-theme ::ng-deep ul[nz-menu] {
+    background-color: #1f1f1f !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+    .dark-theme ::ng-deep ul[nz-menu] li[nz-menu-item],
+    .dark-theme ::ng-deep ul[nz-menu] li[nz-submenu] {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+      .dark-theme ::ng-deep ul[nz-menu] li[nz-menu-item]:hover,
+      .dark-theme ::ng-deep ul[nz-menu] li[nz-submenu]:hover {
+        background-color: #262626 !important;
+        color: #1890ff !important;
+      }
+
+  .dark-theme ::ng-deep .ant-switch-checked {
+    background-color: #1890ff !important;
+  }
+
+
+
+  .dark-theme ::ng-deep ul[nz-menu] ul {
+    background-color: #1f1f1f !important; /* پس‌زمینه زیرمنو */
+    color: rgba(255, 255, 255, 0.85) !important;
+  }
+
+    .dark-theme ::ng-deep ul[nz-menu] ul li[nz-menu-item],
+    .dark-theme ::ng-deep ul[nz-menu] ul li[nz-submenu] {
+      color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+      .dark-theme ::ng-deep ul[nz-menu] ul li[nz-menu-item]:hover,
+      .dark-theme ::ng-deep ul[nz-menu] ul li[nz-submenu]:hover {
+        background-color: #262626 !important;
+        color: #1890ff !important;
+      }
+
+
+  .dark-theme ::ng-deep .ant-menu-submenu-arrow {
+    color: rgba(255, 255, 255, 0.85) !important;
+  }

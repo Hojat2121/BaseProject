@@ -1,0 +1,15 @@
+<div class="sfn-select-wrapper">
+  <nz-select class="sfn-select"
+             [(ngModel)]="value"
+             [nzOptions]="listOfOptions"
+             [nzLoading]="loading"
+             [nzShowSearch]="true"
+             [nzAllowClear]="clearable"
+             [nzPlaceHolder]="placeholder"
+             [nzDisabled]="disabled"
+             (ngModelChange)="onValueChange($event)"
+             (nzScrollToBottom)="onScrollToEnd()"
+             [nzNotFoundContent]="'داده‌ای موجود نیست'"
+             (nzOnSearch)="onSearch($event)">
+  </nz-select>
+</div>

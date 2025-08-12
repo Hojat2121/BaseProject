@@ -1,0 +1,11 @@
+<div class="input-group search-div">
+  <i class="fas fa-search search-icon base-color" [hidden]="!(textValue == null || textValue=='')"></i>
+  <input type="text"
+         class="form-control search-input"
+         (keyup)="onkeyup($event)"
+         [(ngModel)]="textValue"
+         [attr.placeholder]="placeholder" />
+  <i class="far fa-times-circle clear-icon base-color-hover"
+     [hidden]="textValue == null || textValue==''"
+     (click)="clearSearchBox()"></i>
+</div>

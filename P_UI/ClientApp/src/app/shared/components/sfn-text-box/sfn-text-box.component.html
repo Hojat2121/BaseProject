@@ -1,0 +1,7 @@
+<input #inputElement
+       [(ngModel)]="value"
+       (ngModelChange)="onInput($event)"
+       [disabled]="disabled"
+       [dir]="rtlEnabled ? 'rtl' : 'ltr'"
+       (keydown)="onInputKeyDown($event)"
+       class="sfn-text-box-class" />
