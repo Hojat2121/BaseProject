@@ -74,6 +74,7 @@ namespace P_Service.Public.Menu
                                     NotShowParts = fc.NotShowParts
                                 },
                                 Title = fc.MenuName,
+                                IsShowInTab = fc.IsShowInTab ?? true,
                                 MenuFilterName = fc.MenuFilterName,
                                 SubMenu = new List<List_SelectModel_PageMenu>()
                             }).ToList();

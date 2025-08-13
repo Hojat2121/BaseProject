@@ -153,6 +153,7 @@
 .sfn-entity-form {
   border: solid 1px rgb(186 191 199);
   height: calc(100vh - 110px);
+  padding: 8px;
 }
 
 .sfn-entity-list {
@@ -174,3 +175,6 @@
   margin-right: 5px;
 }
 /* فرم*/
+.ant-modal-bod {
+    padding:5px !important;
+}

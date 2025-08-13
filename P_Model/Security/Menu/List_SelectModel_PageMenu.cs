@@ -16,5 +16,8 @@ namespace ProjectMode
         public List<List_SelectModel_PageMenu> SubMenu { set; get; }
         public string MenuFilterName { set; get; }
 
+        public Boolean? IsShowInTab { set; get; }
+        public string MainModelstr { set; get; }
+
     }
 }

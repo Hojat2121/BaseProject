@@ -2,7 +2,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
-import { EntityShowManagmentService, TabItem } from './sfn-entity-show-managment-service';
+import { EntityShowManagmentService, TabOrModalItem } from '../sfn-entity-show-managment-service';
 
 @Component({
   selector: 'sfn-tab-container',
@@ -12,7 +12,7 @@ import { EntityShowManagmentService, TabItem } from './sfn-entity-show-managment
   styleUrls: ['./sfn-tab-container.component.css']
 })
 export class TabContainerComponent implements OnInit {
-  tabs: TabItem[] = [];
+  tabs: TabOrModalItem[] = [];
   selectedIndex = 0;
 
   constructor(private entityShowManagmentService: EntityShowManagmentService) { }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { SubSystemService } from '../../services';
@@ -27,6 +27,10 @@ export class SubSystemListComponent implements OnInit {
     { field: '_Description', headerName: 'توضیحات', width: 150 },
   ];
   filterModel: SubSystemMainModel = new SubSystemMainModel();
+
+  @Input() mainModel: SubSystemMainModel = new SubSystemMainModel();
+  @Output() mainModelChange = new EventEmitter();
+
   constructor(private subSystemService: SubSystemService) { }
 
   ngOnInit(): void {
@@ -52,7 +56,7 @@ export class SubSystemListComponent implements OnInit {
           alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
           return;
         }
-        this.subSystemService.showForm(this.selectedRow,null);
+        this.subSystemService.showForm(this.selectedRow,null,true);
       }
     },
     {

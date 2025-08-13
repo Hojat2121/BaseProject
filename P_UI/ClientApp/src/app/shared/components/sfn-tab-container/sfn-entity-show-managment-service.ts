@@ -1,65 +1,69 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { ComponentRegistry } from './component-registry';
+import { SubSystemMainModel } from '../../../features/security/subSystem/models';
 
-export interface TabItem {
+export interface TabOrModalItem {
   id: string;
   title: string;
   component: any;
-  mainModel: any;
-}
-
-export interface componentUI {
-  isShowInTab: boolean;
-  componentName: string;
-  title: string;
-  mainModel: any;
+  mainModel?: any;
 }
 
 @Injectable({ providedIn: 'root' })
 export class EntityShowManagmentService {
-  private tabs: TabItem[] = [];
-  private tabs$ = new BehaviorSubject<TabItem[]>([]);
-
+  private tabs: TabOrModalItem[] = [];
+  private tabs$ = new BehaviorSubject<TabOrModalItem[]>([]);
   getTabs() {
     return this.tabs$.asObservable();
   }
 
-  showTabOrModal(componentUIModel: componentUI) {
-    if (componentUIModel.isShowInTab) {
-      const completeTab: TabItem = {
-        id: crypto.randomUUID(),
-        title: componentUIModel.title ?? 'بدون عنوان',
-        component: ComponentRegistry[componentUIModel.componentName],
-        mainModel: componentUIModel.mainModel ?? { mainModel: {} }
-      };
-      this.addTab(completeTab) 
+  private modals: TabOrModalItem[] = [];
+  private modals$ = new BehaviorSubject<TabOrModalItem[]>([]);
+  getModals() {
+    return this.modals$.asObservable();
+  }
+
+  async showTabOrModal(data: {
+    isShowInTab: boolean;
+    title: string;
+    componentName: string;
+    mainModel?: any;
+  }) {
+    const comp = await ComponentRegistry[data.componentName]();
+    if (!comp) {
+      console.error(`کامپوننت ${data.componentName} پیدا نشد!`);
+      return;
+    }
+
+    const item: TabOrModalItem = {
+      id: crypto.randomUUID(),
+      title: data.title,
+      component: comp,
+      mainModel: data.mainModel
+    };
+
+    if (data.isShowInTab) {
+      this.tabs.push(item);
+      this.tabs$.next([...this.tabs]);
+    } else {
+      this.modals.push(item);
+      this.modals$.next([...this.modals]);
     }
   }
 
- addTab(tab:  TabItem) {
-    // اگر میخوای تکراری نباشه این کامنت رو بردار
-    // if (!this.tabs.find(t => t.path === tab.path)) {
-    //if (tab.data == null || tab.data.ma)
-    //const completeTab: TabItem = {
-    //  id: tab.id ?? crypto.randomUUID(),
-    //  title: tab.title ?? 'بدون عنوان',
-    //  component: tab.component ?? null,
-    //  mainModel: tab.mainModel ?? { mainModel: {} }
-    //};
-   this.tabs.push(tab);
-    this.tabs$.next(this.tabs);
-
-    // }
+  closeTab(id: string) {
+    this.tabs = this.tabs.filter(t => t.id !== id);
+    this.tabs$.next([...this.tabs]);
   }
 
-  removeTab(id: string) {
-    this.tabs = this.tabs.filter(t => t.id !== id);
-    this.tabs$.next(this.tabs);
+  closeModal(id: string) {
+    this.modals = this.modals.filter(m => m.id !== id);
+    this.modals$.next([...this.modals]);
   }
 
   clearTabs() {
     this.tabs = [];
-    this.tabs$.next(this.tabs);
+    this.tabs$.next([]);
   }
 }

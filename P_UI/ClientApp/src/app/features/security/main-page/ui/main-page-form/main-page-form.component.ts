@@ -15,7 +15,9 @@ import { MenuService } from '../../../menu/services';
 import { SfnAlertService } from 'src/app/shared/public-service';
 
 import { EntityShowManagmentService } from '../../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
-import { TabContainerComponent } from '../../../../../shared/components/sfn-tab-container/sfn-tab-container.component';
+import { TabContainerComponent } from '../../../../../shared/components/sfn-tab-container/tab/sfn-tab-container.component';
+import { ModalContainerComponent } from '../../../../../shared/components/sfn-tab-container/modal/modal-container.component';
+import { SubSystemMainModel } from '../../../subSystem/models';
 
 @Component({
   selector: 'app-main-page',
@@ -33,7 +35,8 @@ import { TabContainerComponent } from '../../../../../shared/components/sfn-tab-
     SubSystemFormComponent,
     SubSystemSelectComponent,
 
-    TabContainerComponent
+    TabContainerComponent,
+    ModalContainerComponent
   ],
   templateUrl: './main-page-form.component.html',
   styleUrls: ['./main-page-form.component.css']
@@ -110,11 +113,12 @@ export class MainPageFormComponent {
 
   onMenuClick(item: any) {
     debugger;
+    const subSystemMainModel = new SubSystemMainModel();
     this.entityShowManagmentService.showTabOrModal({
       isShowInTab: item.isShowInTab ?? 1,
       title: item.title,
       componentName: item.showModalModel.componentName,
-      mainModel: JSON.parse(item.mainModelstr ?? null)
+      mainModel: JSON.parse(item.mainModelstr) ?? subSystemMainModel
     });
   }
 

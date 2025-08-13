@@ -37,6 +37,7 @@ export class SubSystemFormComponent {
     this.theme = this.config.currentTheme;
   }
   ngOnInit() {
+    this.mainModel = this.mainModel ?? new SubSystemMainModel();;
   }
 
   ngOnChanges(changes: SimpleChanges) {
