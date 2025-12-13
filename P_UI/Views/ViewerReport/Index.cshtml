@@ -1,0 +1,22 @@
+﻿@using Stimulsoft.Report.Mvc
+@{
+    ViewData["Title"] = "نمایش گزارش";
+    var id = ViewBag.Id as Guid?;
+}
+    @Html.StiNetCoreViewer(new StiNetCoreViewerOptions
+    {
+        Actions =
+        {
+            GetReport = $"GetReport",
+            ViewerEvent = $"ViewerEvent"
+        }
+        ,
+        Localization = "fa-IR"
+
+    })
+
+@* <!-- دکمه برای دریافت تصویر گزارش به صورت PNG -->
+<div style="margin-top: 20px;">
+    <a href="@Url.Action("GetReportImage", new { id = id })" class="btn btn-primary" target="_blank">دریافت تصویر گزارش (PNG)</a>
+</div>
+ *@

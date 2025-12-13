@@ -68,12 +68,12 @@ namespace P_Service.Report.ReportDesign
             return Task.FromResult<mdlResponse<List_SelectModel_ReportDesign>>(mdlResponseObj);
         }
 
-        public Task<mdlResponse<List_SelectModel_ReportDesign>> UpdateReportDesignAsync(Update_ParametersModel_ReportDesign update_ParametersModel_ReportDesign)
+        public Task<mdlResponse<List_SelectModel_ReportDesign>> UpdateReportDesignAsync(Insert_ParametersModel_ReportDesign insert_ParametersModel_ReportDesign)
         {
             mdlResponse<List_SelectModel_ReportDesign> mdlResponseObj = new mdlResponse<List_SelectModel_ReportDesign>();
             try
             {
-                mdlResponseObj = DapperDALObj.UpdateAsync<Update_ParametersModel_ReportDesign, List_SelectModel_ReportDesign>(update_ParametersModel_ReportDesign, "[sec].SP_ReportDesign_Save").Result;
+                mdlResponseObj = DapperDALObj.UpdateAsync<Insert_ParametersModel_ReportDesign, List_SelectModel_ReportDesign>(insert_ParametersModel_ReportDesign, "[sec].SP_ReportDesign_Save").Result;
             }
             catch (Exception ex)
             {

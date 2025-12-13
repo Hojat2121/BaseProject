@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace P_Model.SfnSystemModels
+namespace P_Model
 {
     public class mdlEntityMultiRecordID
     {

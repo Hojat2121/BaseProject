@@ -8,6 +8,7 @@ export interface TabOrModalItem {
   title: string;
   component: any;
   mainModel?: any;
+  parentList?: any;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -28,6 +29,7 @@ export class EntityShowManagmentService {
     isShowInTab: boolean;
     title: string;
     componentName: string;
+    parentList?: any;
     mainModel?: any;
   }) {
     const comp = await ComponentRegistry[data.componentName]();
@@ -40,7 +42,8 @@ export class EntityShowManagmentService {
       id: crypto.randomUUID(),
       title: data.title,
       component: comp,
-      mainModel: data.mainModel
+      mainModel: data.mainModel,
+      parentList: data.parentList
     };
 
     if (data.isShowInTab) {

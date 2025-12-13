@@ -12,7 +12,7 @@ using P_Model;
 using P_Service.Report.CompanySetting;
 using P_Service.Report.MetaTable;
 
-namespace P_Service.Report.ReportTools
+namespace P_Service.Report.ReportTools_service
 {
     public class ReportTools
     {
@@ -78,12 +78,12 @@ namespace P_Service.Report.ReportTools
         //    return Task.FromResult<mdlResponse<List_SelectModel_LastReportDataSet>>(mdlResponseObj);
         //}
 
-        //public Task<mdlResponse<List_SelectModel_LastReportDataSet>> UpdateLastReportDataSetAsync(Update_ParametersModel_LastReportDataSet update_ParametersModel_LastReportDataSet)
+        //public Task<mdlResponse<List_SelectModel_LastReportDataSet>> UpdateLastReportDataSetAsync(Insert_ParametersModel_LastReportDataSet insert_ParametersModel_LastReportDataSet)
         //{
         //    mdlResponse<List_SelectModel_LastReportDataSet> mdlResponseObj = new mdlResponse<List_SelectModel_LastReportDataSet>();
         //    try
         //    {
-        //        mdlResponseObj = DapperDALObj.Update<Update_ParametersModel_LastReportDataSet, List_SelectModel_LastReportDataSet>(update_ParametersModel_LastReportDataSet, "[sec].SP_LastReportDataSet_Save");
+        //        mdlResponseObj = DapperDALObj.Update<Insert_ParametersModel_LastReportDataSet, List_SelectModel_LastReportDataSet>(insert_ParametersModel_LastReportDataSet, "[sec].SP_LastReportDataSet_Save");
         //    }
         //    catch (Exception ex)
         //    {

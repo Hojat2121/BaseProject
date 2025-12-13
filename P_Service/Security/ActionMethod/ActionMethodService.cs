@@ -84,12 +84,12 @@ namespace P_Service.Report.ActionMethod
             return mdlResponseObj;
         }
 
-        public async Task<mdlResponse<List_SelectModel_ActionMethod>> UpdateActionMethodAsync(Update_ParametersModel_ActionMethod update_ParametersModel_ActionMethod)
+        public async Task<mdlResponse<List_SelectModel_ActionMethod>> UpdateActionMethodAsync(Insert_ParametersModel_ActionMethod insert_ParametersModel_ActionMethod)
         {
             mdlResponse<List_SelectModel_ActionMethod> mdlResponseObj = new mdlResponse<List_SelectModel_ActionMethod>();
             try
             {
-                mdlResponseObj =await DapperDALObj.UpdateAsync<Update_ParametersModel_ActionMethod, List_SelectModel_ActionMethod>(update_ParametersModel_ActionMethod, "[dbo].SP_ActionMethod_Save");
+                mdlResponseObj =await DapperDALObj.UpdateAsync<Insert_ParametersModel_ActionMethod, List_SelectModel_ActionMethod>(insert_ParametersModel_ActionMethod, "[dbo].SP_ActionMethod_Save");
             }
             catch (Exception ex)
             {

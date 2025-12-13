@@ -1,0 +1,78 @@
+import { Injectable } from '@angular/core';
+import { NzMessageService } from 'ng-zorro-antd/message';
+import { NzModalService } from 'ng-zorro-antd/modal';
+import { ResponseModel, ResponseType } from '../public-models/Response.model';
+import { TechnicalErrorsComponent } from '../components/sfn-technical-errors/technical-errors.component';
+
+@Injectable({ providedIn: 'root' })
+export class ResponseHandlerService {
+
+  constructor(
+    private message: NzMessageService,
+    private modal: NzModalService
+  ) { }
+
+  async handleResponse<T>(response: ResponseModel<T>): Promise<boolean> {
+    debugger;
+    switch (response.resultTypeCode) {
+      case ResponseType.Success:
+        this.message.success('عملیات با موفقیت انجام گردید', { nzDuration: 3000 });
+        return true;
+
+      case ResponseType.Error:
+        await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
+        return false;
+
+      case ResponseType.Warning:
+        await this.showWarningModal(response.resultMessageList);
+        return true;
+
+      case ResponseType.ConfirmWarning:
+        return await this.showConfirmWarningModal(response.resultMessageList);
+
+      default:
+        await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
+        return false;
+    }
+  }
+
+  private async showErrorModal(messages: string[], technicalMessages: string[] = []) {
+    const modalRef = this.modal.create({
+      nzTitle: 'پیام سیستم',
+      nzContent: TechnicalErrorsComponent,
+      nzData: { messages, technicalMessages },
+      nzFooter: [
+        {
+          label: 'باشه',
+          onClick: () => modalRef.close()
+        }
+      ],
+      nzWidth: 600
+    });
+
+    // optional: می‌تونی instance رو بگیری اگر نیاز به دسترسی داری:
+    // const instance = modalRef.getContentComponent();
+  }
+
+  private async showWarningModal(messages: string[]): Promise<void> {
+    this.modal.warning({
+      nzTitle: 'هشدار',
+      nzContent: messages.join('<br>'),
+      nzClosable: true,
+      nzOkText: 'باشه'
+    });
+  }
+
+  private async showConfirmWarningModal(messages: string[]): Promise<boolean> {
+    return new Promise(resolve => {
+      this.modal.confirm({
+        nzTitle: 'هشدار',
+        nzContent: messages.join('<br>') + '<br>آیا می‌خواهید ادامه دهید؟',
+        nzOkText: 'بله',
+        nzCancelText: 'خیر',
+        nzOnOk: () => resolve(true),
+        nzOnCancel: () => resolve(false)
+      });
+    });
+  }
+}

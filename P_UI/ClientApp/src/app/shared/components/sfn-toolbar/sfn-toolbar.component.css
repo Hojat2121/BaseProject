@@ -1,28 +1,77 @@
+
+
 .toolbar-btn {
-  display: inline-flex;
+  width: 40px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 6px; /* فاصله آیکن و متن */
-  padding: 6px 12px;
-  font-size: 14px;
-  font-weight: 600;
-  border: none;
+  background: #f7f7f7;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
-  user-select: none;
-  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
-  background-color: var(--toolbar-btn-bg);
-  color: var(--toolbar-btn-color);
+  transition: .2s;
+  color: #878787 !important;
+  border: 1px solid;
 }
 
-  .toolbar-btn i {
-    font-size: 16px;
-    color: inherit;
-    transition: color 0.3s ease;
-  }
+.toolbar-btn:hover {
+  background:#eee;
+}
+
+.menu-backdrop {
+  position: fixed; inset:0;
+  backdrop-filter: blur(1px);
+  background: rgba(0,0,0,.15);
+}
+
+.advanced-menu {
+  position: absolute;
+  top:50px;
+  right:0;
+  width:230px;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.2);
+  padding:10px;
+  z-index:10000;
+}
+
+.search-box {
+  width:100%;
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  margin-bottom:6px;
+}
+
+.menu-item {
+  display:flex;
+  gap:8px;
+  padding:6px;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.menu-item:hover {
+  background:#f2f2f2;
+}
+
+.animate-fade {
+  animation: fade .25s ease-out;
+}
+@keyframes fade {
+  from { opacity:0; transform: translateY(-5px); }
+  to   { opacity:1; transform: translateY(0); }
+}
 
 
-
-  .toolbar-btn i {
-    color: #60aff7;
-  }
+.toolbar-div {
+  display: flex;
+  gap: 1px;
+  /*border: 1px solid #ccc;*/
+  padding: 1px;
+  border-radius: 8px;
+  /*background: #fff;*/
+  white-space: nowrap;
+  overflow: hidden;
+}

@@ -24,10 +24,8 @@ export class LoginFormComponent {
   constructor(
     private sfnClientInformationService: SfnClientInformationService,
     private loginService: LoginService,
-    private browserStorageService: BrowserStorageService,
-    private sfnToolsService: SfnToolsService,
     private cookieService: BrowserStorageService,
-    private router: Router
+    private router: Router,
 
   ) {
     this.mainModel.rememberMe = false;
@@ -68,6 +66,7 @@ export class LoginFormComponent {
       if (result != null) {
         this.mainModel.id = result.selectedList[0].id;
         this.loginRecevedMainModel.isSendSMS = result.selectedList[0].isSendSMS;
+        this.cookieService.setObject('U_Model', result.selectedList[0]);
       }
 
     });

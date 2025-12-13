@@ -1,14 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace P_Model.SfnSystemModels
+namespace P_Model
 {
     public class mdlPublicAllListParameters
     {
         public string? JsonData { get; set; }
         public string? AlwaysFilterName { get; set; }
         public string? ViewFilterName { get; set; }
-        public List<Guid>? RefrenceRecordIDs { get; set; }
+        public Guid? RefrenceRecordID { get; set; }
         public Guid? CurrentUserRecordID { get; set; }
         public int? PageIndex { get; set; }
         public int? PageSize { get; set; }

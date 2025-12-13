@@ -14,21 +14,18 @@ namespace P_Model
         public Int32? FinalAddedWorkTime { set; get; } 
         public Int32? AddedWorkTime { set; get; } 
         public Int32? workInFriday { set; get; } 
-        public string FinalDesc { set; get; } 
-        public string AccountNumber { set; get; } 
-        public string WorkState { set; get; } 
-        public string PersonnelMonthWorkDetailEnName { set; get; } 
-        public string PersonnelMonthWorkDetailName { set; get; } 
-        public string _Description { set; get; } 
+        public string? FinalDesc { set; get; } 
+        public string? AccountNumber { set; get; } 
+        public string? WorkState { set; get; } 
+        public string? PersonnelMonthWorkDetailEnName { set; get; } 
+        public string? PersonnelMonthWorkDetailName { set; get; } 
         public Int32? WorkInHoliday { set; get; } 
         public Int32? AddedCountingChildren { set; get; } 
-        public Int32? ShowIndex { set; get; } 
         public Int32 NewCountingChildren { set; get; } 
         public Int32? LeaveDayCount { set; get; } 
         public Int32? OldCountingChildren { set; get; } 
         public DateTime? AcceptDate { set; get; } 
         public DateTime? CalcDate { set; get; } 
-        public Boolean? IsActive { set; get; } 
         public Int64? AdvantagesBon { set; get; } 
         public Int64? Reward { set; get; } 
         public Int64? OtherAndReward { set; get; } 
@@ -58,8 +55,8 @@ namespace P_Model
         public Int64? SupplementaryInsurancePersonnelPrice { set; get; } 
         public Int64? AdvantagesHome { set; get; }
 
-        public string _Description_Fish { set; get; }
-        public string _Description_Bank { set; get; }
+        public string? _Description_Fish { set; get; }
+        public string? _Description_Bank { set; get; }
 
         public Int64? NonCash { set; get; }
         

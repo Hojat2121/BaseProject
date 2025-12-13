@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { ResponseModel } from 'src/app/shared/public-models';
-import { SfnServerPortService } from 'src/app/shared/public-service';
 import { SubSystemMainModel } from '../models';
 import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
+import { SfnServerPortService } from '../../../../shared/public-service';
+import { ResponseModel } from '../../../../shared/public-models';
 
 @Injectable({
   providedIn: 'root'
@@ -15,24 +15,31 @@ export class SubSystemService {
 
   public listUrl = 'api/security/subSystem/ListSubSystem';
   public comboBoxListUrl = 'api/security/subSystem/ListSubSystemForComboBox';
+
+
+  getViewReportTokenForFormList(subSystemMainModel: SubSystemMainModel) {
+    return this.sfnServerPortService.post('api/security/subSystem/ViewReportList', subSystemMainModel);
+  }
+
   /**
    * نمایش فرم زیرسیستم
    */
-  showForm(subSystemMainModel: SubSystemMainModel, parentList: any, isShowInTab: boolean = true) {
+  showForm(subSystemMainModel: SubSystemMainModel | null, parentList: any, isShowInTab: boolean = true) {
     let modalTitle = 'زیرسیستم جدید';
-    if (subSystemMainModel?.recordID) {
+    if (subSystemMainModel != null && subSystemMainModel?.recordID) {
       this.getSubSystemList({ recordID: subSystemMainModel.recordID })
         .then((responseModel: ResponseModel | null) => {
           if (responseModel?.selectedList?.length) {
             subSystemMainModel = responseModel.selectedList[0];
-            modalTitle = 'ویرایش زیرسیستم ' + (subSystemMainModel?.subSystemName ?? '');
+            modalTitle = 'ویرایش ' + (subSystemMainModel?.subSystemName ?? '');
           }
 
           this.entityShowManagmentService.showTabOrModal({
             isShowInTab: isShowInTab,
             title: modalTitle,
             componentName: 'sub-system-form',
-            mainModel:  subSystemMainModel ?? this.getDefaultModel() 
+            parentList: parentList,
+            mainModel: subSystemMainModel ?? this.getDefaultModel()
           });
         });
     } else {
@@ -44,6 +51,7 @@ export class SubSystemService {
         isShowInTab: isShowInTab,
         title: modalTitle,
         componentName: 'sub-system-form',
+        parentList: parentList,
         mainModel: subSystemMainModel ?? this.getDefaultModel()
       });
     }
@@ -68,7 +76,7 @@ export class SubSystemService {
     return this.sfnServerPortService.post(
       'api/security/SubSystem/DeleteSubSystem',
       { recordID: recordID }
-    );
+    )
   }
 
   /**

@@ -1,34 +1,23 @@
-export class ResponseModel {
-  public resultTypeCode: number;
-  public selectCount: number;
-  public json: string | null;
-  public newToken: number;
+export class ResponseModel<T = any> {
+  public resultTypeCode: number = 0;
+  public selectCount: number = 0;
+  public json?: string;
+  public newToken?: number;
+  public newRowRecordID?: string;
+  public resultMessageList: string[] = [];
+  public resultTechnicalMessageList: string[] = [];
+  public resultDeveloperErrorList: string[] = [];
+  public selectedList: T[] = [];
 
-  public newRowRecordID: string;
-  public resultMessageList: string[];
-  public resultTechnicalMessageList: string[];
-  public resultDeveloperErrorList: string[];
-  public selectedList: any[];
-
-  constructor(
-    resultTypeCode: number = 0,
-    selectCount: number = 0,
-    json: string | null = null,
-    newToken: number = 0,
-    resultMessageList: string[] = [],
-    newRowRecordID: string = '',
-    resultDeveloperErrorList: string[] = [],
-    resultTechnicalMessageList: string[] = [],
-    selectedList: any[] = []
-  ) {
-    this.resultTypeCode = resultTypeCode;
-    this.selectCount = selectCount;
-    this.json = json;
-    this.newToken = newToken;
-    this.resultMessageList = resultMessageList;
-    this.newRowRecordID = newRowRecordID;
-    this.resultDeveloperErrorList = resultDeveloperErrorList;
-    this.resultTechnicalMessageList = resultTechnicalMessageList;
-    this.selectedList = selectedList;
+  constructor(init?: Partial<ResponseModel<T>>) {
+    Object.assign(this, init);
   }
+}
+
+
+export enum ResponseType {
+  Success = 0,
+  Error = 1,
+  Warning = 2,
+  ConfirmWarning = 3
 }

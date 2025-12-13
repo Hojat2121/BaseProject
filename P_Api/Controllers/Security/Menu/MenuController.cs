@@ -2,8 +2,7 @@
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using P_Model;
-using P_Model.SfnSystemModels;
-using P_Service.Public.Menu;
+using P_Service;
 using ProjectMode;
 
 namespace P_Api.Controllers
@@ -53,9 +52,9 @@ namespace P_Api.Controllers
         }
         [HttpPost]
         [AuthorizationMetadata("ویرایش منو", Enums_ActionType.Update, true)]
-        public async Task<mdlResponse<List_SelectModel_Menu>> UpdateMenu([FromBody] Update_ParametersModel_Menu update_ParametersModel_Menu)
+        public async Task<mdlResponse<List_SelectModel_Menu>> UpdateMenu([FromBody] Insert_ParametersModel_Menu insert_ParametersModel_Menu)
         {
-            return await MenuServiceObj.UpdateMenuAsync(update_ParametersModel_Menu);
+            return await MenuServiceObj.UpdateMenuAsync(insert_ParametersModel_Menu);
         }
         [HttpPost]
         [AuthorizationMetadata("حذف منو", Enums_ActionType.Delete, true)]

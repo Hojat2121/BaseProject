@@ -1,0 +1,142 @@
+<div class="sfn-entity-form">
+
+  <nz-tabset [nzTabPosition]="position" [nzType]="nzType">
+    <!-- تب 1: اطلاعات اصلی -->
+    <nz-tab nzTitle="اطلاعات اصلی">
+      <div class="row">
+        <div class="TabColumn TabColumn_0 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="sfn_InnerTabColumn">
+            <fieldset class="FormGroup FormGroup_FullData FormGroup_1 FormGroup_f79c2cc2-7154-4520-b359-ec0846072014">
+              <div class="InnerGroupDiv GroupDiv_FullData">
+                <div class="form-group FieldDiv IsComboBoxNameDiv FieldDiv_SubSystemName  FieldDiv_3f808a7a-9b17-41a8-a18a-2f5eed843631  " style="position: relative;">
+                  <label class="LabelForField" for="txtSubSystemName"> نام زیرسیستم:</label>
+                  <sub-system-select ngDefaultControl [(ngModelValue)]="mainModel.subSystemRecordID" name="subSystemRecordID" alwaysfiltername="GetReocrdsForComboUseIn_CurrentEntityName"></sub-system-select>
+                </div>
+                <div class="form-group FieldDiv IsComboBoxNameDiv FieldDiv_ParentMenuName  FieldDiv_434c1534-0b3c-40ac-b211-f5926eff4cc2  " style="position: relative;">
+                  <label class="LabelForField" for="txtParentMenuName"> نام منوی والد:</label>
+                  <menu-select ngDefaultControl [(ngModelValue)]="mainModel.parentMenuRecordID" name="parentMenuRecordID" alwaysfiltername="GetReocrdsForComboUseIn_CurrentEntityName"></menu-select>
+                </div>
+                <div class="form-group FieldDiv FieldDiv_MenuName ">
+                  <label class="LabelForField" for="menuName">نام منو:</label>
+                  <sfn-text-box ngDefaultControl sfnValidator [(ngModel)]="mainModel.menuName" name="menuName"></sfn-text-box>
+                </div>
+                <div class="form-group FieldDiv FieldDiv_Icon ">
+                  <label class="LabelForField" for="icon">آیکن:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.icon" name="icon"></sfn-text-box>
+                </div>
+                <div class="form-group FieldDiv FieldDiv_ShowIndex ">
+                  <label class="LabelForField" for="showIndex">ردیف نمایش:</label>
+                  <sfn-number-box ngDefaultControl [(ngModel)]="mainModel.showIndex" name="showIndex"></sfn-number-box>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="TabColumn TabColumn_1 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="sfn_InnerTabColumn">
+            <fieldset class="FormGroup">
+              <div class="InnerGroupDiv GroupDiv_FullData">
+                <div class="form-group FieldDiv FieldDiv_ModalTitle ">
+                  <label class="LabelForField" for="modalTitle">عنوان پنجره:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.modalTitle" name="modalTitle"></sfn-text-box>
+                </div>
+                <div class="form-group">
+                  <label class="LabelForField" for="componentName">نام کامپوننت:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.componentName" name="componentName"></sfn-text-box>
+                </div>
+                <div class="form-group">
+                  <label class="LabelForField" for="notShowParts">قسمت های عدم نمایش:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.notShowParts" name="notShowParts"></sfn-text-box>
+                </div>
+                <!--<div class="form-group" style="position: relative;">
+                  <label class="LabelForField" for="txtActionMethodName"> نام عملیات:</label>
+                  <actionMethod-select-box ngDefaultControl [(ngModelValue)]="mainModel.actionMethodRecordID" name="actionMethodRecordID" alwaysfiltername="GetReocrdsForComboUseIn_CurrentEntityName"></actionMethod-select-box>
+                </div>-->
+                <div class="form-group">
+                  <label class="LabelForField" for="menuFilterName">عنوان فیلتر:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.menuFilterName" name="menuFilterName"></sfn-text-box>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="TabColumn TabColumn_2 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="sfn_InnerTabColumn"></div>
+        </div>
+      </div>
+    </nz-tab>
+
+    <!-- تب 2: اطلاعات سیستمی -->
+    <nz-tab nzTitle="اطلاعات سیستمی">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="form-group">
+            <label class="LabelForField" for="createByDate">تاریخ ایجاد:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.persianCreateByDate"
+                          name="createByDate">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="createByName">کاربر ایجاد کننده:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.createByName"
+                          name="createByName">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="modifyByDate">تاریخ ویرایش:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.persianModifyByDate"
+                          name="modifyByDate">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="modifyByName">کاربر ویرایش کننده:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.modifyByName"
+                          name="modifyByName">
+            </sfn-text-box>
+          </div>
+        </div>
+
+        <!-- ستون‌های اضافی در صورت نیاز برای آینده -->
+        <div class="col-lg-4 col-md-6 col-sm-12"></div>
+        <div class="col-lg-4 col-md-6 col-sm-12"></div>
+      </div>
+
+    </nz-tab>
+  </nz-tabset>
+
+  
+</div>
+
+<div class="button-group">
+  <sfn-button btnTitle="ذخیره"
+              icon="fontawesome"
+              iconClass="fas fa-save"
+              (onClick)="save()"
+              btnType="save"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+  <sfn-button btnTitle="حذف"
+              icon="fontawesome"
+              iconClass="fas fa-trash"
+              (onClick)="onDelete()"
+              btnType="delete"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+
+</div>
+
+
+

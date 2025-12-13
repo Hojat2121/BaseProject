@@ -5,7 +5,7 @@
     <nz-tab nzTitle="اطلاعات اصلی">
       <div class="row">
         <div class="col-lg-4 col-md-6 col-sm-12">
-          <div class="form-group FieldDiv FieldDiv_SubSystemName">
+          <div class="form-group">
             <label class="LabelForField" for="subSystemName">نام زیرسیستم:</label>
             <sfn-text-box ngDefaultControl
                           sfnValidator
@@ -25,7 +25,7 @@
     <nz-tab nzTitle="اطلاعات سیستمی">
       <div class="row">
         <div class="col-lg-4 col-md-6 col-sm-12">
-          <div class="form-group FieldDiv FieldDiv_CreateByDate">
+          <div class="form-group">
             <label class="LabelForField" for="createByDate">تاریخ ایجاد:</label>
             <sfn-text-box ngDefaultControl
                           [disabled]="true"
@@ -34,7 +34,7 @@
             </sfn-text-box>
           </div>
 
-          <div class="form-group FieldDiv FieldDiv_CreateByName">
+          <div class="form-group">
             <label class="LabelForField" for="createByName">کاربر ایجاد کننده:</label>
             <sfn-text-box ngDefaultControl
                           [disabled]="true"
@@ -43,7 +43,7 @@
             </sfn-text-box>
           </div>
 
-          <div class="form-group FieldDiv FieldDiv_ModifyByDate">
+          <div class="form-group">
             <label class="LabelForField" for="modifyByDate">تاریخ ویرایش:</label>
             <sfn-text-box ngDefaultControl
                           [disabled]="true"
@@ -52,7 +52,7 @@
             </sfn-text-box>
           </div>
 
-          <div class="form-group FieldDiv FieldDiv_ModifyByName">
+          <div class="form-group">
             <label class="LabelForField" for="modifyByName">کاربر ویرایش کننده:</label>
             <sfn-text-box ngDefaultControl
                           [disabled]="true"
@@ -66,34 +66,31 @@
         <div class="col-lg-4 col-md-6 col-sm-12"></div>
         <div class="col-lg-4 col-md-6 col-sm-12"></div>
       </div>
+
     </nz-tab>
   </nz-tabset>
 
-  <div class="button-group">
-    <sfn-button btnTitle="ذخیره"
-                icon="fontawesome"
-                iconClass="fas fa-save"
-                (onClick)="onSave()"
-                btnType="save"
-                class="btn-small sfn-form-btn">
-    </sfn-button>
+  
+</div>
 
-    <sfn-button btnTitle="حذف"
-                icon="fontawesome"
-                iconClass="fas fa-trash"
-                (onClick)="onDelete()"
-                btnType="delete"
-                class="btn-small sfn-form-btn">
-    </sfn-button>
+<div class="button-group">
+  <sfn-button btnTitle="ذخیره"
+              icon="fontawesome"
+              iconClass="fas fa-save"
+              (onClick)="save()"
+              btnType="save"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
 
-    <sfn-button btnTitle="بستن"
-                icon="fontawesome"
-                iconClass="fas fa-times"
-                (onClick)="onClose()"
-                btnType="close"
-                class="btn-small sfn-form-btn">
-    </sfn-button>
-  </div>
+  <sfn-button btnTitle="حذف"
+              icon="fontawesome"
+              iconClass="fas fa-trash"
+              (onClick)="onDelete()"
+              btnType="delete"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+
 </div>
 
 

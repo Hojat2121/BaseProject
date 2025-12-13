@@ -1,10 +1,9 @@
 using ProjectMode;
 using P_DAL;
-using P_Service.GeneralService;
 using P_Model.SfnSystemModels;
 using P_Model;
 
-namespace P_Service.Public.Menu
+namespace P_Service
 {
     public class MenuService
     {
@@ -120,12 +119,12 @@ namespace P_Service.Public.Menu
             return mdlResponseObj;
         }
 
-        public async Task<mdlResponse<List_SelectModel_Menu>> UpdateMenuAsync(Update_ParametersModel_Menu update_ParametersModel_Menu)
+        public async Task<mdlResponse<List_SelectModel_Menu>> UpdateMenuAsync(Insert_ParametersModel_Menu insert_ParametersModel_Menu)
         {
             mdlResponse<List_SelectModel_Menu> mdlResponseObj = new mdlResponse<List_SelectModel_Menu>();
             try
             {
-                mdlResponseObj = await DapperDALObj.UpdateAsync<Update_ParametersModel_Menu, List_SelectModel_Menu>(update_ParametersModel_Menu, "[dbo].SP_Menu_Save");
+                mdlResponseObj = await DapperDALObj.UpdateAsync<Insert_ParametersModel_Menu, List_SelectModel_Menu>(insert_ParametersModel_Menu, "[dbo].SP_Menu_Save");
             }
             catch (Exception ex)
             {

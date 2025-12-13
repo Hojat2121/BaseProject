@@ -1,14 +1,36 @@
 .search-div {
+  border: 1px solid #b3b3b3;
+  border-radius: 7px;
+  padding-left: 1px;
 }
 
 .search-input {
   padding-left: 36px;
-  color: var(--base-color-hover);
   border: 1px solid var(--base-color);
   border-radius: 5px !important;
   z-index: 3;
   height: 36px;
 }
+
+
+
+
+
+
+.search-input-light {
+  color: var(--base-color-hover);
+}
+
+.search-input-dark {
+  color: #b3b3b3;
+  background-color: #222628;
+}
+
+  .search-input-dark::placeholder {
+    color: #b3b3b3;
+    background-color: #222628;
+  }
+
 
 .search-icon {
   padding: 9px;

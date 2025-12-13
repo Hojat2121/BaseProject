@@ -1,15 +1,17 @@
-import { Component, EventEmitter, Input, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzFormModule } from 'ng-zorro-antd/form';
-import { SfnTextBoxComponent } from 'src/app/shared/components/sfn-text-box/sfn-text-box.component';
-import { SfnTextAreaComponent } from 'src/app/shared/components/sfn-text-area/sfn-text-area.component';
 import { SubSystemMainModel } from '../../models';
-import { AppConfigService } from 'src/app/shared/public-service/sfnAppConfigService';
 import { SfnButtonComponent } from '../../../../../shared/components/sfn-button/sfn-button.component';
 import { SubSystemService } from '../../services/subSystem.service';
+import { NzModalRef } from 'ng-zorro-antd/modal';
+import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
+import { ResponseModel, ResponseType } from '../../../../../shared/public-models';
+import { SfnTextBoxComponent } from '../../../../../shared/components/sfn-text-box/sfn-text-box.component';
+import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 
 @Component({
   selector: 'sub-system-form',
@@ -21,49 +23,61 @@ import { SubSystemService } from '../../services/subSystem.service';
     NzInputModule,
     NzFormModule,
     SfnTextBoxComponent,
-    SfnTextAreaComponent,
     SfnButtonComponent
   ],
   templateUrl: './sub-system-form.component.html',
   styleUrls: ['./sub-system-form.component.css']
 })
 export class SubSystemFormComponent {
+  @Input() mainModel: SubSystemMainModel = new SubSystemMainModel();
+  @Output() mainModelChange = new EventEmitter<SubSystemMainModel>();
+
+  @Input() parentList: any;
+
+  position: any;
+  nzType: any;
+  theme: any;
+
   constructor(
     private config: AppConfigService,
-    private subSystemService: SubSystemService
+    private subSystemService: SubSystemService,
+    private responseHandler: ResponseHandlerService,
+    @Optional() private modalRef?: NzModalRef<SubSystemFormComponent>
   ) {
     this.position = this.config.tabPosition;
     this.nzType = this.config.nzType;
     this.theme = this.config.currentTheme;
   }
+
   ngOnInit() {
-    this.mainModel = this.mainModel ?? new SubSystemMainModel();;
+    this.mainModel = this.mainModel ?? new SubSystemMainModel();
   }
 
   ngOnChanges(changes: SimpleChanges) {
-    
-  }
-  @Input() mainModel: SubSystemMainModel = new SubSystemMainModel();
-  @Output() mainModelChange = new EventEmitter();
-
-  position: any;
-  nzType: any;  // مثال برای nz-tabset
-  theme: any;
-
-
-  onSave() {
-    //if (this.mainModel.recordID == null)
-    //  this.subSystemService.insertSubSystem(this.mainModel);
-    //else
-      this.subSystemService.updateSubSystem(this.mainModel);
-  }
-  onDelete() {
-    //if (this.mainModel.recordID == null)
-    //  this.subSystemService.deleteSubSystem( this.mainModel.recordID )
-  }
-  onClose() {
-    //if (this.mainModel.recordID == null)
-    //  this.subSystemService.deleteSubSystem(this.mainModel.recordID)
+    // اگر لازم بود تغییرات را مدیریت کن
   }
 
+  async save() {
+    let res: ResponseModel<any> | null;
+    if (this.mainModel.recordID == null)
+      res = await this.subSystemService.insertSubSystem(this.mainModel);
+    else
+      res = await this.subSystemService.updateSubSystem(this.mainModel);
+
+    if (!res) return;
+
+    this.responseHandler.handleResponse(res);
+    this.modalRef?.close();
+    this.parentList?.loadData();
+  }
+
+
+
+  async onDelete() {
+    if (!this.mainModel.recordID) return;
+
+    let res: any | null = await this.subSystemService.deleteSubSystem(this.mainModel.recordID);
+    this.responseHandler.handleResponse(res);
+    this.parentList.loadData();
+  }
 }

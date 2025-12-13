@@ -3,12 +3,11 @@ using System.Data;
 using Microsoft.Extensions.Caching.Memory;
 using P_Model.SfnSystemModels;
 using P_DAL;
-using P_Model.Report.ReportTools;
 using P_Service.GeneralService;
 using P_Model;
 using P_Service.Report.ActionMethod;
 using P_Service.Report.ReportDesign;
-using P_Service.Report.ReportTools;
+using P_Service.Report.ReportTools_service;
 
 namespace P_Service.Security.CallActionLog
 {
@@ -164,12 +163,12 @@ namespace P_Service.Security.CallActionLog
             return Task.FromResult<mdlResponse<List_SelectModel_CallActionLog>>(mdlResponseObj);
         }
 
-        public Task<mdlResponse<List_SelectModel_CallActionLog>> UpdateCallActionLogAsync(Update_ParametersModel_CallActionLog update_ParametersModel_CallActionLog)
+        public Task<mdlResponse<List_SelectModel_CallActionLog>> UpdateCallActionLogAsync(Insert_ParametersModel_CallActionLog insert_ParametersModel_CallActionLog)
         {
             mdlResponse<List_SelectModel_CallActionLog> mdlResponseObj = new mdlResponse<List_SelectModel_CallActionLog>();
             try
             {
-                mdlResponseObj = DapperDALObj.UpdateAsync<Update_ParametersModel_CallActionLog, List_SelectModel_CallActionLog>(update_ParametersModel_CallActionLog, "[sec].SP_CallActionLog_Save").Result;
+                mdlResponseObj = DapperDALObj.UpdateAsync<Insert_ParametersModel_CallActionLog, List_SelectModel_CallActionLog>(insert_ParametersModel_CallActionLog, "[sec].SP_CallActionLog_Save").Result;
             }
             catch (Exception ex)
             {

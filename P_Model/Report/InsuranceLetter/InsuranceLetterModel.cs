@@ -10,9 +10,9 @@ namespace P_Model.Report.InsuranceLetter
         public List<Guid> AddedPersonnelRecordIDs { set; get; } // قبلا از کلاینت ارسال میشد . فعلا پاک نمیکنیم ولی بلا استفاده است
         public List<Guid> deletedPersonnelRecordIDs { set; get; } // قبلا از کلاینت ارسال میشد . فعلا پاک نمیکنیم ولی بلا استفاده است
         public Guid ProjectRecordID { set; get; }
-        public string PersianLetterDate { set; get; }
+        public string? PersianLetterDate { set; get; }
         public DateTime LetterDate { set; get; }
-        public string LetterNumber { set; get; }
+        public string? LetterNumber { set; get; }
 
         public DateTime? FromDate { set; get; }
         public DateTime? ToDate { set; get; }

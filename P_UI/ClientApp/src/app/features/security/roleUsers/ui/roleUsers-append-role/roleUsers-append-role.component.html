@@ -1,0 +1,18 @@
+
+<div>
+  <div class="row">
+    <div class="col-md-6">
+      <div class="row"><div class="col">گروه های انتصاب داده شده</div></div>
+      <div class="row"><div class="col"><roleUsers-list #roleUsersDataGridShell [mainModel]="roleUsersfilterModel"></roleUsers-list></div></div>
+      <div class="row"><div class="col"><sfn-button class="float-left" btnTitle="حذف از انتصاب" icon="fas fa-angle-double-left" (onClick)="deleteRoleUsers()" btnType="error"></sfn-button></div></div>
+    </div>
+    <div class="col-md-6">
+      <div class="row"><div class="col">گروه های انتصاب داده نشده</div></div>
+      <div class="row"><div class="col"><role-list #roleDataGridShell [mainModel]="rolefilterModel"></role-list></div></div>
+      <div class="row"><div class="col"><sfn-button btnTitle="انتصاب دادن" icon="fas fa-angle-double-right" (onClick)="insertAppendRoleUsers()" btnType="success"></sfn-button></div></div>
+    </div>
+  </div>
+</div>
+
+
+

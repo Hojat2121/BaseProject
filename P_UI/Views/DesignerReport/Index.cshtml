@@ -1,0 +1,20 @@
+﻿@using Stimulsoft.Report.Mvc
+@{
+    ViewData["Title"] = "طراحی گزارش";
+    var id = ViewBag.id as Guid?;
+    var deId = ViewBag.deId as Guid?;
+}
+
+<h2>طراحی گزارش</h2>
+
+@Html.StiNetCoreDesigner(new StiNetCoreDesignerOptions
+{
+    Actions =
+    {
+        GetReport = $"GetReport",
+        DesignerEvent = $"DesignerEvent",
+        SaveReport = $"SaveReport",
+        SaveReportAs = $"SaveReportAs",
+        PreviewReport = $"PreviewReport"
+    }
+})

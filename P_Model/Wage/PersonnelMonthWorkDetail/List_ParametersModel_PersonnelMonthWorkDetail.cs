@@ -34,25 +34,25 @@ namespace P_Model
         public Int64? AddedWorkTimePrice { set; get; } 
         public Boolean? IsActive { set; get; } 
         public DateTime? CalcDate { set; get; } 
-        public string PersianCalcDate { set; get; } 
+        public string? PersianCalcDate { set; get; } 
         public DateTime? AcceptDate { set; get; } 
-        public string PersianAcceptDate { set; get; } 
+        public string? PersianAcceptDate { set; get; } 
         public DateTime? ModifyByDate { set; get; } 
-        public string PersianModifyByDate { set; get; } 
+        public string? PersianModifyByDate { set; get; } 
         public DateTime? CreateByDate { set; get; } 
-        public string PersianCreateByDate { set; get; } 
+        public string? PersianCreateByDate { set; get; } 
         public Int32? LeaveDayCount { set; get; } 
         public Int32? OldCountingChildren { set; get; } 
         public Int32? NewCountingChildren { set; get; } 
         public Int32? AddedCountingChildren { set; get; } 
         public Int32? WorkInHoliday { set; get; } 
         public Int32? ShowIndex { set; get; } 
-        public string _Description { set; get; } 
-        public string PersonnelMonthWorkDetailName { set; get; } 
-        public string PersonnelMonthWorkDetailEnName { set; get; } 
-        public string AccountNumber { set; get; } 
-        public string FinalDesc { set; get; } 
-        public string WorkState { set; get; } 
+        public string? _Description { set; get; } 
+        public string? PersonnelMonthWorkDetailName { set; get; } 
+        public string? PersonnelMonthWorkDetailEnName { set; get; } 
+        public string? AccountNumber { set; get; } 
+        public string? FinalDesc { set; get; } 
+        public string? WorkState { set; get; } 
         public Int32? AddedWorkTime { set; get; } 
         public Int32? workInFriday { set; get; } 
         public Int32? WorkTime { set; get; } 
@@ -66,12 +66,12 @@ namespace P_Model
         public Guid? RecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public Guid? AcceptDateRecordID { set; get; } 
-        public string PersonnelMonthWorkName { set; get; } 
-        public string AcceptDateName { set; get; } 
-        public string CalcUsersName { set; get; } 
-        public string CreateByName { set; get; } 
-        public string PersonnelName { set; get; } 
-        public string ModifyByName { set; get; }
+        public string? PersonnelMonthWorkName { set; get; } 
+        public string? AcceptDateName { set; get; } 
+        public string? CalcUsersName { set; get; } 
+        public string? CreateByName { set; get; } 
+        public string? PersonnelName { set; get; } 
+        public string? ModifyByName { set; get; }
 
 
 
@@ -80,7 +80,7 @@ namespace P_Model
         public DateTime? PersonnelMonthWorkDate { set; get; }
 
 
-        public string CalcType { set; get; }
+        public string? CalcType { set; get; }
 
 
 
@@ -98,7 +98,7 @@ namespace P_Model
         public Boolean? IsOfficePersonnel { set; get; }
 
 
-        public string CompanyAccountID { set; get; }
+        public string? CompanyAccountID { set; get; }
 
 
         public Guid? PersonnelShiftRecordID { set; get; }

@@ -8,6 +8,6 @@ namespace P_Model
    public class mdlReport
     {
         public DataSet ReportDataSet { set; get; }
-        public string ReportDesignXML { set; get; }
+        public string? ReportDesignXML { set; get; }
     }
 }

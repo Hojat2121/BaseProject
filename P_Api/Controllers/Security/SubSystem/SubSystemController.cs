@@ -25,6 +25,22 @@ namespace ProjectApi.Controllers
 
 
         [HttpPost]
+        [AuthorizationMetadata("گزارش لیست زیرسیستم",  Enums_ActionType.ViewReport)]
+        public async Task<mdlResponse<ReportTokenModel>> ViewReportList([FromBody] List_ParametersModel_SubSystem list_ParametersModel_SubSystem)
+        {
+            return await SubSystemServiceObj.SaveReportObjList(list_ParametersModel_SubSystem);
+        }
+
+        [HttpPost]
+        [AuthorizationMetadata("ویرایش گزارش لیست زیرسیستم",  Enums_ActionType.DesignReport)]
+        public async Task<mdlResponse<ReportTokenModel>> DesignReportList([FromBody] List_ParametersModel_SubSystem list_ParametersModel_SubSystem)
+        {
+            return await  SubSystemServiceObj.SaveReportObjList(list_ParametersModel_SubSystem);
+        }
+
+
+
+        [HttpPost]
         [AuthorizationMetadata("نمایش لیست زیرسیستم ها برای فرم ها", Enums_ActionType.GridSelect,  true)]
         public async Task<mdlResponse<List_SelectModel_SubSystem>> ListSubSystem([FromBody] List_ParametersModel_SubSystem list_ParametersModel_SubSystem)
         {
@@ -45,9 +61,9 @@ namespace ProjectApi.Controllers
         }
         [HttpPost]
         [AuthorizationMetadata("ویرایش زیرسیستم ", Enums_ActionType.Update,  true)]
-        public async Task<mdlResponse<List_SelectModel_SubSystem>> UpdateSubSystem([FromBody] Update_ParametersModel_SubSystem update_ParametersModel_SubSystem)
+        public async Task<mdlResponse<List_SelectModel_SubSystem>> UpdateSubSystem([FromBody] Insert_ParametersModel_SubSystem insert_ParametersModel_SubSystem)
         {
-            return await SubSystemServiceObj.UpdateSubSystemAsync(update_ParametersModel_SubSystem);
+            return await SubSystemServiceObj.UpdateSubSystemAsync(insert_ParametersModel_SubSystem);
         }
         [HttpPost]
         [AuthorizationMetadata("حذف زیرسیستم ", Enums_ActionType.Delete,  true)]

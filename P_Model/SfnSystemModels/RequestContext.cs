@@ -37,10 +37,10 @@ public class RequestContext
     public string? UserAgent =>
         HttpContext?.Request?.Headers.UserAgent.ToString();
 
-    public string Language =>
+    public string? Language =>
         HttpContext?.Request?.Headers["Accept-Language"].ToString().Split(',').FirstOrDefault() ?? CultureInfo.CurrentCulture.Name;
 
-    public string DeviceType => DeviceService?.Type.ToString() ?? "Unknown";
+    public string? DeviceType => DeviceService?.Type.ToString() ?? "Unknown";
 
     //public string? UserId =>
     //    HttpContext?.User?.FindFirst("UserId")?.Value;

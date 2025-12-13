@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { FormsModule } from '@angular/forms';
@@ -20,27 +19,22 @@ export class SfnSelectBoxComponent implements OnInit {
   @Input() disabled: boolean = false;
   @Input() clearable: boolean = true;
 
+  @Input() displayExpr: string = 'subSystemName';
+  @Input() valueExpr: string = 'recordID';
+
+  /** مقدار پیشفرض */
+  @Input() ngModelValue: any = null;
+  @Output() ngModelValueChange = new EventEmitter();
+
   @Output() modelChange = new EventEmitter<string>();
   @Output() onchanged = new EventEmitter<string>();
   @Output() onselected = new EventEmitter<object>();
 
-  listOfOptions: Array<{ label: string; value: string;data:object }> = [];
-  value: string | null = null;
+  listOfOptions: Array<{ label: string; value: string; data: object }> = [];
   loading = false;
   pageIndex = 1;
   hasMore = true;
   searchValue = '';
-
-  @Input() displayExpr: string = 'subSystemName';
-  @Input() valueExpr: string = 'recordID';
-
-  @Input('filterModel')
-  set filterModelInner(filterModelValue: any) {
-    this.filterModel = filterModelValue;
-    this.pageIndex = 1;    // اگر مدل فیلتر جدید وارد شد، صفحه را ریست کن
-    this.listOfOptions = [];
-    this.loadData();
-  }
 
   filterModel: any = {
     pageIndex: 1,
@@ -52,12 +46,40 @@ export class SfnSelectBoxComponent implements OnInit {
   };
 
   constructor(
-    private http: HttpClient,
     private sfnServerPortService: SfnServerPortService
   ) { }
 
   ngOnInit(): void {
-    this.loadData();
+    if (this.ngModelValue) {
+      this.loadInitialValue();
+    } else {
+      this.loadData();
+    }
+  }
+
+  private loadInitialValue(): void {
+    this.loading = true;
+    this.sfnServerPortService.post(this.apiUrl, {
+      ...this.filterModel,
+      recordID: this.ngModelValue,
+      pageIndex: 0,
+      pageSize: 1
+    }).then((res: ResponseModel | null) => {
+      const item = res?.selectedList?.map((x: any) => ({
+        label: x[this.displayExpr],
+        value: x[this.valueExpr],
+        data: x
+      }))[0];
+
+      if (item) {
+        this.listOfOptions = [item];
+        this.onValueChange(this.ngModelValue);
+      }
+
+      this.loading = false;
+    }).catch(() => {
+      this.loading = false;
+    });
   }
 
   onScrollToEnd(): void {
@@ -76,8 +98,9 @@ export class SfnSelectBoxComponent implements OnInit {
   }
 
   onValueChange(value: any): void {
-    this.value = value;
+    this.ngModelValue = value;
     this.modelChange.emit(value);
+    this.ngModelValueChange.emit(value);
     this.onchanged.emit(value);
 
     const selectedItem = this.listOfOptions.find(x => x.value === value);
@@ -89,7 +112,7 @@ export class SfnSelectBoxComponent implements OnInit {
   private loadData(): void {
     this.loading = true;
 
-    this.filterModel.pageIndex = this.pageIndex-1;
+    this.filterModel.pageIndex = this.pageIndex - 1;
     this.filterModel.pageSize = this.pageSize;
     this.filterModel.searchValue = this.searchValue;
 
@@ -97,13 +120,13 @@ export class SfnSelectBoxComponent implements OnInit {
       const items = res?.selectedList?.map((x: any) => ({
         label: x[this.displayExpr],
         value: x[this.valueExpr],
-        data : x
+        data: x
       })) ?? [];
 
       if (this.pageIndex === 1) {
-        this.listOfOptions = items; // ریست لیست برای صفحه اول و جستجو
+        this.listOfOptions = items;
       } else {
-        this.listOfOptions = [...this.listOfOptions, ...items]; // اضافه کردن برای صفحات بعدی
+        this.listOfOptions = [...this.listOfOptions, ...items];
       }
 
       this.hasMore = items.length === this.pageSize;

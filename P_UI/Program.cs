@@ -1,51 +1,46 @@
-﻿using Microsoft.AspNetCore.Mvc.Filters;
-using System.Reflection;
+﻿using System.Reflection;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Stimulsoft.Report.Web;
+using Stimulsoft.Report.Mvc;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// لایسنس و فونت‌ها
+Stimulsoft.Base.StiLicense.Key = "6vJhGtLLLz2GNviWmUTrhSqnOItdDwjBylQzQcAOiHkO46nMQvol4ASeg91in+mGJLnn2KMIpg3eSXQSgaFOm15+0l" +
+"hekKip+wRGMwXsKpHAkTvorOFqnpF9rchcYoxHXtjNDLiDHZGTIWq6D/2q4k/eiJm9fV6FdaJIUbWGS3whFWRLPHWC" +
+"BsWnalqTdZlP9knjaWclfjmUKf2Ksc5btMD6pmR7ZHQfHXfdgYK7tLR1rqtxYxBzOPq3LIBvd3spkQhKb07LTZQoyQ" +
+"3vmRSMALmJSS6ovIS59XPS+oSm8wgvuRFqE1im111GROa7Ww3tNJTA45lkbXX+SocdwXvEZyaaq61Uc1dBg+4uFRxv" +
+"yRWvX5WDmJz1X0VLIbHpcIjdEDJUvVAN7Z+FW5xKsV5ySPs8aegsY9ndn4DmoZ1kWvzUaz+E1mxMbOd3tyaNnmVhPZ" +
+"eIBILmKJGN0BwnnI5fu6JHMM/9QR2tMO1Z4pIwae4P92gKBrt0MqhvnU1Q6kIaPPuG2XBIvAWykVeH2a9EP6064e11" +
+"PFCBX4gEpJ3XFD0peE5+ddZh+h495qUc1H2B";
 
-// اگر کنترلرها تو اسمبلی جدا هستن، این خط رو اضافه کن:
-builder.Services.AddControllers()
-    .AddApplicationPart(Assembly.Load(new AssemblyName("P_Api"))) // نام اسمبلی پروژه API را وارد کن
-    .AddControllersAsServices();  // اختیاری ولی توصیه میشه
 
-// اضافه کردن سرویس‌هایی که در RequestContext استفاده شده‌اند
-builder.Services.AddMemoryCache();                    // برای IMemoryCache
-builder.Services.AddHttpContextAccessor();            // برای IHttpContextAccessor
-builder.Services.AddDetection();                      // برای IDeviceService از پکیج Wangkanai
 
-// Swagger
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
-
-// CORS
-builder.Services.AddCors(options =>
+// Controllers
+builder.Services.AddControllersWithViews(options =>
 {
-    options.AddPolicy("CorsPolicy", policy =>
-    {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
-    });
+    options.Filters.Add<AuthorizationFilter>(); // اگر لازم داری
+})
+.AddApplicationPart(Assembly.Load(new AssemblyName("P_Api")))
+.AddControllersAsServices()
+.ConfigureApiBehaviorOptions(options =>
+{
+    options.SuppressModelStateInvalidFilter = true; // ⚡ غیرفعال کردن فیلتر پیش‌فرض
 });
 
-// Scoped service خودت
-builder.Services.AddScoped<RequestContext>();
 
-// رجیستر RequestContext و AuthorizationFilter
+// سرویس‌های مورد نیاز
+builder.Services.AddMemoryCache();
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddDetection();
+
+// Scoped services
+builder.Services.AddScoped<RequestContext>();
 builder.Services.AddScoped<AuthorizationFilter>();
 
-// ثبت فیلتر به صورت global
-builder.Services.AddControllers(options =>
-{
-    options.Filters.Add<AuthorizationFilter>();
-});
-
-// افزودن JWT Authentication
+// JWT
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -62,7 +57,27 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
+// Swagger
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("CorsPolicy", policy =>
+    {
+        policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+    });
+});
+
 var app = builder.Build();
+
+
+// Routing
+app.UseRouting();
+app.UseCors("CorsPolicy");
+app.UseAuthentication();
+app.UseAuthorization();
 
 if (app.Environment.IsDevelopment())
 {
@@ -70,22 +85,18 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
-
-app.UseRouting();
-
-app.UseCors("CorsPolicy");
-
-// احراز هویت و مجوز باید به این ترتیب باشند:
-app.UseAuthentication();
-app.UseAuthorization();
-
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.MapControllers();
+app.UseEndpoints(endpoints =>
+{
+    endpoints.MapControllerRoute(
+        name: "default",
+        pattern: "{controller=Home}/{action=Index}/{id?}");
+    endpoints.MapControllers();
+});
 
-// برای SPA (مسیر fallback)
+// SPA fallback
 app.MapFallbackToFile("index.html");
 
 app.Run();

@@ -60,3 +60,60 @@
   .dark-theme ::ng-deep .ant-menu-submenu-arrow {
     color: rgba(255, 255, 255, 0.85) !important;
   }
+
+
+
+
+
+.toggle-sider-btn {
+  position: fixed;
+  /*top: 12px;*/
+  /*right: 12px;*/
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  border-radius: 16%;
+  background: #fff;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+  .toggle-sider-btn:hover {
+    background: #f5f5f5;
+  }
+
+
+
+/* حالت موبایل: overlay روی محتوا */
+.mobile-sider {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  z-index: 99;
+  transition: right 0.3s ease;
+  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+}
+
+  /* وقتی collapsed شد */
+  .mobile-sider[nz-collapsed=true] {
+    right: -260px !important; /* مخفی کردن خارج از صفحه */
+  }
+
+/* user-info-box و div-main-menu height و scroll */
+.user-info-box {
+  height: 150px;
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #cbcbcb;
+}
+
+.div-main-menu {
+  overflow-y: auto;
+  height: calc(100vh - 150px - 8px*2); /* منهای user-info-box و padding */
+}

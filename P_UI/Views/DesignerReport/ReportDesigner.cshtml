@@ -1,0 +1,43 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Report Designer</title>
+    <link rel="stylesheet" href="https://cdn.stimulsoft.com/css/stimulsoft.designer.office2013.white.css" />
+    <script src="https://cdn.stimulsoft.com/js/stimulsoft.reports.js"></script>
+    <script src="https://cdn.stimulsoft.com/js/stimulsoft.designer.js"></script>
+</head>
+<body>
+    <div id="designerContent" style="width:100%; height:100vh;"></div>
+
+    <script>
+        // ایجاد instance Designer
+        var designer = new Stimulsoft.Designer.StiDesigner(null, "StiDesigner", false);
+        designer.renderHtml("designerContent");
+
+        // بارگذاری گزارش
+        fetch('@Url.Action("GetReportDesigner", "ViewerReport", new { id = ViewData["ReportId"] })')
+            .then(response => response.json())
+            .then(reportJson => {
+                var report = new Stimulsoft.Report.StiReport();
+                report.load(reportJson);
+                designer.report = report;
+                designer.renderHtml("designerContent");
+            });
+
+        // ذخیره گزارش
+        function saveReport() {
+            var jsonReport = designer.report.saveToJsonString();
+            fetch('@Url.Action("SaveReport", "ViewerReport")', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ReportJson: jsonReport })
+            });
+        }
+    </script>
+</body>
+</html>

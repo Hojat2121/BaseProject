@@ -2,24 +2,40 @@
 @import "../node_modules/ag-grid-community/styles/ag-grid.css";
 @import "../node_modules/ag-grid-community/styles/ag-theme-alpine.css";
 
+
+.toolbar-left {
+  direction: rtl; /* سایت شما RTL هست، این رو نگه داریم */
+  width: 100%;
+  display: flex !important;
+  justify-content: flex-start !important; /* چسباندن به چپ در محیط RTL */
+  flex-wrap: nowrap !important;
+  overflow: visible !important;
+}
+
+  .toolbar-left .toolbar-container {
+    justify-content: flex-start !important;
+  }
+
+.row {
+  --bs-gutter-x: 0 !important;
+}
+
+
 .ti {
   font-size: 18px;
 }
 
 
-.main-div-them.dark .ant-tabs {
-  background-color: #1f1f1f;
-  color: #ffffff;
+.ant-tooltip {
+  pointer-events: none !important;
 }
 
-.main-div-them.dark .ant-tabs-nav {
-  background-color: #2a2a2a;
-}
 
 .main-div-them.dark .ant-tabs-tab, .main-div-them.dark .ant-tabs-nav-add {
   color: #cccccc !important;
   background-color: #2a2a2a !important;
-  border-bottom: 1px solid #d7d7d7 !important; /* خط سفید زیر تب‌های غیرفعال */
+  border-bottom: 1px solid #d7d7d7 !important;
+  /*خط سفید زیر تب‌های غیرفعال*/
   transition: background-color 0.3s, color 0.3s !important;
   cursor: pointer !important;
 }
@@ -27,8 +43,6 @@
 .main-div-them.dark .ant-tabs-tab-remove {
   color: #cccccc !important;
 }
-
-
 
 
 .main-div-them.dark .ant-tabs-tab:hover {
@@ -40,7 +54,8 @@
   color: #ffffff;
   background-color: #444444;
   font-weight: bold;
-  border-bottom: 2px solid #1890ff !important; /* خط رنگی زیر تب فعال */
+  border-bottom: 2px solid #1890ff !important;
+  /*خط رنگی زیر تب فعال*/
 }
 
 .main-div-them.dark .ant-tabs-ink-bar {
@@ -52,9 +67,9 @@
   border-top: 1px solid #444444;
 }
 
-.main-div-them .ant-tabs-tabpane {
+/*.main-div-them .ant-tabs-tabpane {
   padding: 16px;
-}
+}*/
 
 .ant-tabs-bottom > .ant-tabs-nav,
 .ant-tabs-bottom > div > .ant-tabs-nav,
@@ -62,7 +77,6 @@
 .ant-tabs-top > div > .ant-tabs-nav {
   margin-bottom: 0 !important;
 }
-
 
 
 .main-div-them.dark .ant-tabs-tabpane {
@@ -77,73 +91,9 @@
 .ant-tabs-top > .ant-tabs-nav,
 .main-div-them.dark
 .ant-tabs-top > div > .ant-tabs-nav {
-  margin-bottom: 0px; /* یا 0 */
-  border-bottom: 1px solid #fff; /* اگر میخوای خط سفید باشه */
-}
-
-
-.main-div-them.dark nz-content {
-  background-color: #1f1f1f !important; /* پس‌زمینه تیره */
-  color: #e0e0e0; /* رنگ متن روشن */
-}
-
-.main-div-them.dark user-info-box {
-  background-color: #1f1f1f !important; /* پس‌زمینه تیره */
-  color: #e0e0e0; /* رنگ متن روشن */
-}
-
-
-
-.main-div-them.dark nz-sider {
-  background-color: #141414 !important; /* رنگ پس‌زمینه تیره */
-  color: #e0e0e0; /* رنگ متن روشن */
-}
-
-  .main-div-them.dark nz-sider div,
-  .main-div-them.dark nz-sider ul {
-    background-color: transparent !important; /* اجزای داخلی هم تیره باشند */
-  }
-
-/* حذف خطوط افقی */
-.ag-theme-alpine .ag-cell {
-  border-bottom: none !important;
-}
-
-.ag-theme-alpine-dark .ag-cell {
-  border-bottom: none !important;
-}
-
-/* خطوط عمودی بین ستون‌ها (مثل قبل) */
-.ag-theme-alpine .ag-cell {
-  border-right: 1px solid rgba(0,0,0,0.1);
-}
-
-.ag-theme-alpine-dark .ag-cell {
-  border-right: 1px solid rgba(255,255,255,0.1);
-}
-
-  /* حذف خط سمت راست آخرین ستون */
-  .ag-theme-alpine .ag-cell:last-child,
-  .ag-theme-alpine-dark .ag-cell:last-child {
-    border-right: none;
-  }
-
-.ag-theme-alpine .ag-row,
-.ag-theme-alpine-dark .ag-row {
-  border-bottom: none !important;
-}
-
-
-
-  .ag-theme-alpine .ag-row:nth-child(even) {
-    background-color: #eef4fe; /* یک خاکستری خیلی روشن */
-  }
-
-  .ag-theme-alpine .ag-row:nth-child(odd) {
-    background-color: #ffffff; /* سفید */
-  }
-.ag-theme-alpine .ag-row-hover {
-  background-color: #cce5ff !important; /* رنگ آبی خیلی روشن */
+  margin-bottom: 0px;
+  border-bottom: 1px solid #fff;
+  /*اگر میخوای خط سفید باشه*/
 }
 
 
@@ -152,13 +102,11 @@
 
 .sfn-entity-form {
   border: solid 1px rgb(186 191 199);
-  height: calc(100vh - 110px);
+  min-height: calc(100vh - 405px);
   padding: 8px;
 }
 
-.sfn-entity-list {
-  height: calc(100vh - 110px);
-}
+
 
 .sfn-data-grid {
   height: calc(100vh - 150px);
@@ -167,8 +115,8 @@
 .button-group {
   padding: 7px;
   bottom: 33px;
-  position: absolute;
   left: 33px;
+  text-align: left;
 }
 
 .sfn-form-btn {
@@ -176,5 +124,131 @@
 }
 /* فرم*/
 .ant-modal-bod {
-    padding:5px !important;
+  padding: 5px !important;
 }
+
+.ant-modal-content {
+  padding: 5px !important;
+}
+
+
+
+
+.ant-message-notice .ant-message-notice-content {
+  background-color: #52c41a; /* سبز */
+  color: #fff; /* متن سفید */
+  width: 400px; /* عرض بیشتر */
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  font-size: 16px;
+}
+
+
+.sfn-entity-list {
+  container-type: inline-size; /* فعال کردن container query */
+}
+
+.list-toolbar-div {
+  display: block;
+}
+
+@container (max-width: 150px) {
+  .list-toolbar-div {
+    display: none !important;
+  }
+}
+
+
+
+
+.ant-tabs-nav-add {
+  display: none;
+}
+
+
+.list-filter-div {
+  padding: 5px;
+  border: 1px solid #b3b3b3;
+  margin: 2px !important;
+  border-radius: 6px;
+}
+
+
+input:disabled {
+  cursor: not-allowed;
+}
+
+
+/*...........................  dark   ........*/
+
+
+
+body.dark {
+  /* پس‌زمینه و رنگ متن برای اجزای مودال، تب‌ها و فرم‌ها */
+  .ant-modal-header, .ant-modal-footer, .ant-modal-body, .ant-modal-title, label, nz-select-top-control, nz-select-clear, input, button, .main-div-them.dark .ant-tabs, .main-div-them.dark .ant-tabs-nav, .main-div-them.dark .ant-tabs-tab,nz-select-arrow
+               {
+            background-color: rgb(42, 42, 42) !important;
+            color: #a3a3a3 !important;
+          }
+
+          /* رنگ placeholderها */
+          input::placeholder,
+          textarea::placeholder {
+            color: #b3b3b3 !important;
+          }
+
+          /* حالت ویژه برای فایرفاکس */
+          input::-moz-placeholder,
+          textarea::-moz-placeholder {
+            color: #b3b3b3 !important;
+          }
+
+
+          .sfn-button-class, .sfn-text-box-class {
+            background: rgb(52 52 52) !important;
+            color: #a3a3a3 !important;
+          }
+
+
+          /* Chrome, Safari, Edge */
+          input::placeholder,
+          textarea::placeholder {
+            color: #b3b3b3 !important;
+          }
+
+          /* Firefox */
+          input::-moz-placeholder,
+          textarea::-moz-placeholder {
+            color: #e5e5e5 !important;
+          }
+
+
+          nz-content {
+            background-color: #2a2a2a;
+          }
+
+          .sfn-text-box-class:disabled {
+            border: 1px solid #464646 !important;
+            background-color: #2b2a2a !important;
+            color: #555 !important;
+          }
+
+.linksBtnRow {
+  background-color: #222628;
+}
+
+}
+
+
+/*...........................  light   ........*/
+body.light .sfn-text-box-class:disabled {
+  background-color: rgb(219 219 219) !important;
+}
+
+
+
+
+
+
+

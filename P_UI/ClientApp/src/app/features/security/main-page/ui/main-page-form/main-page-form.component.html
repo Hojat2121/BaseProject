@@ -1,10 +1,15 @@
 <modal-container></modal-container>
 
 <nz-layout style="min-height: 100vh; direction: rtl;">
-  <nz-sider [nzTheme]="isDark ? 'dark' : 'light'"
+  <nz-sider [(nzCollapsed)]="isCollapsed"
+            [nzTheme]="isDark ? 'dark' : 'light'"
             [nzWidth]="260"
+            [nzCollapsedWidth]="0"
+            [nzBreakpoint]="'md'"
             [nzCollapsible]="true"
             [nzReverseArrow]="true"
+            [nzTrigger]="null"
+            [ngClass]="{'mobile-sider': isMobile}"
             style="overflow: hidden; display: flex; flex-direction: column;">
     <div class="user-info-box" style="height: 150px; padding: 8px; text-align: center; border-bottom: solid 1px #cbcbcb;">
       <nz-switch [(ngModel)]="isDark"
@@ -13,64 +18,77 @@
                  nzUnCheckedChildren="☀️">
       </nz-switch>
     </div>
-    <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column;">
-      <app-sub-system-select (onselected)="onselectedSubSystem($event)"></app-sub-system-select>
-      <ul nz-menu [nzTheme]="isDark ? 'dark' : 'light'" nzMode="inline" style="width: 100%; height: 100%; flex: 1;">
-        <ng-container *ngFor="let level1 of menuItems">
-          <li *ngIf="!level1.subMenu || level1.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level1)">
-            {{ level1.title }}
-          </li>
+    <div style="flex: 1; display: flex; flex-direction: column;">
+      <sub-system-select (onselected)="onselectedSubSystem($event)"
+                             [(ngModelValue)]="ngModelValue"></sub-system-select>
 
-          <li *ngIf="level1.subMenu && level1.subMenu.length > 0" nz-submenu [nzTitle]="level1.title">
-            <ul>
-              <ng-container *ngFor="let level2 of level1.subMenu">
-                <li *ngIf="!level2.subMenu || level2.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level2)">
-                  {{ level2.title }}
-                </li>
+      <div class="div-main-menu" style="height: calc(100vh - 237px); overflow: overlay; ">
+        <ul nz-menu [nzTheme]="isDark ? 'dark' : 'light'" nzMode="inline" style="width: 100%; height: 100%; flex: 1;">
+          <ng-container *ngFor="let level1 of menuItems">
+            <li *ngIf="!level1.subMenu || level1.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level1)">
+              {{ level1.title }}
+            </li>
 
-                <li *ngIf="level2.subMenu && level2.subMenu.length > 0" nz-submenu [nzTitle]="level2.title">
-                  <ul>
-                    <ng-container *ngFor="let level3 of level2.subMenu">
-                      <li *ngIf="!level3.subMenu || level3.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level3)">
-                        {{ level3.title }}
-                      </li>
+            <li *ngIf="level1.subMenu && level1.subMenu.length > 0" nz-submenu [nzTitle]="level1.title">
+              <ul>
+                <ng-container *ngFor="let level2 of level1.subMenu">
+                  <li *ngIf="!level2.subMenu || level2.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level2)">
+                    {{ level2.title }}
+                  </li>
 
-                      <li *ngIf="level3.subMenu && level3.subMenu.length > 0" nz-submenu [nzTitle]="level3.title">
-                        <ul>
-                          <ng-container *ngFor="let level4 of level3.subMenu">
-                            <li *ngIf="!level4.subMenu || level4.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level4)">
-                              {{ level4.title }}
-                            </li>
+                  <li *ngIf="level2.subMenu && level2.subMenu.length > 0" nz-submenu [nzTitle]="level2.title">
+                    <ul>
+                      <ng-container *ngFor="let level3 of level2.subMenu">
+                        <li *ngIf="!level3.subMenu || level3.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level3)">
+                          {{ level3.title }}
+                        </li>
 
-                            <li *ngIf="level4.subMenu && level4.subMenu.length > 0" nz-submenu [nzTitle]="level4.title">
-                              <ul>
-                                <ng-container *ngFor="let level5 of level4.subMenu">
-                                  <li nz-menu-item (click)="onMenuClick(level5)">
-                                    {{ level5.title }}
-                                  </li>
-                                </ng-container>
-                              </ul>
-                            </li>
+                        <li *ngIf="level3.subMenu && level3.subMenu.length > 0" nz-submenu [nzTitle]="level3.title">
+                          <ul>
+                            <ng-container *ngFor="let level4 of level3.subMenu">
+                              <li *ngIf="!level4.subMenu || level4.subMenu.length === 0" nz-menu-item (click)="onMenuClick(level4)">
+                                {{ level4.title }}
+                              </li>
 
-                          </ng-container>
-                        </ul>
-                      </li>
+                              <li *ngIf="level4.subMenu && level4.subMenu.length > 0" nz-submenu [nzTitle]="level4.title">
+                                <ul>
+                                  <ng-container *ngFor="let level5 of level4.subMenu">
+                                    <li nz-menu-item (click)="onMenuClick(level5)">
+                                      {{ level5.title }}
+                                    </li>
+                                  </ng-container>
+                                </ul>
+                              </li>
 
-                    </ng-container>
-                  </ul>
-                </li>
+                            </ng-container>
+                          </ul>
+                        </li>
 
-              </ng-container>
-            </ul>
-          </li>
-        </ng-container>
-      </ul>
+                      </ng-container>
+                    </ul>
+                  </li>
+
+                </ng-container>
+              </ul>
+            </li>
+          </ng-container>
+        </ul>
+      </div>
+
+
     </div>
   </nz-sider>
 
 
-  <nz-layout class="main-div-them" [ngClass]="isDark ? 'dark' : 'light'">
-    <nz-content style="margin: 1px;  min-height: 400px;">
+
+  <nz-layout class="main-div-them" [ngClass]="isDark ? 'dark' : 'light'" style=" padding-right: 2px; padding-left: 2px;">
+    <nz-content style="margin: 1px;  min-height: 400px;" class="main-page-content">
+      <button nz-button
+              class="toggle-sider-btn"
+              (click)="isCollapsed = !isCollapsed">
+        <i *ngIf="!isCollapsed" class="fas fa-chevron-right fa-lg"></i>
+        <i *ngIf="isCollapsed" class="fas fa-chevron-left fa-lg"></i>
+      </button>
       <sfn-tab-container></sfn-tab-container>
     </nz-content>
   </nz-layout>

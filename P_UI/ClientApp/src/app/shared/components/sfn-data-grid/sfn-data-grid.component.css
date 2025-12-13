@@ -1,0 +1,44 @@
+.linksBtnRow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100px;
+  background-color: #f4f4f4;
+  color: #8b8b8b;
+  z-index: 10;
+  transform: translateX(-100%);
+  transition: transform 0.4s ease;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.15);
+  border: solid 1px;
+}
+
+  .linksBtnRow.opened {
+    transform: translateX(0);
+  }
+
+
+
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap; /* اجازه می‌ده آیتم‌ها خط بعدی برن */
+  justify-content: center;
+  align-items: center;
+  gap: 10px; /* فاصله بین دکمه‌ها و span */
+}
+
+  .pagination-controls div {
+    /* بخش "برو به صفحه" */
+    display: flex;
+    align-items: center;
+  }
+
+/* وقتی صفحه موبایل کوچیک شد */
+@media (max-width: 480px) {
+  .pagination-controls div {
+    flex-basis: 100%; /* کل عرض رو بگیره */
+    justify-content: center;
+    margin-top: 5px; /* فاصله از خط قبل */
+  }
+}

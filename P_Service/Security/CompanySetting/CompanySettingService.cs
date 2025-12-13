@@ -68,12 +68,12 @@ namespace P_Service.Report.CompanySetting
             return mdlResponseObj;
         }
 
-        public async Task<mdlResponse<List_SelectModel_CompanySetting>> UpdateCompanySettingAsync(Update_ParametersModel_CompanySetting update_ParametersModel_CompanySetting)
+        public async Task<mdlResponse<List_SelectModel_CompanySetting>> UpdateCompanySettingAsync(Insert_ParametersModel_CompanySetting insert_ParametersModel_CompanySetting)
         {
             mdlResponse<List_SelectModel_CompanySetting> mdlResponseObj = new mdlResponse<List_SelectModel_CompanySetting>();
             try
             {
-                mdlResponseObj =await DapperDALObj.UpdateAsync<Update_ParametersModel_CompanySetting, List_SelectModel_CompanySetting>(update_ParametersModel_CompanySetting, "[sec].SP_CompanySetting_Save");
+                mdlResponseObj =await DapperDALObj.UpdateAsync<Insert_ParametersModel_CompanySetting, List_SelectModel_CompanySetting>(insert_ParametersModel_CompanySetting, "[sec].SP_CompanySetting_Save");
             }
             catch (Exception ex)
             {

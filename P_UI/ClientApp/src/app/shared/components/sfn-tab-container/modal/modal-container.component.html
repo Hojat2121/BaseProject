@@ -1,12 +1,1 @@
-<ng-container *ngFor="let modal of modals">
-  <nz-modal [nzVisible]="true"
-            [nzTitle]="modal.title"
-            [nzFooter]="null"
-            (nzOnCancel)="closeModal(modal.id)"
-            [nzWidth]="800"
-            [nzBodyStyle]="{ height: '600px', overflow: 'auto' }">
-    <ng-container *ngComponentOutlet="modal.component;
-                          inputs: { mainModel: modal.mainModel ?? null }">
-    </ng-container>
-  </nz-modal>
-</ng-container>
+<ng-container></ng-container>

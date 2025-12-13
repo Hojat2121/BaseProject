@@ -1,8 +1,9 @@
-import { trigger, state, style, transition,
-    animate, group
+import {
+  trigger, state, style, transition,
+  animate, group
 } from '@angular/animations';
 
-export const SlideInOutAnimation = 
+export const SlideInOutAnimation =
   trigger('slideInOut', [
     state('in', style({
       overflow: 'hidden',

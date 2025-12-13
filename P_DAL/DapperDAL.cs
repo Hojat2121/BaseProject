@@ -1,17 +1,11 @@
 ﻿using Dapper;
 using P_Model.SfnSystemModels;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Data.SqlClient;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
 using System.Text.Json;
-using System.Threading.Tasks;
 using Microsoft.Data.SqlClient;
+using P_Model;
 namespace P_DAL
 {
     //سلام
@@ -37,7 +31,6 @@ namespace P_DAL
 
             parameters.Add("@ResultTypeCode", dbType: DbType.Int32, direction: ParameterDirection.Output);
             parameters.Add("@ResultMessageList", dbType: DbType.String, direction: ParameterDirection.Output, size: 2000);
-            parameters.Add("@SelectCount", dbType: DbType.Int32, direction: ParameterDirection.Output);
         }
 
         private void ExtractOutputParameters<T>(DynamicParameters parameters, mdlResponse<T> response)
@@ -47,7 +40,6 @@ namespace P_DAL
             response.ResultMessageList = !string.IsNullOrWhiteSpace(messages)
                 ? messages.Split(',', StringSplitOptions.RemoveEmptyEntries).ToList()
                 : new List<string>();
-            response.SelectCount = parameters.Get<int?>("@SelectCount");
         }
 
         public async Task<mdlResponse<OutputModel>> SelectAsync<InputModel, OutputModel>(InputModel model, string procedure)
@@ -58,14 +50,16 @@ namespace P_DAL
             {
                 var parameters = ConvertModelToParameterList(model);
                 AddOutputParameters(parameters);
+                parameters.Add("@SelectCount", dbType: DbType.Int32, direction: ParameterDirection.Output);
 
                 await using var connection = new SqlConnection(_defaultConnectionString);
                 await connection.OpenAsync();
 
                 var result = await connection.QueryAsync<OutputModel>(procedure, parameters, commandType: CommandType.StoredProcedure);
                 response.SelectedList = result.ToList();
-
                 ExtractOutputParameters(parameters, response);
+                response.SelectCount = parameters.Get<int?>("@SelectCount");
+
             }
             catch (Exception ex)
             {
@@ -83,6 +77,7 @@ namespace P_DAL
             {
                 var parameters = ConvertModelToParameterList(model);
                 AddOutputParameters(parameters);
+                parameters.Add("@SelectCount", dbType: DbType.Int32, direction: ParameterDirection.Output);
                 parameters.Add("@Json", dbType: DbType.String, direction: ParameterDirection.Output, size: 4000);
 
                 await using var connection = new SqlConnection(_defaultConnectionString);
@@ -94,6 +89,7 @@ namespace P_DAL
                 ExtractOutputParameters(parameters, response);
 
                 response.Json = parameters.Get<string>("@Json");
+                response.SelectCount = parameters.Get<int?>("@SelectCount");
             }
             catch (Exception ex)
             {

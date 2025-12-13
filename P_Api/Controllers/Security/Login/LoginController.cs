@@ -1,22 +1,13 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Cors;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
+using P_Model;
 using P_Model.Security.Login;
-using P_Model.SfnSystemModels;
 using P_Service.Security.Login;
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using System.Threading.Tasks;
-using Wangkanai.Detection.Services;
-using static System.Collections.Specialized.BitVector32;
 
 namespace P_Api.Controllers.Security.Login
 {

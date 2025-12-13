@@ -9,7 +9,8 @@ import { CommonModule } from '@angular/common';
   selector: 'modal-container',
   standalone: true,
   imports: [CommonModule, NzModalModule],
-  template: `<ng-container></ng-container>`,
+  templateUrl: './modal-container.component.html',
+  styleUrl: './modal-container.component.css',
 })
 export class ModalContainerComponent implements OnInit, OnDestroy {
   private modalSub!: Subscription;
@@ -35,26 +36,32 @@ export class ModalContainerComponent implements OnInit, OnDestroy {
   }
 
   private openModal(modal: TabOrModalItem) {
-    debugger;
-    // ساخت مودال با کلاس کامپوننت به عنوان nzContent
+    const isMobile = window.innerWidth <= 768;
+
     const modalRef = this.nzModal.create({
       nzTitle: modal.title,
-      nzContent: modal.component, // فقط کلاس کامپوننت
+      nzContent: modal.component,
       nzFooter: null,
       nzMaskClosable: false,
-      nzWidth: 1000,
-      nzBodyStyle: { height: '600px', overflow: 'auto', padding: '0px' },
+      nzWidth: isMobile ? '95%' : '90%',   // ✅ دسکتاپ 90% صفحه
+      nzStyle: isMobile ? { top: '0px' } : {},
+      nzBodyStyle: {
+        height: isMobile ? '90vh' : '75vh',
+        overflow: 'auto',
+        padding: '0px'
+      },
       nzOnCancel: () => this.modalService.closeModal(modal.id)
     });
 
-    // گرفتن reference کامپوننت داینامیک و ست کردن mainModel
-    const instance = (modalRef.componentInstance as any);
-    if (instance && modal.mainModel) {
-      instance.mainModel = modal.mainModel;
+    const instance = modalRef.componentInstance as any;
+    if (instance) {
+      if (modal.mainModel) instance.mainModel = modal.mainModel;
+      if (modal.parentList) instance.parentList = modal.parentList;
     }
 
     this.modalRefs.push(modalRef);
   }
+
 
 
 

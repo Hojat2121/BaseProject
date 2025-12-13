@@ -1,8 +1,13 @@
 
-using P_Model.SfnSystemModels;
+using Microsoft.Extensions.Caching.Memory;
 using P_DAL;
 using P_Model;
+using P_Model.SfnSystemModels;
 using P_Service.GeneralService;
+using P_Service.Report.ActionMethod;
+using P_Service.Report.ReportDesign;
+using P_Service.Report.ReportTools_service;
+using System.Data;
 namespace P_Service.Report.SubSystem
 {
     public class SubSystemService
@@ -16,6 +21,96 @@ namespace P_Service.Report.SubSystem
         }
         DapperDAL DapperDALObj;
         GeneralTools GeneralToolsObj;
+
+
+        public Task<mdlResponse<ReportTokenModel>> SaveReportObjList(List_ParametersModel_SubSystem list_ParametersModel_SubSystem)
+        {
+            Guid ReportToken = new Guid();
+            ReportToken = Guid.NewGuid();
+            mdlResponse<ReportTokenModel> obj = new mdlResponse<ReportTokenModel>();
+
+            obj.ResultTypeCode = 0;
+            obj.ResultMessageList.Add("عملیات با موفقیت انجام گردید .");
+            try
+            {
+                mdlReport mdlReportObj = new mdlReport();
+                List_ParametersModel_ReportDesign list_ParametersModel_ReportDesign = new List_ParametersModel_ReportDesign();
+                list_ParametersModel_ReportDesign.MethodName = "SubSystemList";
+                list_ParametersModel_ReportDesign.IsAdmin = true;
+                var ListReportDesign = new ReportDesignService(_request).ListReportDesignAsync(list_ParametersModel_ReportDesign).Result.SelectedList;
+                if (ListReportDesign.Count == 0)
+                {
+                    obj.ResultTypeCode = 1;
+                    obj.ResultMessageList[0] = "خطا در انجام عملیات .";
+                    obj.ResultMessageList.Add("صفحه گزارشی برای این مورد طراحی نشده است  .");
+                }
+                else
+                {
+                    var methods = new ActionMethodService(_request).ListUserAccessActionMethodAsync(new List_ParametersModel_UserAccessActionMethods()
+                    {
+                        ControllerName = "SubSystemController"
+                    ,
+                        ActionName = "ListSubSystem"
+                    ,
+                        UserRecordID = list_ParametersModel_SubSystem.CurrentUserRecordID
+                    }).Result.SelectedList;
+
+                    list_ParametersModel_SubSystem.PageIndex = 0;
+                    list_ParametersModel_SubSystem.PageSize = 999999999;
+                    list_ParametersModel_SubSystem.ElementType = Enums_ElementType.grid.ToString();
+                    list_ParametersModel_SubSystem.ActionMethodNames = methods.Select(ControllerAction => ControllerAction.ActionMethodName).ToList();
+                    mdlReportObj.ReportDataSet = GetReportObjectList(list_ParametersModel_SubSystem, Enums_ReportPageType.View).Result;
+                    mdlReportObj.ReportDesignXML = ListReportDesign[0].ReportXML;
+                    var cacheEntryOptions = new MemoryCacheEntryOptions().SetSlidingExpiration(TimeSpan.FromSeconds(5000));
+                    _request.Cache.Set(ReportToken, mdlReportObj, cacheEntryOptions);
+                    obj.SelectedList.Add(new ReportTokenModel()
+                    {
+                        ReportToken = ReportToken
+                        ,
+                        ReportDesignRecordID = ListReportDesign[0].RecordID
+                    });
+                }
+
+            }
+            catch (System.Exception ex)
+            {
+                obj.ResultTypeCode = -20;
+                obj.ResultMessageList[0] = "خطا در انجام عملیات .";
+                obj.ResultMessageList[1] = ex.Message.ToString();
+            }
+            return Task.FromResult<mdlResponse<ReportTokenModel>>(obj);
+        }
+
+        public async Task<DataSet> GetReportObjectList(List_ParametersModel_SubSystem list_ParametersModel_SubSystem, Enums_ReportPageType ReportPageType)
+        {
+            mdlResponse<List_SelectModel_SubSystem> mdlResponseObj = new mdlResponse<List_SelectModel_SubSystem>();
+            DataSet DataSetObj = new DataSet();
+            try
+            {
+                mdlResponseObj =await DapperDALObj.SelectAsync<List_ParametersModel_SubSystem, List_SelectModel_SubSystem>(list_ParametersModel_SubSystem, "[dbo].SP_SubSystem_List");
+
+                if (mdlResponseObj.ResultTypeCode == 0)
+                {
+                    ReportTools ReportToolsObj = new ReportTools(_request);
+                    var dataList = mdlResponseObj.SelectedList;
+
+                    DataSetObj.Tables.Add(ReportToolsObj.ConvertToTable<List_SelectModel_SubSystem>(mdlResponseObj.SelectedList, "SubSystem"));
+                    DataSetObj.Tables.Add(ReportToolsObj.GetCompanySettingTable());
+                }
+
+            }
+            catch (Exception ex)
+            {
+                mdlResponseObj.ResultTypeCode = -20;
+                mdlResponseObj.ResultMessageList.Add("خطا در انجام عملیات");
+                mdlResponseObj.ResultMessageList.Add(ex.Message.ToString());
+            }
+            return DataSetObj;
+        }
+
+
+
+
 
         public Task<mdlResponse<List_SelectModel_SubSystem>> ListSubSystemAsync(List_ParametersModel_SubSystem list_ParametersModel_SubSystem)
         {
@@ -68,12 +163,12 @@ namespace P_Service.Report.SubSystem
             return Task.FromResult<mdlResponse<List_SelectModel_SubSystem>>(mdlResponseObj);
         }
 
-        public Task<mdlResponse<List_SelectModel_SubSystem>> UpdateSubSystemAsync(Update_ParametersModel_SubSystem update_ParametersModel_SubSystem)
+        public Task<mdlResponse<List_SelectModel_SubSystem>> UpdateSubSystemAsync(Insert_ParametersModel_SubSystem insert_ParametersModel_SubSystem)
         {
             mdlResponse<List_SelectModel_SubSystem> mdlResponseObj = new mdlResponse<List_SelectModel_SubSystem>();
             try
             {
-                mdlResponseObj = DapperDALObj.UpdateAsync<Update_ParametersModel_SubSystem, List_SelectModel_SubSystem>(update_ParametersModel_SubSystem, "[dbo].SP_SubSystem_Save").Result;
+                mdlResponseObj = DapperDALObj.UpdateAsync<Insert_ParametersModel_SubSystem, List_SelectModel_SubSystem>(insert_ParametersModel_SubSystem, "[dbo].SP_SubSystem_Save").Result;
             }
             catch (Exception ex)
             {

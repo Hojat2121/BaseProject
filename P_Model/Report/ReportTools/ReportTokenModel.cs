@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace P_Model.Report.ReportTools
+namespace P_Model
 {
     public class ReportTokenModel
     {

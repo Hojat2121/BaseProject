@@ -61,7 +61,7 @@ export class SfnToolsService {
   }
 
   convertErrorToResponseModel(error: any): ResponseModel {
-    const responseModel = new ResponseModel(1);
+    const responseModel = new ResponseModel({ resultTypeCode: 1 });
 
     switch (error?.status) {
       case 400:

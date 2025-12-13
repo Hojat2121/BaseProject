@@ -1,21 +1,9 @@
  using System; 
 namespace P_Model
 { 
-   public class List_SelectModel_SubSystem 
+   public class List_SelectModel_SubSystem : mdlPublicAllList
     { 
-        public Int32? RowNum { set; get; }
-        public Guid? RecordID { set; get; }
-        public Guid? ModifyByRecordID { set; get; } 
-        public Guid? CreateByRecordID { set; get; } 
-        public string ModifyByName { set; get; } 
-        public string CreateByName { set; get; } 
-        public string _Description { set; get; } 
-        public string SubSystemName { set; get; } 
-        public Int32? ShowIndex { set; get; } 
-        public DateTime? CreateByDate { set; get; } 
-        public string PersianCreateByDate { set; get; } 
-        public DateTime? ModifyByDate { set; get; } 
-        public string PersianModifyByDate { set; get; } 
+        public string? SubSystemName { set; get; } 
     }
 }
 

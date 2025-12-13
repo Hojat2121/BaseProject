@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -6,18 +6,17 @@ import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import {   NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzSwitchModule } from 'ng-zorro-antd/switch';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { SubSystemFormComponent } from 'src/app/features/security/subSystem/ui/sub-system-form/sub-system-form.component';
-import { AppConfigService } from 'src/app/shared/public-service/sfnAppConfigService';
-import { SubSystemSelectComponent } from 'src/app/features/security/subSystem/ui/sub-system-select/sub-system-select.component';
 import { MenuMainModel } from '../../../menu/models';
-import { ResponseModel } from 'src/app/shared/public-models';
 import { MenuService } from '../../../menu/services';
-import { SfnAlertService } from 'src/app/shared/public-service';
-
 import { EntityShowManagmentService } from '../../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
 import { TabContainerComponent } from '../../../../../shared/components/sfn-tab-container/tab/sfn-tab-container.component';
 import { ModalContainerComponent } from '../../../../../shared/components/sfn-tab-container/modal/modal-container.component';
 import { SubSystemMainModel } from '../../../subSystem/models';
+import { NzDrawerModule } from 'ng-zorro-antd/drawer';
+import { SubSystemSelectComponent } from '../../../subSystem/ui/sub-system-select/sub-system-select.component';
+import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
+import { SfnAlertService } from '../../../../../shared/public-service';
+import { ResponseModel } from '../../../../../shared/public-models';
 
 @Component({
   selector: 'app-main-page',
@@ -32,11 +31,12 @@ import { SubSystemMainModel } from '../../../subSystem/models';
 
     NzSwitchModule,
     NzIconModule,
-    SubSystemFormComponent,
+    //SubSystemFormComponent,
     SubSystemSelectComponent,
 
     TabContainerComponent,
-    ModalContainerComponent
+    ModalContainerComponent,
+    NzDrawerModule
   ],
   templateUrl: './main-page-form.component.html',
   styleUrls: ['./main-page-form.component.css']
@@ -49,7 +49,9 @@ export class MainPageFormComponent {
     public sfnAlertService: SfnAlertService,
     public entityShowManagmentService: EntityShowManagmentService
     
-  ) { }
+  ) {
+
+  }
 
   ngOnInit(): void {
     // مقدار اولیه تم را ست کن
@@ -60,10 +62,12 @@ export class MainPageFormComponent {
       this.isDark = theme === 'dark';
     });
   }
-
+  ngModelValue: any = 'b052b3b3-7cb8-4aeb-b3b3-748ca965bed5';
   menus: any = [];
 
   isDark = false;
+  isCollapsed = true;  // true یعنی بسته
+  isMobile = window.innerWidth < 768;
   selectedMenu: string = '';
   menuItems: any[] = [];
 
@@ -112,7 +116,6 @@ export class MainPageFormComponent {
 
 
   onMenuClick(item: any) {
-    debugger;
     const subSystemMainModel = new SubSystemMainModel();
     this.entityShowManagmentService.showTabOrModal({
       isShowInTab: item.isShowInTab ?? 1,
@@ -120,6 +123,14 @@ export class MainPageFormComponent {
       componentName: item.showModalModel.componentName,
       mainModel: JSON.parse(item.mainModelstr) ?? subSystemMainModel
     });
+  }
+
+
+  @HostListener('window:resize')
+  onResize() {
+    this.isMobile = window.innerWidth < 768;
+    if (!this.isMobile) this.isCollapsed = false; // دسکتاپ همیشه باز
+    if (this.isMobile) this.isCollapsed = true;   // موبایل بسته
   }
 
 }

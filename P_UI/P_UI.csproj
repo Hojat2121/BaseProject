@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<PropertyGroup>
 		<TypeScriptToolsVersion>5.8</TypeScriptToolsVersion>
@@ -8,10 +8,101 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <Content Remove="wwwroot\assets\.gitkeep" />
+	  <Content Remove="wwwroot\assets\dbf1\DSKKAR.DBF" />
+	  <Content Remove="wwwroot\assets\dbf1\DSKKAR00.DBF" />
+	  <Content Remove="wwwroot\assets\dbf1\DSKWOR.DBF" />
+	  <Content Remove="wwwroot\assets\dbf1\DSKWOR00.DBF" />
+	  <Content Remove="wwwroot\assets\dbf\DSKKAR.DBF" />
+	  <Content Remove="wwwroot\assets\dbf\DSKKAR00.DBF" />
+	  <Content Remove="wwwroot\assets\dbf\DSKWOR.DBF" />
+	  <Content Remove="wwwroot\assets\dbf\DSKWOR00.DBF" />
+	  <Content Remove="wwwroot\assets\downloadFiles\DSKKAR.DBF" />
+	  <Content Remove="wwwroot\assets\downloadFiles\DSKKAR00.dbf" />
+	  <Content Remove="wwwroot\assets\downloadFiles\DSKWOR.DBF" />
+	  <Content Remove="wwwroot\assets\downloadFiles\DSKWOR00.dbf" />
+	  <Content Remove="wwwroot\assets\downloadFiles\karEbtekar.apk" />
+	  <Content Remove="wwwroot\assets\fonts\1\IranNastaliq.TTF" />
+	  <Content Remove="wwwroot\assets\fonts\2\B Ziba_0.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\2\B-NAZANIN.TTF" />
+	  <Content Remove="wwwroot\assets\fonts\2\BNazanin.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\2\IranNastaliq.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\B Ziba_0.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\B-NAZANIN.TTF" />
+	  <Content Remove="wwwroot\assets\fonts\BNazanin.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\BRoya.eot" />
+	  <Content Remove="wwwroot\assets\fonts\BRoya.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\BRoya.woff" />
+	  <Content Remove="wwwroot\assets\fonts\Droid.Arabic.Naskh.Bold.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\IranNastaliq.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\IRANSansBold.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\IRANSansRegular.ttf" />
+	  <Content Remove="wwwroot\assets\fonts\iranyekanwebregular.woff" />
+	  <Content Remove="wwwroot\assets\icons\icon-128x128.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-144x144.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-152x152.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-192x192.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-384x384.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-512x512.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-72x72.png" />
+	  <Content Remove="wwwroot\assets\icons\icon-96x96.png" />
+	  <Content Remove="wwwroot\assets\icons\logo.png" />
+	  <Content Remove="wwwroot\assets\images\autumn.png" />
+	  <Content Remove="wwwroot\assets\images\Background.jpg" />
+	  <Content Remove="wwwroot\assets\images\Background2.jpg" />
+	  <Content Remove="wwwroot\assets\images\ckeck-sample.jpg" />
+	  <Content Remove="wwwroot\assets\images\ContractFinger.png" />
+	  <Content Remove="wwwroot\assets\images\KarEbtekarIcon.png" />
+	  <Content Remove="wwwroot\assets\images\loadermore.gif" />
+	  <Content Remove="wwwroot\assets\images\loadermore2.gif" />
+	  <Content Remove="wwwroot\assets\images\loadermore3.gif" />
+	  <Content Remove="wwwroot\assets\images\login-background.jpg" />
+	  <Content Remove="wwwroot\assets\images\login-background2.jpg" />
+	  <Content Remove="wwwroot\assets\images\login-background3.jpg" />
+	  <Content Remove="wwwroot\assets\images\Logo_2.png" />
+	  <Content Remove="wwwroot\assets\images\mellat.png" />
+	  <Content Remove="wwwroot\assets\images\personal-photo1.jpg" />
+	  <Content Remove="wwwroot\assets\images\shahr.png" />
+	  <Content Remove="wwwroot\assets\images\tejarat.png" />
+	  <Content Remove="wwwroot\assets\images\Untitled.jpg" />
+	  <Content Remove="wwwroot\assets\javaScripts\client.min.js" />
+	  <Content Remove="wwwroot\assets\screenshots\screenshot1.png" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.designer.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.designer.pack.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.chart.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.chart.pack.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.engine.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.engine.pack.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.export.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.export.pack.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.maps.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.maps.pack.js" />
+	  <Content Remove="wwwroot\assets\stimulsoft\stimulsoft.reports.pack.js" />
+	  <Content Remove="wwwroot\assets\styles\css\customBootstrap.css" />
+	  <Content Remove="wwwroot\assets\styles\css\font-awesome.min.css" />
+	  <Content Remove="wwwroot\assets\styles\css\general-theme.css" />
+	  <Content Remove="wwwroot\assets\styles\css\icons.css" />
+	  <Content Remove="wwwroot\assets\styles\css\SelectBox.css" />
+	  <Content Remove="wwwroot\assets\styles\css\tooltip.css" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\BRoya.eot" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\BRoya.ttf" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\BRoya.woff" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\fa-brands-400.woff2" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\fa-regular-400.woff2" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\fa-solid-900.woff2" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\IranNastaliq.ttf" />
+	  <Content Remove="wwwroot\assets\styles\webfonts\iranyekanwebregular.woff" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="ClosedXML" Version="0.105.0" />
 		<PackageReference Include="Microsoft.TypeScript.MSBuild" Version="5.8.3">
 		  <PrivateAssets>all</PrivateAssets>
 		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
+		<PackageReference Include="Stimulsoft.Reports.Engine.NetCore" Version="2024.3.2" />
+		<PackageReference Include="Stimulsoft.Reports.Web.NetCore" Version="2024.3.2" />
 		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
 	</ItemGroup>
 
@@ -22,7 +113,101 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Folder Include="ClientApp\src\app\features\public\infoType\models\" />
+		<Folder Include="ClientApp\src\app\features\public\infoType\services\" />
+		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-form\" />
+		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-list\" />
+		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-select\" />
 		<Folder Include="ClientApp\src\app\features\security\login\services\" />
+		<Folder Include="ClientApp\src\app\shared\components\sfn-technical-errors\" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\assets\.gitkeep" />
+	  <None Include="wwwroot\assets\dbf1\DSKKAR.DBF" />
+	  <None Include="wwwroot\assets\dbf1\DSKKAR00.DBF" />
+	  <None Include="wwwroot\assets\dbf1\DSKWOR.DBF" />
+	  <None Include="wwwroot\assets\dbf1\DSKWOR00.DBF" />
+	  <None Include="wwwroot\assets\dbf\DSKKAR.DBF" />
+	  <None Include="wwwroot\assets\dbf\DSKKAR00.DBF" />
+	  <None Include="wwwroot\assets\dbf\DSKWOR.DBF" />
+	  <None Include="wwwroot\assets\dbf\DSKWOR00.DBF" />
+	  <None Include="wwwroot\assets\downloadFiles\DSKKAR.DBF" />
+	  <None Include="wwwroot\assets\downloadFiles\DSKKAR00.dbf" />
+	  <None Include="wwwroot\assets\downloadFiles\DSKWOR.DBF" />
+	  <None Include="wwwroot\assets\downloadFiles\DSKWOR00.dbf" />
+	  <None Include="wwwroot\assets\downloadFiles\karEbtekar.apk" />
+	  <None Include="wwwroot\assets\fonts\1\IranNastaliq.TTF" />
+	  <None Include="wwwroot\assets\fonts\2\B Ziba_0.ttf" />
+	  <None Include="wwwroot\assets\fonts\2\B-NAZANIN.TTF" />
+	  <None Include="wwwroot\assets\fonts\2\BNazanin.ttf" />
+	  <None Include="wwwroot\assets\fonts\2\IranNastaliq.ttf" />
+	  <None Include="wwwroot\assets\fonts\B Ziba_0.ttf" />
+	  <None Include="wwwroot\assets\fonts\B-NAZANIN.TTF" />
+	  <None Include="wwwroot\assets\fonts\BNazanin.ttf" />
+	  <None Include="wwwroot\assets\fonts\BRoya.eot" />
+	  <None Include="wwwroot\assets\fonts\BRoya.ttf" />
+	  <None Include="wwwroot\assets\fonts\BRoya.woff" />
+	  <None Include="wwwroot\assets\fonts\Droid.Arabic.Naskh.Bold.ttf" />
+	  <None Include="wwwroot\assets\fonts\IranNastaliq.ttf" />
+	  <None Include="wwwroot\assets\fonts\IRANSansBold.ttf" />
+	  <None Include="wwwroot\assets\fonts\IRANSansRegular.ttf" />
+	  <None Include="wwwroot\assets\fonts\iranyekanwebregular.woff" />
+	  <None Include="wwwroot\assets\icons\icon-128x128.png" />
+	  <None Include="wwwroot\assets\icons\icon-144x144.png" />
+	  <None Include="wwwroot\assets\icons\icon-152x152.png" />
+	  <None Include="wwwroot\assets\icons\icon-192x192.png" />
+	  <None Include="wwwroot\assets\icons\icon-384x384.png" />
+	  <None Include="wwwroot\assets\icons\icon-512x512.png" />
+	  <None Include="wwwroot\assets\icons\icon-72x72.png" />
+	  <None Include="wwwroot\assets\icons\icon-96x96.png" />
+	  <None Include="wwwroot\assets\icons\logo.png" />
+	  <None Include="wwwroot\assets\images\autumn.png" />
+	  <None Include="wwwroot\assets\images\Background.jpg" />
+	  <None Include="wwwroot\assets\images\Background2.jpg" />
+	  <None Include="wwwroot\assets\images\ckeck-sample.jpg" />
+	  <None Include="wwwroot\assets\images\ContractFinger.png" />
+	  <None Include="wwwroot\assets\images\KarEbtekarIcon.png" />
+	  <None Include="wwwroot\assets\images\loadermore.gif" />
+	  <None Include="wwwroot\assets\images\loadermore2.gif" />
+	  <None Include="wwwroot\assets\images\loadermore3.gif" />
+	  <None Include="wwwroot\assets\images\login-background.jpg" />
+	  <None Include="wwwroot\assets\images\login-background2.jpg" />
+	  <None Include="wwwroot\assets\images\login-background3.jpg" />
+	  <None Include="wwwroot\assets\images\Logo_2.png" />
+	  <None Include="wwwroot\assets\images\mellat.png" />
+	  <None Include="wwwroot\assets\images\personal-photo1.jpg" />
+	  <None Include="wwwroot\assets\images\shahr.png" />
+	  <None Include="wwwroot\assets\images\tejarat.png" />
+	  <None Include="wwwroot\assets\images\Untitled.jpg" />
+	  <None Include="wwwroot\assets\javaScripts\client.min.js" />
+	  <None Include="wwwroot\assets\screenshots\screenshot1.png" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.designer.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.designer.pack.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.chart.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.chart.pack.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.engine.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.engine.pack.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.export.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.export.pack.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.maps.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.maps.pack.js" />
+	  <None Include="wwwroot\assets\stimulsoft\stimulsoft.reports.pack.js" />
+	  <None Include="wwwroot\assets\styles\css\customBootstrap.css" />
+	  <None Include="wwwroot\assets\styles\css\font-awesome.min.css" />
+	  <None Include="wwwroot\assets\styles\css\general-theme.css" />
+	  <None Include="wwwroot\assets\styles\css\icons.css" />
+	  <None Include="wwwroot\assets\styles\css\SelectBox.css" />
+	  <None Include="wwwroot\assets\styles\css\tooltip.css" />
+	  <None Include="wwwroot\assets\styles\webfonts\BRoya.eot" />
+	  <None Include="wwwroot\assets\styles\webfonts\BRoya.ttf" />
+	  <None Include="wwwroot\assets\styles\webfonts\BRoya.woff" />
+	  <None Include="wwwroot\assets\styles\webfonts\fa-brands-400.woff2" />
+	  <None Include="wwwroot\assets\styles\webfonts\fa-regular-400.woff2" />
+	  <None Include="wwwroot\assets\styles\webfonts\fa-solid-900.woff2" />
+	  <None Include="wwwroot\assets\styles\webfonts\IranNastaliq.ttf" />
+	  <None Include="wwwroot\assets\styles\webfonts\iranyekanwebregular.woff" />
 	</ItemGroup>
 
 </Project>

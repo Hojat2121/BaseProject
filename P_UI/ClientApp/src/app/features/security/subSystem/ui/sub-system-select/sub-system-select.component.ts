@@ -1,10 +1,10 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { SfnSelectBoxComponent } from 'src/app/shared/components/sfn-select-box/sfn-select-box.component';
 import { SubSystemService } from '../../services';
+import { SfnSelectBoxComponent } from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
 
 @Component({
-  selector: 'app-sub-system-select',
-  imports: [SfnSelectBoxComponent],
+  selector: 'sub-system-select',
+  imports: [SfnSelectBoxComponent,],
   templateUrl: './sub-system-select.component.html',
   styleUrl: './sub-system-select.component.css',
   standalone: true
@@ -13,7 +13,11 @@ export class SubSystemSelectComponent {
   constructor(private subSystemService: SubSystemService) {
   }
   @Input() displayExpr: string  = 'subSystemName';
-  @Input() valueExpr: string  = 'recordID';
+  @Input() valueExpr: string = 'recordID';
+
+  @Input() ngModelValue: any = null;
+  @Output() ngModelValueChange = new EventEmitter();
+
   @Output() onselected = new EventEmitter<object>();
 
   apiUrl: string = '';

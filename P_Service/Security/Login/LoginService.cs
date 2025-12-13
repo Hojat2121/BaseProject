@@ -1,12 +1,6 @@
-﻿using Azure.Core;
-using P_DAL;
+﻿using P_DAL;
+using P_Model;
 using P_Model.Security.Login;
-using P_Model.SfnSystemModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace P_Service.Security.Login
 {

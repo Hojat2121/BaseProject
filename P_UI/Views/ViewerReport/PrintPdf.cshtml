@@ -1,0 +1,16 @@
+﻿@using Stimulsoft.Report.Mvc;
+
+@{
+    ViewBag.Title = "PrintPdf";
+}
+
+
+@Html.StiNetCoreViewer(new StiNetCoreViewerOptions()
+    {
+        Actions =
+        {
+            GetReport = "GetReport",
+            ViewerEvent = "ViewerEvent"
+        }
+    })
+

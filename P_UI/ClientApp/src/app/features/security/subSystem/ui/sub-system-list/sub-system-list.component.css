@@ -1,2 +1,32 @@
-﻿body {
+.grid-with-links {
+  position: relative;
 }
+
+.links-toggle-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1001;
+  background: #1890ff;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.links-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%; /* هم ارتفاع با grid */
+  width: 250px;
+  background: #fff;
+  box-shadow: 2px 0 8px rgba(0,0,0,0.15);
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 1000;
+}
+
+  .links-panel.open {
+    transform: translateX(0);
+  }

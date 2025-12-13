@@ -1,9 +1,31 @@
-<div class="toolbar">
-  <button *ngFor="let tool of toolbars"
-          (click)="tool.onClick()"
+<div class="toolbar-div" #toolbarContainer>
+  <button *ngFor="let tool of visibleTools"
           class="toolbar-btn"
+          (mouseenter)="tool.showTip = true"
+          (mouseleave)="tool.showTip = false"
+          (click)="tool.onClick(tool)"
           nz-tooltip
+          nzTooltipPlacement="top"
+          [nzTooltipVisible]="tool.showTip"
           [nzTooltipTitle]="tool.title">
-    <i [ngClass]="tool.icon" [ngStyle]="{'color': tool.iconColor }"></i>
+
+    <i [ngClass]="tool.icon"></i>
+  </button>
+
+  <!-- دکمه سه نقطه -->
+  <button *ngIf="hiddenTools.length > 0"
+          nz-dropdown
+          [nzDropdownMenu]="menu"
+          class="toolbar-btn">
+    <i class="fas fa-ellipsis-h"></i>
   </button>
 </div>
+
+<nz-dropdown-menu #menu="nzDropdownMenu">
+  <ul nz-menu>
+    <li nz-menu-item *ngFor="let tool of hiddenTools" (click)="tool.onClick(tool)">
+      <i [ngClass]="tool.icon" style="margin-left:6px;"></i>
+      {{tool.title}}
+    </li>
+  </ul>
+</nz-dropdown-menu>

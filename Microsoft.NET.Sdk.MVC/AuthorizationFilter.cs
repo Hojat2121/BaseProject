@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using P_Model;
 using P_Model.Security.Login;
 using P_Model.SfnSystemModels;
-using P_Service.Report.ReportTools;
+using P_Service.Report.ReportTools_service;
 using P_Service.Security.CallActionLog;
 using System.Reflection;
 
@@ -88,7 +88,13 @@ public class AuthorizationFilter : IAsyncActionFilter
         try
         {
             var argType = firstArg?.GetType();
-            argType?.GetProperty("CurrentUserRecordID")?.SetValue(firstArg, result.NewRowRecordID);
+            var userId = context.HttpContext.User.FindFirst("UserId")?.Value;
+            if (Guid.TryParse(userId, out var guid))
+            {
+                argType?.GetProperty("CurrentUserRecordID")?.SetValue(firstArg, guid);
+            }
+
+            //argType?.GetProperty("CurrentUserRecordID")?.SetValue(firstArg, context.HttpContext.User.FindFirst("UserId")?.Value);
             argType?.GetProperty("ActionMethodNames")?.SetValue(firstArg, result.SelectedList.Select(a => a.ActionMethodName).ToList());
             argType?.GetProperty("IsAdmin")?.SetValue(firstArg, result.SelectedList.FirstOrDefault()?.IsAdmin ?? false);
         }

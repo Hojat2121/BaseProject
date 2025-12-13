@@ -3,8 +3,6 @@ import { ShowAlertModalModel } from '../../public-models/show-alert-modal';
 import { SfnComponentsService } from '../../public-service/sfnComponents.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { SfnButtonComponent } from '../sfn-button/sfn-button.component';
-import { SfnTextAreaComponent } from '../sfn-text-area/sfn-text-area.component';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -18,8 +16,6 @@ import { NzInputModule } from 'ng-zorro-antd/input';
   imports: [
     CommonModule,
     FormsModule,
-    SfnButtonComponent,
-    SfnTextAreaComponent,
     NzModalModule,
     NzButtonModule,
     NzIconModule,

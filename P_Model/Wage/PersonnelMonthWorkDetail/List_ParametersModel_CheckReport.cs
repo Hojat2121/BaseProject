@@ -8,6 +8,6 @@ namespace P_Model
     {
         public Guid? ProjectRecordID { set; get; }
         public DateTime? PersonnelMonthWorkDate { set; get; }
-        public string MonthIndex { set; get; }
+        public string? MonthIndex { set; get; }
     }
 }

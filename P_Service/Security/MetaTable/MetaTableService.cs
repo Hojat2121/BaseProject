@@ -67,12 +67,12 @@ namespace P_Service.Report.MetaTable
             return Task.FromResult<mdlResponse<List_SelectModel_MetaTable>>(mdlResponseObj);
         }
 
-        public Task<mdlResponse<List_SelectModel_MetaTable>> UpdateMetaTableAsync(Update_ParametersModel_MetaTable update_ParametersModel_MetaTable)
+        public Task<mdlResponse<List_SelectModel_MetaTable>> UpdateMetaTableAsync(Insert_ParametersModel_MetaTable insert_ParametersModel_MetaTable)
         {
             mdlResponse<List_SelectModel_MetaTable> mdlResponseObj = new mdlResponse<List_SelectModel_MetaTable>();
             try
             {
-                mdlResponseObj = DapperDALObj.UpdateAsync<Update_ParametersModel_MetaTable, List_SelectModel_MetaTable>(update_ParametersModel_MetaTable, "[sec].SP_MetaTable_Save").Result;
+                mdlResponseObj = DapperDALObj.UpdateAsync<Insert_ParametersModel_MetaTable, List_SelectModel_MetaTable>(insert_ParametersModel_MetaTable, "[sec].SP_MetaTable_Save").Result;
             }
             catch (Exception ex)
             {

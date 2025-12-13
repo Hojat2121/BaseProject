@@ -1,4 +1,4 @@
-﻿using P_Model.SfnSystemModels;
+﻿using P_Model;
 
 [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = false)]
 public class AuthorizationMetadataAttribute : Attribute

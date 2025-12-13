@@ -1,5 +1,13 @@
-:host {
+/*:host {
   display: block;
   min-width: 600px;
   min-height: 400px;
 }
+
+
+*/
+.ant-modal-body {
+  overflow: hidden !important;
+  padding: 0px !important;
+}
+

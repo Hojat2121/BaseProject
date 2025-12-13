@@ -1,6 +1,8 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
+import { AppConfigService } from '../../public-service/sfnAppConfigService';
 
 @Component({
   selector: 'sfn-search-box',
@@ -11,9 +13,15 @@ import { FormsModule } from '@angular/forms';
 })
 export class SfnSearchBoxComponent implements OnInit {
 
-  constructor() { }
+  constructor(
+  ) { }
 
-  ngOnInit() { }
+  ngOnInit() {
+
+  }
+
+
+  private themeSubscription?: Subscription;
 
   @Input() placeholder: string = 'جستجو ...';
 

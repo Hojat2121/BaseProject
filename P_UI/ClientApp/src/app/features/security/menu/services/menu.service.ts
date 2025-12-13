@@ -1,121 +1,143 @@
 import { Injectable } from '@angular/core';
-import {
-  ResponseModel,
-  EntityMultiRecordIDModel,
-  ShowModalModel
-} from 'src/app/shared/public-models';
-import {
-  SfnServerPortService,
-  SfnModalService,
-  SfnToolsService
-} from 'src/app/shared/public-service';
-
 import { MenuMainModel } from '../models';
+import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
+import { SfnServerPortService, SfnToolsService } from '../../../../shared/public-service';
+import { ResponseModel } from '../../../../shared/public-models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MenuService {
-  public readonly listUrl = 'api/security/menu/ListMenu';
-  public readonly comboBoxListUrl = 'api/security/menu/ListMenuForComboBox';
-
   constructor(
     private sfnServerPortService: SfnServerPortService,
-    private sfnModalService: SfnModalService,
-    private sfnToolsService: SfnToolsService
+    private entityShowManagmentService: EntityShowManagmentService,
+    private sfnToolsService: SfnToolsService,
   ) { }
 
-  showForm(menuMainModel: MenuMainModel | null, parentList: any): void {
-    let modalTitle = 'منو جدید';
+  public listUrl = 'api/security/menu/ListMenu';
+  public comboBoxListUrl = 'api/security/menu/ListMenuForComboBox';
 
-    if (menuMainModel && menuMainModel.recordID) {
-      modalTitle = `ویرایش منو ${menuMainModel.menuName}`;
+
+  getViewReportTokenForFormList(menuMainModel: MenuMainModel) {
+    return this.sfnServerPortService.post('api/security/menu/ViewReportList', menuMainModel);
+  }
+
+  /**
+   * نمایش فرم منو
+   */
+  showForm(menuMainModel: MenuMainModel | null, parentList: any, isShowInTab: boolean = true) {
+    let modalTitle = 'منو جدید';
+    if (menuMainModel != null && menuMainModel?.recordID) {
+      this.getMenuList({ recordID: menuMainModel.recordID })
+        .then((responseModel: ResponseModel | null) => {
+          if (responseModel?.selectedList?.length) {
+            menuMainModel = responseModel.selectedList[0];
+            modalTitle = 'ویرایش ' + (menuMainModel?.menuName ?? '');
+          }
+
+          this.entityShowManagmentService.showTabOrModal({
+            isShowInTab: isShowInTab,
+            title: modalTitle,
+            componentName: 'menu-form',
+            parentList: parentList,
+            mainModel: menuMainModel ?? this.getDefaultModel()
+          });
+        });
     } else {
+      // همیشه مدل پیش‌فرض داشته باشیم
       if (!menuMainModel) {
         menuMainModel = this.getDefaultModel();
       }
+      this.entityShowManagmentService.showTabOrModal({
+        isShowInTab: isShowInTab,
+        title: modalTitle,
+        componentName: 'menu-form',
+        parentList: parentList,
+        mainModel: menuMainModel ?? this.getDefaultModel()
+      });
     }
-
-    const showModalModel: ShowModalModel = {
-      dynamicObject: null,
-      menuFilterName: '',
-      modalTitle,
-      componentName: 'menu-form-shell',
-      notShowParts: '',
-      parentList,
-      isFixedBox: false,
-      onClick: () => { },
-      height: null
-    };
-
-    const openedComponent = this.sfnModalService.open(showModalModel);
-    openedComponent.instance.mainModel = menuMainModel;
-    openedComponent.instance.showModalModel = showModalModel;
   }
 
-  showlist(menuMainModel: MenuMainModel): void {
-    // این متد خالی است - می‌توان در آینده پیاده‌سازی کرد
-  }
 
-  getMenuList(menuMainModel: MenuMainModel) {
-    return this.sfnServerPortService.post(this.listUrl, menuMainModel);
-  }
 
-  deleteMenu(model: EntityMultiRecordIDModel) {
-    return this.sfnServerPortService.post('api/security/Menu/DeleteMenu', model);
-  }
-
-  updateMenu(model: MenuMainModel) {
-    return this.sfnServerPortService.post('api/security/Menu/UpdateMenu', model);
-  }
-
-  insertMenu(model: MenuMainModel) {
-    return this.sfnServerPortService.post('api/security/Menu/InsertMenu', model);
-  }
-
-  async getPageMenu(model: MenuMainModel): Promise<any> {
-    const data = await this.sfnServerPortService.post(
-      'api/security/Menu/ListMenuForPageMenu',
-      model
+  /**
+   * دریافت لیست منو‌ها
+   */
+  getMenuList(menuMainModel: Partial<MenuMainModel>) {
+    return this.sfnServerPortService.post(
+      'api/security/Menu/ListMenu',
+      menuMainModel
     );
-
-    if (data && data.resultTypeCode === 0) {
-      data.selectedList = this.sfnToolsService.listToTree(data.selectedList);
-    }
-
-    return data;
   }
 
+
+  getPageMenu(menuMainModel: MenuMainModel) {
+    return this.sfnServerPortService.post('api/security/Menu/ListMenuForPageMenu', menuMainModel).then((data:any) => {
+
+      if (data.resultTypeCode == 0)
+        data.selectedList = this.sfnToolsService.listToTree(data.selectedList);
+      return data;
+    });
+  }
+
+  /**
+   * حذف منو
+   */
+  deleteMenu(recordID: string | null) {
+    return this.sfnServerPortService.post(
+      'api/security/Menu/DeleteMenu',
+      { recordID: recordID }
+    )
+  }
+
+  /**
+   * بروزرسانی منو
+   */
+  updateMenu(menuMainModel: Partial<MenuMainModel>) {
+    return this.sfnServerPortService.post(
+      'api/security/Menu/UpdateMenu',
+      menuMainModel
+    );
+  }
+
+  /**
+   * درج منو جدید
+   */
+  insertMenu(menuMainModel: Partial<MenuMainModel>) {
+    return this.sfnServerPortService.post(
+      'api/security/Menu/InsertMenu',
+      menuMainModel
+    );
+  }
+
+  /**
+   * مدل پیش‌فرض
+   */
   getDefaultModel(): MenuMainModel {
-    const model = new MenuMainModel();
-    model.isActive = true;
-    return model;
+    const menuMainModel = new MenuMainModel();
+    menuMainModel.isActive = true;
+    return menuMainModel;
   }
 
-  validateModel(model: MenuMainModel): ResponseModel {
-    const response = new ResponseModel();
-    response.resultMessageList.push('عملیات باموفقیت انجام گردید.');
-    response.resultTypeCode = 0;
+  /**
+   * اعتبارسنجی مدل
+   */
+  validateModel(mainModel: Partial<MenuMainModel>): ResponseModel {
+    const responseModel = new ResponseModel();
+    responseModel.resultMessageList.push('عملیات باموفقیت انجام گردید.');
+    responseModel.resultTypeCode = 0;
 
-    if (!model.menuName) {
-      response.resultMessageList.push('لطفا نام منو را وارد نمایید.');
-      response.resultTypeCode = -40;
+    if (!mainModel.menuName) {
+      responseModel.resultMessageList.push('لطفا نام منو را وارد نمایید.');
+      responseModel.resultTypeCode = -40;
     }
 
-    const hasParent = !!model.parentMenuRecordID;
-    const isComponentNameEmpty = !model.componentName;
+    // اینجا می‌تونی اعتبارسنجی insert/update رو اضافه کنی
 
-    if (hasParent && isComponentNameEmpty) {
-      response.resultMessageList.push('لطفا نام کامپوننت را وارد نمایید.');
-      response.resultTypeCode = -40;
+    if (responseModel.resultTypeCode !== 0) {
+      responseModel.resultMessageList[0] = 'عملیات انجام نگرفت';
     }
 
-    // insert or update logic can be added here if needed
-
-    if (response.resultTypeCode !== 0) {
-      response.resultMessageList[0] = 'عملیات انجام نگرفت';
-    }
-
-    return response;
+    return responseModel;
   }
 }
