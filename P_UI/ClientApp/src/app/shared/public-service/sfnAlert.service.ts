@@ -37,7 +37,7 @@ export class SfnAlertService {
           if (responseModelOrAlertText.newRowRecordID != null) {
             //let callActionLogMainModel: CallActionLogMainModel = new CallActionLogMainModel();
             //callActionLogMainModel.recordID = responseModelOrAlertText.newRowRecordID;
-            //callActionLogMainModel._Description = description;
+            //callActionLogMainModel.description = description;
             //this.sfnServerPortService.post('/api/security/CallActionLog/UpdateCallActionLogAsync', callActionLogMainModel).then((responseModel: ResponseModel) => {
             //  this.alert(responseModel);
             //})

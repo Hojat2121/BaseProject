@@ -4,7 +4,6 @@ namespace P_Model
     { 
         public Guid? ModifyByRecordID { set; get; } 
         public Guid? ParentRecordID { set; get; } 
-        public Guid? RecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public string? CreateByName { set; get; } 
         public string? ModifyByName { set; get; } 

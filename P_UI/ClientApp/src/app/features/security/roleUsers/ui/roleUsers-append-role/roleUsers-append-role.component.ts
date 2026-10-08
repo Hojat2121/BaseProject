@@ -1,5 +1,5 @@
 import {  Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { RoleUsersService } from '../../services';
 import { RoleUsersMainModel } from '../../models';
@@ -14,7 +14,7 @@ import { RoleMainModel } from '../../../role/models';
 @Component({
   selector: 'roleUsers-append-role',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnButtonComponent, RoleListComponent, RoleUsersListComponent],
+  imports: [FormsModule, SfnButtonComponent, RoleListComponent, RoleUsersListComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './roleUsers-append-role.component.html'
 })

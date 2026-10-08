@@ -1,7 +1,3 @@
-/* You can add global styles to this file, and also import other style files */
-@import "../node_modules/ag-grid-community/styles/ag-grid.css";
-@import "../node_modules/ag-grid-community/styles/ag-theme-alpine.css";
-
 
 .toolbar-left {
   direction: rtl; /* سایت شما RTL هست، این رو نگه داریم */
@@ -145,6 +141,7 @@
 }
 
 
+
 .sfn-entity-list {
   container-type: inline-size; /* فعال کردن container query */
 }
@@ -180,64 +177,69 @@ input:disabled {
 }
 
 
-/*...........................  dark   ........*/
 
-
-
-body.dark {
-  /* پس‌زمینه و رنگ متن برای اجزای مودال، تب‌ها و فرم‌ها */
-  .ant-modal-header, .ant-modal-footer, .ant-modal-body, .ant-modal-title, label, nz-select-top-control, nz-select-clear, input, button, .main-div-them.dark .ant-tabs, .main-div-them.dark .ant-tabs-nav, .main-div-them.dark .ant-tabs-tab,nz-select-arrow
-               {
-            background-color: rgb(42, 42, 42) !important;
-            color: #a3a3a3 !important;
-          }
-
-          /* رنگ placeholderها */
-          input::placeholder,
-          textarea::placeholder {
-            color: #b3b3b3 !important;
-          }
-
-          /* حالت ویژه برای فایرفاکس */
-          input::-moz-placeholder,
-          textarea::-moz-placeholder {
-            color: #b3b3b3 !important;
-          }
-
-
-          .sfn-button-class, .sfn-text-box-class {
-            background: rgb(52 52 52) !important;
-            color: #a3a3a3 !important;
-          }
-
-
-          /* Chrome, Safari, Edge */
-          input::placeholder,
-          textarea::placeholder {
-            color: #b3b3b3 !important;
-          }
-
-          /* Firefox */
-          input::-moz-placeholder,
-          textarea::-moz-placeholder {
-            color: #e5e5e5 !important;
-          }
-
-
-          nz-content {
-            background-color: #2a2a2a;
-          }
-
-          .sfn-text-box-class:disabled {
-            border: 1px solid #464646 !important;
-            background-color: #2b2a2a !important;
-            color: #555 !important;
-          }
-
-.linksBtnRow {
-  background-color: #222628;
+.ant-modal-header {
+  padding: 5px 24px !important;
 }
 
+.ant-modal-close-x {
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 35px !important;
+}
+
+.ant-modal-close {
+  top: 5px !important;
+  left: 5px !important;
+}
+/*...........................  dark   ........*/
+body.dark {
+  /* پس‌زمینه و رنگ متن برای اجزای مودال، تب‌ها و فرم‌ها */
+  .ant-modal-header, .ant-modal-footer, .ant-modal-body, .ant-modal-title, label, nz-select-top-control, nz-select-clear, input, button, .main-div-them.dark .ant-tabs, .main-div-them.dark .ant-tabs-nav, .main-div-them.dark .ant-tabs-tab, nz-select-arrow {
+    background-color: rgb(42, 42, 42) !important;
+    color: #a3a3a3 !important;
+  }
+    /* رنگ placeholderها */
+    input::placeholder,
+    textarea::placeholder {
+      color: #b3b3b3 !important;
+    }
+    /* حالت ویژه برای فایرفاکس */
+    input::-moz-placeholder,
+    textarea::-moz-placeholder {
+      color: #b3b3b3 !important;
+    }
+
+
+  .sfn-button-class, .sfn-text-box-class {
+    background: rgb(52 52 52) !important;
+    color: #a3a3a3 !important;
+  }
+  /* Chrome, Safari, Edge */
+  input::placeholder,
+  textarea::placeholder {
+    color: #b3b3b3 !important;
+  }
+  /* Firefox */
+  input::-moz-placeholder,
+  textarea::-moz-placeholder {
+    color: #e5e5e5 !important;
+  }
+
+
+  nz-content {
+    background-color: #2a2a2a;
+  }
+
+  .sfn-text-box-class:disabled {
+    border: 1px solid #464646 !important;
+    background-color: #2b2a2a !important;
+    color: #555 !important;
+  }
+
+  .linksBtnRow {
+    background-color: #222628;
+  }
 }
 
 
@@ -249,6 +251,13 @@ body.light .sfn-text-box-class:disabled {
 
 
 
+/*-----*/
+.ant-modal-body {
+  height: auto !important;
+}
 
 
 
+.TabColumn {
+  padding: 5px !important;
+}

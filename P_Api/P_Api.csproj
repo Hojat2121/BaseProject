@@ -21,4 +21,9 @@
     <ProjectReference Include="..\P_Service\P_Service.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Controllers\AOTTest\" />
+    <Folder Include="Controllers\AOTTest\Pol\" />
+  </ItemGroup>
+
 </Project>

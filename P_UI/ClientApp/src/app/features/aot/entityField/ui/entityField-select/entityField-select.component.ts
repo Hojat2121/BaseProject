@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { EntityFieldService } from '../../services';
+import { EntityFieldService } from '../../services/entityField.service';
 import { SfnSelectBoxComponent } from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
 
 @Component({

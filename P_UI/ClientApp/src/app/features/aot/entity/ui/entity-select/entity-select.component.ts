@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { EntityService } from '../../services';
+import { EntityService } from '../../services/entity.service';
 import { SfnSelectBoxComponent } from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
 
 @Component({
@@ -19,6 +19,7 @@ export class EntitySelectComponent {
   @Output() ngModelValueChange = new EventEmitter();
 
   @Output() onselected = new EventEmitter<object>();
+  @Output() onchanged = new EventEmitter<any>();
 
   apiUrl: string = '';
   ngOnInit() {

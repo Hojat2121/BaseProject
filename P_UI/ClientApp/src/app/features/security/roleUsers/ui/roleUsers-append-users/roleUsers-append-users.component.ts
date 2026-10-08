@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RoleUsersService } from '../../services';
 import { RoleUsersMainModel } from '../../models';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
@@ -16,7 +16,7 @@ import { UsersMainModel } from '../../../users/models';
 @Component({
   selector: 'roleUsers-append-users',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnButtonComponent, UsersListComponent, RoleUsersListComponent],
+  imports: [FormsModule, SfnButtonComponent, UsersListComponent, RoleUsersListComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './roleUsers-append-users.component.html'
 })

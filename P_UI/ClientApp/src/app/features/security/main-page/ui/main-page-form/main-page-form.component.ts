@@ -81,10 +81,10 @@ export class MainPageFormComponent {
       let menuMainModel = new MenuMainModel();
       menuMainModel.subSystemRecordID = selectedItem.recordID;
       menuMainModel.pageSize = 999999;
-      //this.subSystemEnName = selectedItem._Description;
+      //this.subSystemEnName = selectedItem.description;
 
 
-      //if (selectedItem._Description == 'AccSubSystem') {
+      //if (selectedItem.description == 'AccSubSystem') {
       //  let fiscalYearMainModel: FiscalYearMainModel = new FiscalYearMainModel();
       //  fiscalYearMainModel.alwaysFilterName = 'GetLastYear'
       //  this.fiscalYearService.getFiscalYearList(fiscalYearMainModel).then((responseModel: ResponseModel) => {

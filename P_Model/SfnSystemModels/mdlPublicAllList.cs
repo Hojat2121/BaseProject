@@ -6,7 +6,7 @@ namespace P_Model
 {
     public class mdlPublicAllList
     {
-
+        public int TotalCount { get; set; }
         public Int32? RowNum { set; get; }
         public Int64? NumberCode { set; get; }
         public Boolean IsActive { set; get; }
@@ -17,7 +17,7 @@ namespace P_Model
         public DateTime? CreateByDate { set; get; }
         public string? PersianCreateByDate { set; get; }
         public Int32? ShowIndex { set; get; }
-        public string? _Description { set; get; }
+        public string? Description { set; get; }
 
         public Guid? RecordID { set; get; }
         public Guid? ModifyByRecordID { set; get; }

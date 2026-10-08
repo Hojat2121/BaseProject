@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { LoginMainModel } from '../../models';
 import { LoginRecevedMainModel } from '../../models/login-receved-main-model';
 import { SfnClientInformationService, SfnToolsService } from '../../../../../shared/public-service';
@@ -15,7 +15,7 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login-form',
-  imports: [FormsModule,CommonModule, SfnTextBoxComponent, SfnButtonComponent, SfnSwitchComponent],
+  imports: [FormsModule, SfnTextBoxComponent, SfnButtonComponent, SfnSwitchComponent],
   templateUrl: './login-form.component.html',
   styleUrls: ['./login-form.component.css'],
   standalone: true

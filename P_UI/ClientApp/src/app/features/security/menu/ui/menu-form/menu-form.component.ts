@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzInputModule } from 'ng-zorro-antd/input';
@@ -19,7 +19,6 @@ import { AppConfigService } from '../../../../../shared/public-service/sfnAppCon
   selector: 'menu-form',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     NzTabsModule,
     NzInputModule,
@@ -28,7 +27,7 @@ import { AppConfigService } from '../../../../../shared/public-service/sfnAppCon
     SfnButtonComponent,
     SubSystemSelectComponent,
     MenuSelectComponent
-  ],
+],
   templateUrl: './menu-form.component.html',
   styleUrls: ['./menu-form.component.css']
 })
@@ -68,11 +67,15 @@ export class MenuFormComponent {
     else
       res = await this.menuService.updateMenu(this.mainModel);
 
+    if (res && res?.resultTypeCode == 0) {
+      this.modalRef?.close();
+    }
+    this.responseHandler.handleResponse(res);
+    this.parentList?.loadData();
+
     if (!res) return;
 
-    this.responseHandler.handleResponse(res);
-    this.modalRef?.close();
-    this.parentList?.loadData();
+
   }
 
 

@@ -6,7 +6,6 @@ namespace P_Model
         public Guid? ModifyByRecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public Guid? PersonnelRecordID { set; get; } 
-        public Guid? RecordID { set; get; } 
         public string? CreateByName { set; get; } 
         public string? ModifyByName { set; get; } 
         public string? PersonnelName { set; get; } 
@@ -21,7 +20,6 @@ namespace P_Model
         public string? PersianCreateByDate { set; get; } 
         public DateTime? ModifyByDate { set; get; } 
         public string? PersianModifyByDate { set; get; } 
-        public Boolean? IsActive { set; get; }
         public string? Mobile { set; get; }
 
 

@@ -8,7 +8,6 @@ namespace P_Model
     public class List_ParametersModel_Menu : mdlPublicAllListParameters
     {
         public Guid? ActionMethodRecordID { get; set; }
-        public Guid? RecordID { get; set; }
         public Guid? ParentMenuRecordID { get; set; }
         public Guid? SubSystemRecordID { get; set; }
         public Guid? CreateByRecordID { get; set; }
@@ -21,7 +20,7 @@ namespace P_Model
         public string? MenuName { get; set; }
         public string? ComponentName { get; set; }
         public string? ModalTitle { get; set; }
-        public string? _Description { get; set; }
+        public string? Description { get; set; }
         public string? NotShowParts { get; set; }
         public string? Icon { get; set; }
         public int? ShowIndex { get; set; }

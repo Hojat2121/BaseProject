@@ -1,0 +1,220 @@
+﻿using P_DAL;
+using P_Model;
+using P_Service.GeneralService;
+using P_Service.Report.Entity;
+using Stimulsoft.Blockly.Model;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
+{
+    public class AngularFormTSGenerator
+    {
+
+        private readonly RequestContext _request;
+        public AngularFormTSGenerator(RequestContext request)
+        {
+            DapperDALObj = new DapperDAL(request);
+            GeneralToolsObj = new GeneralTools(request);
+            _request = request;
+        }
+        DapperDAL DapperDALObj;
+        GeneralTools GeneralToolsObj;
+        List<List_SelectModel_EntityField> JoinedFields;
+
+        public async Task<mdlResponse<List_SelectModel_Entity>> Generat(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
+        {
+            JoinedFields = entityFields.Where(field => field.IsRelationship).ToList();
+
+            string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
+
+            string htmlPath =
+                Path.Combine(
+                    mainPath,
+                    "P_UI",
+                    "ClientApp",
+                    "src",
+                    "app",
+                    "features",
+                    entity.ModuleFolderNameLower,
+                    entity.EntityEnNameLower,
+                    "ui",
+                    $"{entity.EntityEnNameLower}-form"
+                );
+
+            // اگر پوشه وجود نداشت، ایجادش کن
+            Directory.CreateDirectory(htmlPath);
+
+            // تولید HTML
+            string html = GenerateTs(entity);
+
+            // مسیر فایل HTML
+            string htmlFilePath =
+                Path.Combine(
+                    htmlPath,
+                    $"{entity.EntityEnNameLower}-form.component.ts"
+                );
+
+            // ذخیره فایل
+            await File.WriteAllTextAsync(
+                htmlFilePath,
+                html,
+                Encoding.UTF8
+            );
+
+            return new mdlResponse<List_SelectModel_Entity>()
+            {
+                ResultTypeCode = 0,
+                SelectedList = new List<List_SelectModel_Entity>()
+                 {
+                 entity
+                  }
+            };
+        }
+
+        private string GenerateTs(List_SelectModel_Entity entity)
+        {
+
+            string imports = string.Empty;
+            string entityModuleName = string.Empty;
+            string onChangeMethods = string.Empty;
+
+            foreach (var joinedField in JoinedFields
+                .GroupBy(x => x.RelationshipEntityEnNameUpper)
+                .Select(x => x.First()))
+            {
+                imports += $$"""
+        import { {{joinedField.RelationshipEntityEnNameUpper}}SelectComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-select/{{joinedField.RelationshipEntityEnNameLower}}-select.component';
+        """;
+
+                entityModuleName +=
+                    $"  {joinedField.RelationshipEntityEnNameUpper}SelectComponent,";
+
+                onChangeMethods += $$"""
+                      on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
+          
+
+                       }
+                """;
+
+            }
+
+            string modelName = $"{entity.EntityEnNameUpper}MainModel";
+            string serviceName = $"{entity.EntityEnNameUpper}Service";
+            string componentName = $"{entity.EntityEnNameUpper}FormComponent";
+
+            //string entityName = new GeneralTools(_request).ToCamelCase(entityEnName);
+            //string fileName = new GeneralTools(_request).ToCamelCase(entityEnName);
+
+            var ts = new StringBuilder();
+
+            ts.AppendLine($$"""
+import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { NzTabsModule } from 'ng-zorro-antd/tabs';
+import { {{modelName}} } from '../../models/{{entity.EntityEnNameLower}}-main-model';
+import { {{serviceName}} } from '../../services/{{entity.EntityEnNameLower}}.service';
+import { NzModalRef } from 'ng-zorro-antd/modal';
+import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
+import { ResponseModel } from '../../../../../shared/public-models';
+import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
+import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
+{{imports}}
+
+
+@Component({
+  selector: '{{entity.EntityEnNameLower}}-form',
+  standalone: true,
+  imports: [
+    FormsModule,
+    NzTabsModule,
+    SFN_FORM_ELEMENTS,
+
+   {{entityModuleName}}
+
+  ],
+  templateUrl: './{{entity.EntityEnNameLower}}-form.component.html',
+  styleUrls: ['./{{entity.EntityEnNameLower}}-form.component.css']
+})
+export class {{componentName}} {
+
+  @Input() mainModel: {{modelName}} = new {{modelName}}();
+  @Output() mainModelChange = new EventEmitter<{{modelName}}>();
+
+  @Input() parentList: any;
+
+  position: any;
+  nzType: any;
+  theme: any;
+
+  constructor(
+    private config: AppConfigService,
+    private {{entity.EntityEnNameLower}}Service: {{serviceName}},
+    private responseHandler: ResponseHandlerService,
+    @Optional() private modalRef?: NzModalRef<{{componentName}}>
+  ) {
+    this.position = this.config.tabPosition;
+    this.nzType = this.config.nzType;
+    this.theme = this.config.currentTheme;
+  }
+
+  ngOnInit() {
+    this.mainModel = this.mainModel ?? new {{modelName}}();
+  }
+
+  ngOnChanges(changes: SimpleChanges) {
+    // اگر لازم بود تغییرات را مدیریت کن
+  }
+
+  async save() {
+    let res: ResponseModel<any> | null;
+
+    if (this.mainModel.recordID == null)
+      res = await this.{{entity.EntityEnNameLower}}Service.insert{{entity.EntityEnNameUpper}}(this.mainModel);
+    else
+      res = await this.{{entity.EntityEnNameLower}}Service.update{{entity.EntityEnNameUpper}}(this.mainModel);
+
+    if (res?.resultTypeCode == 0) {
+      this.modalRef?.close();
+    }
+
+    this.responseHandler.handleResponse(res);
+    this.parentList?.loadData();
+  }
+
+  async onDelete() {
+    if (!this.mainModel.recordID) return;
+
+    let delRes = await this.responseHandler.showDeleteYesNoModal();
+
+    if (delRes) {
+
+      let res: ResponseModel | null =
+        await this.{{entity.EntityEnNameLower}}Service.delete{{entity.EntityEnNameUpper}}(this.mainModel.recordID);
+
+      if (res?.resultTypeCode == 0) {
+        this.modalRef?.close();
+      }
+
+      this.responseHandler.handleResponse(res);
+      this.parentList?.loadData();
+    }
+
+  }
+    {{onChangeMethods}}
+}
+""");
+
+            return ts.ToString();
+        }
+
+
+
+
+    }
+}

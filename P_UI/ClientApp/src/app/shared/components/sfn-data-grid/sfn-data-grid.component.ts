@@ -27,7 +27,24 @@ export class SfnDataGridComponent implements OnInit, OnDestroy {
 
   @Input() columns: any[] = [];
   @Input() apiUrl!: string;
-  @Input() filterModel: any = {};
+
+
+  private filterModel: any = {};
+  @Input('filterModel')
+  set filterModelInner(value: any) {
+
+    this.filterModel = value;
+
+    // اگر Grid آماده است، اطلاعات را دوباره بخوان
+    if (this.gridApi) {
+      this.currentPage = 1;
+      this.loadData();
+    }
+  }
+
+
+
+
   @Input() linksBtn: any = [];
   @Input() isCollapsedLinkDiv = true;
 
@@ -92,7 +109,7 @@ export class SfnDataGridComponent implements OnInit, OnDestroy {
     if (!this.apiUrl || !this.gridApi) return; // ایمن‌سازی
 
     const realPageIndex = pageIndex ?? this.currentPage - 1;
-    const requestModel = { ...this.filterModel, pageIndex: realPageIndex, pageSize: this.pageSize };
+    const requestModel = { ...this.filterModel, pageIndex: realPageIndex * this.pageSize, pageSize: this.pageSize };
     this.sfnServerPortService.post(this.apiUrl, requestModel, true)
       .then((data: ResponseModel | null) => {
         this.rowData = data?.selectedList ?? [];

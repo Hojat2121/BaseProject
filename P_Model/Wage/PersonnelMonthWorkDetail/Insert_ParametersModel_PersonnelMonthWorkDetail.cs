@@ -46,7 +46,6 @@ namespace P_Model
         public Int64? LifeInsurancePersonnelPrice { set; get; } 
         public Int64? FixPrice { set; get; } 
         public Int64? SupplementaryInsuranceCompanyPrice { set; get; } 
-        public Int64? NumberCode { set; get; } 
         public Int64? LoanPrice { set; get; } 
         public Int64? WageHelpPrice { set; get; } 
         public Int64? AdvantagesDescendants { set; get; } 

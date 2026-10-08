@@ -4,15 +4,16 @@ namespace P_Model
 { 
    public class Insert_ParametersModel_EntityField : mdlPublicAllSaveParameters 
     { 
-        public Guid? DBTypeInfoRecordID { set; get; } 
-        public Guid? RelationshipEntityRecordID { set; get; } 
-        public Guid? ElementTypeInfoRecordID { set; get; } 
-        public Guid? EntityRecordID { set; get; } 
-        public Guid? RelationshipEntityFieldRecordID { set; get; } 
-        [Required(ErrorMessage=" لطفا مقدار نام فیلد موجودیت را وارد نمایید . ")] 
-        public string? EntityFieldName { set; get; } 
-        public string? EntityFieldEnName { set; get; } 
-        public Int64? NumberCode { set; get; } 
+        public Guid? EntityRecordID { set; get; }
+        public Guid? RelationshipEntityRecordID { set; get; }
+        public Guid? ElementTypeInfoRecordID { set; get; }
+        public string? EntityFieldName { set; get; }
+        public string? EntityFieldEnName { set; get; }
+        public Boolean IsRelationship { set; get; }
+        public Boolean IsDisabled { set; get; }
+        public Boolean IsNotNull { set; get; }
+        public string? ListValues { set; get; }
+
     }
 }
 

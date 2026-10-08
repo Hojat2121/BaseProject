@@ -14,25 +14,33 @@
 
 
         <div class="login-alerts-div">
-          <div *ngFor="let loginAlert of mainModel.loginAlerts">
-            <label class="login-alerts-div-row">{{loginAlert}}</label>
-          </div>
+          @for (loginAlert of mainModel.loginAlerts; track loginAlert) {
+            <div>
+              <label class="login-alerts-div-row">{{loginAlert}}</label>
+            </div>
+          }
         </div>
 
         <div style="direction:ltr;margin-top:10px;">
-          <div class="form-group FieldDiv FieldDiv_ShowIndex " *ngIf="loginRecevedMainModel.captchaImageBase64!=null">
-            <label class="LabelForField" for="password">لطفا کد موجود در تصویر را وارد نمایید</label>
-          </div>
-
-          <div class="row" *ngIf="loginRecevedMainModel.captchaImageBase64!=null">
-            <div class="col-6"><sfn-text-box [(ngModel)]="mainModel.clientCaptchaImageText" name="clientCaptchaImageText"></sfn-text-box></div>
-            <div class="col-6" style="padding: 0px; padding-right: 15px; ">
-              <img style="height: 32px;" src="data:image/png;base64,{{loginRecevedMainModel.captchaImageBase64}}" *ngIf="loginRecevedMainModel.captchaImageBase64!=null" />
-              <button type="button" (click)="refreshCaptchaImage()" style="position: absolute; top: 0px; left: 0px; cursor: pointer; height: 32px; width: 24px; padding: 0px;">
-                <i class="fas fa-sync-alt" style="height: 20px; width: 20px;"></i>
-              </button>
+          @if (loginRecevedMainModel.captchaImageBase64!=null) {
+            <div class="form-group FieldDiv FieldDiv_ShowIndex ">
+              <label class="LabelForField" for="password">لطفا کد موجود در تصویر را وارد نمایید</label>
             </div>
-          </div>
+          }
+
+          @if (loginRecevedMainModel.captchaImageBase64!=null) {
+            <div class="row">
+              <div class="col-6"><sfn-text-box [(ngModel)]="mainModel.clientCaptchaImageText" name="clientCaptchaImageText"></sfn-text-box></div>
+              <div class="col-6" style="padding: 0px; padding-right: 15px; ">
+                @if (loginRecevedMainModel.captchaImageBase64!=null) {
+                  <img style="height: 32px;" src="data:image/png;base64,{{loginRecevedMainModel.captchaImageBase64}}" />
+                }
+                <button type="button" (click)="refreshCaptchaImage()" style="position: absolute; top: 0px; left: 0px; cursor: pointer; height: 32px; width: 24px; padding: 0px;">
+                  <i class="fas fa-sync-alt" style="height: 20px; width: 20px;"></i>
+                </button>
+              </div>
+            </div>
+          }
 
           <div class="row" [hidden]="!loginRecevedMainModel.isSendSMS">
             <div class="col-6"><sfn-text-box name="userName" [(ngModel)]="mainModel.smsCode" [rtlEnabled]="rtlEnabled" style="direction:ltr !important;"></sfn-text-box></div>

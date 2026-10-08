@@ -4,7 +4,6 @@ namespace P_Model
 { 
    public class List_ParametersModel_CompanySetting: mdlPublicAllListParameters 
     { 
-        public Guid? RecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public Guid? ModifyByRecordID { set; get; } 
         public string? CreateByName { set; get; } 

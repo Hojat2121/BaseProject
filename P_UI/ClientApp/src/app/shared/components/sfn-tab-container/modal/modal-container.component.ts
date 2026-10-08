@@ -3,12 +3,12 @@ import { Component, OnInit, OnDestroy, ViewContainerRef, ComponentRef } from '@a
 import { Subscription } from 'rxjs';
 import { NzModalService, NzModalRef, NzModalModule } from 'ng-zorro-antd/modal';
 import { EntityShowManagmentService, TabOrModalItem } from '../sfn-entity-show-managment-service';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'modal-container',
   standalone: true,
-  imports: [CommonModule, NzModalModule],
+  imports: [NzModalModule],
   templateUrl: './modal-container.component.html',
   styleUrl: './modal-container.component.css',
 })

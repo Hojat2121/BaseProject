@@ -1,6 +1,6 @@
-import { Component, Input, AfterViewInit, ElementRef, ViewChild, SimpleChanges } from '@angular/core';
+﻿import { Component, Input, AfterViewInit, ElementRef, ViewChild, SimpleChanges } from '@angular/core';
 import { CommonModule, NgClass, NgStyle } from '@angular/common';
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -13,7 +13,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
     CommonModule,
     NgClass,
     NgStyle,
-    NzToolTipModule,
+    NzTooltipModule,
     NzDropDownModule,
     NzMenuModule,
     NzButtonModule,
@@ -94,3 +94,4 @@ export class SfnToolbarComponent implements AfterViewInit {
 
 
 }
+

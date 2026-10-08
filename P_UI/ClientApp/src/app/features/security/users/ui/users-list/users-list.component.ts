@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { UsersService } from '../../services';
 import { UsersMainModel } from '../../models';
@@ -14,7 +14,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
 @Component({
   selector: 'users-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './users-list.component.html'
 })
@@ -254,7 +254,7 @@ export class UsersListComponent implements OnInit {
     , { headerName: "کاربر ویرایش کننده", field: "modifyByName", width: 150 },
     { headerName: "تاریخ ایجاد", field: "persianCreateByDate", width: 150 },
     { headerName: "تاریخ ویرایش", field: "persianModifyByDate", width: 150 },
-    { headerName: "توضیحات", field: "_Description", width: 150 },
+    { headerName: "توضیحات", field: "description", width: 150 },
     { headerName: "گروه ها", field: "userGroupsName", width: 150 },
     { headerName: "کاربر ایجاد کننده", field: "createByName", width: 200 },
     { headerName: "وضعیت تایید کاربر", field: "isActive", width: 150 },

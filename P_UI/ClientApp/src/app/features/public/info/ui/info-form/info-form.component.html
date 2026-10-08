@@ -1,105 +1,175 @@
-<div class="sfn-entity-form">
+﻿<div class="sfn-entity-form">
 
-  <nz-tabset [nzTabPosition]="position" [nzType]="nzType">
-    <!-- تب 1: اطلاعات اصلی -->
+  <nz-tabs [nzTabPosition]="position"
+             [nzType]="nzType">
+
+    <!-- تب اطلاعات اصلی -->
     <nz-tab nzTitle="اطلاعات اصلی">
+
       <div class="row">
 
-
-
+        <!-- ستون 1 -->
         <div class="TabColumn TabColumn_0 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+
           <div class="sfn_InnerTabColumn">
-            <fieldset class="FormGroup FormGroup_FullData FormGroup_0 FormGroup_b43d58cb-edbb-47ce-8206-306dd7696ca9">
-              <legend class="CustomedFormGroup">مشخصات اصلی</legend>
-              <div class="InnerGroupDiv GroupDiv_FullData">
-                <!--<div class="form-group" style="position: relative;">
-            <label class="LabelForField" for="txtInfoTypeName"> نام انواع داده های عمومی:</label>
-            <infoType-select-box ngDefaultControl sfnValidator disabled="true" [(ngModelValue)]="mainModel.infoTypeRecordID" name="infoTypeRecordID" alwaysFilterName="GetReocrdsForComboUseIn_CurrentEntityName"></infoType-select-box>
-          </div>-->
-                <div class="form-group">
-                  <label class="LabelForField" for="infoName">نام داده عمومی:</label>
-                  <sfn-text-box ngDefaultControl sfnValidator [(ngModel)]="mainModel.infoName" name="infoName"></sfn-text-box>
-                </div>
-                <div class="form-group">
-                  <label class="LabelForField" for="infoEnName">نام لاتین داده عمومی:</label>
-                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.infoEnName" name="infoEnName"></sfn-text-box>
-                </div>
-                <div class="form-group ">
-                  <label class="LabelForField" for="_Description">توضیحات:</label>
-                  <sfn-text-area ngDefaultControl [(ngModel)]="mainModel._Description" name="_Description"></sfn-text-area>
-                </div>
-                <div class="form-group">
-                  <label class="LabelForField" for="showIndex">ردیف نمایش:</label>
-                  <sfn-number-box ngDefaultControl [(ngModel)]="mainModel.showIndex" name="showIndex"></sfn-number-box>
-                </div>
-              </div>
-            </fieldset>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                نام داده عمومی:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            sfnValidator
+                            [(ngModel)]="mainModel.infoName">
+              </sfn-text-box>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                نام لاتین داده عمومی:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [(ngModel)]="mainModel.infoEnName">
+              </sfn-text-box>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                توضیحات:
+              </label>
+
+              <sfn-text-area ngDefaultControl
+                             [(ngModel)]="mainModel.description">
+              </sfn-text-area>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                ردیف نمایش:
+              </label>
+
+              <sfn-number-box ngDefaultControl
+                              [(ngModel)]="mainModel.showIndex"
+                              name="showIndex">
+              </sfn-number-box>
+            </div>
+
           </div>
+
         </div>
-      </div>
+
+        <!-- ستون 2 -->
         <div class="TabColumn TabColumn_1 col-lg-4 col-md-4 col-sm-12 col-xs-12">
-          <div class="sfn_InnerTabColumn"></div>
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
         </div>
+
+        <!-- ستون 3 -->
         <div class="TabColumn TabColumn_2 col-lg-4 col-md-4 col-sm-12 col-xs-12">
 
-
+          <div class="sfn_InnerTabColumn">
+          </div>
 
         </div>
-</nz-tab>
 
-    <!-- تب 2: اطلاعات سیستمی -->
-    <nz-tab nzTitle="اطلاعات سیستمی">
-      <div class="row">
-        <div class="col-lg-4 col-md-6 col-sm-12">
-          <div class="form-group">
-            <label class="LabelForField" for="createByDate">تاریخ ایجاد:</label>
-            <sfn-text-box ngDefaultControl
-                          [disabled]="true"
-                          [(ngModel)]="mainModel.persianCreateByDate"
-                          name="createByDate">
-            </sfn-text-box>
-          </div>
-
-          <div class="form-group">
-            <label class="LabelForField" for="createByName">کاربر ایجاد کننده:</label>
-            <sfn-text-box ngDefaultControl
-                          [disabled]="true"
-                          [(ngModel)]="mainModel.createByName"
-                          name="createByName">
-            </sfn-text-box>
-          </div>
-
-          <div class="form-group">
-            <label class="LabelForField" for="modifyByDate">تاریخ ویرایش:</label>
-            <sfn-text-box ngDefaultControl
-                          [disabled]="true"
-                          [(ngModel)]="mainModel.persianModifyByDate"
-                          name="modifyByDate">
-            </sfn-text-box>
-          </div>
-
-          <div class="form-group">
-            <label class="LabelForField" for="modifyByName">کاربر ویرایش کننده:</label>
-            <sfn-text-box ngDefaultControl
-                          [disabled]="true"
-                          [(ngModel)]="mainModel.modifyByName"
-                          name="modifyByName">
-            </sfn-text-box>
-          </div>
-        </div>
-
-        <!-- ستون‌های اضافی در صورت نیاز برای آینده -->
-        <div class="col-lg-4 col-md-6 col-sm-12"></div>
-        <div class="col-lg-4 col-md-6 col-sm-12"></div>
       </div>
 
     </nz-tab>
-  </nz-tabset>
 
-  
+
+    <!-- تب اطلاعات سیستمی -->
+    <nz-tab nzTitle="اطلاعات سیستمی">
+
+      <div class="row">
+
+        <!-- ستون 1 -->
+        <div class="TabColumn TabColumn_0 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+
+          <div class="sfn_InnerTabColumn">
+
+            <div class="form-group">
+              <label class="LabelForField">
+                تاریخ ایجاد:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.persianCreateByDate"
+                            name="createByDate">
+              </sfn-text-box>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                کاربر ایجاد کننده:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.createByName"
+                            name="createByName">
+              </sfn-text-box>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                تاریخ ویرایش:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.persianModifyByDate"
+                            name="modifyByDate">
+              </sfn-text-box>
+            </div>
+
+            <div class="form-group">
+              <label class="LabelForField">
+                کاربر ویرایش کننده:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.modifyByName"
+                            name="modifyByName">
+              </sfn-text-box>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ستون 2 -->
+        <div class="TabColumn TabColumn_1 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
+        </div>
+
+        <!-- ستون 3 -->
+        <div class="TabColumn TabColumn_2 col-lg-4 col-md-6 col-sm-12 col-xs-12">
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
+        </div>
+
+      </div>
+
+    </nz-tab>
+
+  </nz-tabs>
+
 </div>
 
+
+<!-- دکمه‌های فرم -->
 <div class="button-group">
+
   <sfn-button btnTitle="ذخیره"
               icon="fontawesome"
               iconClass="fas fa-save"
@@ -116,8 +186,5 @@
               class="btn-small sfn-form-btn">
   </sfn-button>
 
-
 </div>
-
-
 

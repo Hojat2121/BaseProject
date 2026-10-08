@@ -1,0 +1,875 @@
+<div class="form-designer">
+
+  <!-- ===================================================== -->
+  <!-- Toolbar -->
+  <!-- ===================================================== -->
+
+  <div class="designer-toolbar">
+
+    <div class="designer-toolbar-right">
+
+      <button type="button"
+              class="btn btn-primary btn-sm"
+              (click)="openNewTab()">
+        <i class="fas fa-plus"></i>
+        تب جدید
+      </button>
+
+
+      <button type="button"
+              class="btn btn-success btn-sm"
+              (click)="addRow(3)"
+              [disabled]="!activeTab">
+        <i class="fas fa-plus"></i>
+        ردیف جدید
+      </button>
+
+    </div>
+
+
+    <div class="designer-toolbar-left">
+
+      <span *ngIf="activeTab"
+            class="designer-info">
+
+        {{ activeTab.tabName }}
+
+        <span class="designer-info-count">
+          {{ getRowFieldCount(activeRows[0]) || 0 }}
+        </span>
+
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- Tabs -->
+  <!-- ===================================================== -->
+
+  <div class="designer-tabs"
+       cdkDropList
+       [cdkDropListData]="tabs"
+       [cdkDropListOrientation]="'horizontal'"
+       (cdkDropListDropped)="dropTab($event)">
+
+    <div *ngFor="
+        let tab of tabs;
+        let tabIndex = index
+      "
+         class="designer-tab"
+         [class.active]="
+        activeTabIndex === tabIndex
+      "
+         cdkDrag>
+
+      <div class="designer-tab-content"
+           (click)="selectTab(tabIndex)">
+
+        <i class="fas fa-grip-vertical tab-drag-icon"
+           cdkDragHandle></i>
+
+
+        <span class="designer-tab-name">
+          {{ tab.tabName }}
+        </span>
+
+
+        <span class="designer-tab-row-count">
+          {{ tab.rows.length }}
+          ردیف
+        </span>
+
+      </div>
+
+
+      <div class="designer-tab-actions">
+
+        <button type="button"
+                class="tab-action-button"
+                title="ویرایش تب"
+                (click)="
+            $event.stopPropagation();
+            openEditTab(tab)
+          ">
+          <i class="fas fa-edit"></i>
+        </button>
+
+
+        <button type="button"
+                class="tab-action-button delete"
+                title="حذف تب"
+                [disabled]="tabs.length <= 1"
+                (click)="
+            $event.stopPropagation();
+            deleteTab(tabIndex)
+          ">
+          <i class="fas fa-trash"></i>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ===================================================== -->
+  <!-- Main content -->
+  <!-- ===================================================== -->
+
+  <div class="designer-main">
+
+    <!-- =================================================== -->
+    <!-- Available fields -->
+    <!-- =================================================== -->
+
+    <div class="available-fields-panel">
+
+      <div class="panel-title">
+
+        <div>
+          <i class="fas fa-list"></i>
+          فیلدهای موجود
+        </div>
+
+        <span>
+          {{ entityFields?.length || 0 }}
+        </span>
+
+      </div>
+
+
+      <div class="available-fields-list"
+           cdkDropList
+           [id]="availableFieldsDropListId"
+           [cdkDropListData]="entityFields"
+           [cdkDropListConnectedTo]="allDropListIds"
+           (cdkDropListDropped)="
+          dropField(
+            $event,
+            -1,
+            -1
+          )
+        ">
+
+        <div *ngFor="
+            let field of entityFields
+          "
+             class="available-field"
+             cdkDrag
+             [cdkDragData]="field"
+             [class.used]="
+            isFieldUsed(
+              getFieldRecordID(field) || ''
+            )
+          ">
+
+          <div class="field-drag-icon">
+
+            <i class="fas fa-grip-vertical"></i>
+
+          </div>
+
+
+          <div class="available-field-content">
+
+            <div class="available-field-name">
+
+              {{ field.entityFieldName }}
+
+            </div>
+
+
+            <div class="available-field-en-name">
+
+              {{ field.entityFieldEnName }}
+
+            </div>
+
+          </div>
+
+
+          <div class="field-used-icon"
+               *ngIf="
+              isFieldUsed(
+                getFieldRecordID(field) || ''
+              )
+            ">
+
+            <i class="fas fa-check"></i>
+
+          </div>
+
+        </div>
+
+
+        <div *ngIf="
+            !entityFields ||
+            entityFields.length === 0
+          "
+             class="empty-fields">
+
+          <i class="fas fa-inbox"></i>
+
+          <span>
+            فیلدی وجود ندارد
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================== -->
+    <!-- Designer -->
+    <!-- =================================================== -->
+
+    <div class="designer-area">
+
+      <div *ngIf="activeTab"
+           class="designer-area-title">
+
+        <div>
+
+          <i class="fas fa-table"></i>
+
+          {{ activeTab.tabName }}
+
+        </div>
+
+
+        <div class="designer-area-title-info">
+
+          {{ activeRows.length }}
+          ردیف
+
+        </div>
+
+      </div>
+
+
+      <!-- ================================================= -->
+      <!-- Rows -->
+      <!-- ================================================= -->
+
+      <div class="designer-rows"
+           cdkDropList
+           [cdkDropListData]="activeRows"
+           (cdkDropListDropped)="dropRow($event)">
+
+        <div *ngFor="
+            let row of activeRows;
+            let rowIndex = index
+          "
+             class="designer-row"
+             cdkDrag>
+
+          <!-- ============================================= -->
+          <!-- Row header -->
+          <!-- ============================================= -->
+
+          <div class="row-header">
+
+            <div class="row-header-title"
+                 cdkDragHandle>
+
+              <i class="fas fa-grip-vertical"></i>
+
+              <span>
+                ردیف {{ rowIndex + 1 }}
+              </span>
+
+              <small>
+                {{ getRowFieldCount(row) }}
+                فیلد
+              </small>
+
+            </div>
+
+
+            <div class="row-header-actions">
+
+              <div class="column-count-container">
+
+                <label>
+                  ستون:
+                </label>
+
+
+                <select class="form-select form-select-sm"
+                        [ngModel]="row.columnCount"
+                        (ngModelChange)="
+                    changeRowColumnCount(
+                      rowIndex,
+                      $event
+                    )
+                  ">
+
+                  <option *ngFor="
+                      let count of columnCountList
+                    "
+                          [ngValue]="count">
+
+                    {{ count }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+
+              <button type="button"
+                      class="row-delete-button"
+                      title="حذف ردیف"
+                      (click)="
+                  $event.stopPropagation();
+                  deleteRow(rowIndex)
+                ">
+
+                <i class="fas fa-trash"></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ============================================= -->
+          <!-- Columns -->
+          <!-- ============================================= -->
+
+          <div class="row-columns row g-2">
+
+            <div *ngFor="
+                let column of row.columns;
+                let columnIndex = index
+              "
+                 class="designer-column"
+                 [ngClass]="
+                getColumnBootstrapClasses(
+                  column
+                )
+              ">
+
+              <!-- ======================================= -->
+              <!-- Column header -->
+              <!-- ======================================= -->
+
+              <div class="column-header">
+
+                <div class="column-header-title">
+
+                  <span>
+                    ستون {{ columnIndex + 1 }}
+                  </span>
+
+
+                  <small>
+                    {{ getColumnWidthText(column) }}
+                  </small>
+
+                </div>
+
+
+                <button type="button"
+                        class="column-settings-button"
+                        title="تنظیم عرض ستون"
+                        (click)="
+                    $event.stopPropagation();
+                    openColumnSettings(column)
+                  ">
+
+                  <i class="fas fa-sliders-h"></i>
+
+                </button>
+
+              </div>
+
+
+              <!-- ======================================= -->
+              <!-- Column fields -->
+              <!-- ======================================= -->
+
+              <div class="column-fields"
+                   cdkDropList
+                   [id]="
+                  getDropListId(
+                    rowIndex,
+                    columnIndex
+                  )
+                "
+                   [cdkDropListData]="
+                  column.fields
+                "
+                   [cdkDropListConnectedTo]="
+                  allDropListIds
+                "
+                   (cdkDropListDropped)="
+                  dropField(
+                    $event,
+                    rowIndex,
+                    columnIndex
+                  )
+                ">
+
+                <div *ngFor="
+                    let field of column.fields;
+                    let fieldIndex = index
+                  "
+                     class="designer-field"
+                     cdkDrag>
+
+                  <div class="designer-field-drag"
+                       cdkDragHandle>
+
+                    <i class="fas fa-grip-vertical"></i>
+
+                  </div>
+
+
+                  <div class="designer-field-content">
+
+                    <div class="designer-field-name">
+
+                      {{ field.entityFieldName }}
+
+                    </div>
+
+
+                    <div class="designer-field-en-name">
+
+                      {{ field.entityFieldEnName }}
+
+                    </div>
+
+                  </div>
+
+
+                  <div class="designer-field-index">
+
+                    {{ fieldIndex + 1 }}
+
+                  </div>
+
+                </div>
+
+
+                <!-- ===================================== -->
+                <!-- Empty column -->
+                <!-- ===================================== -->
+
+                <div *ngIf="
+                    column.fields.length === 0
+                  "
+                     class="empty-column">
+
+                  <i class="fas fa-arrows-alt"></i>
+
+                  <span>
+                    فیلد را اینجا رها کنید
+                  </span>
+
+                </div>
+
+              </div>
+
+
+              <!-- ======================================= -->
+              <!-- Add field -->
+              <!-- ======================================= -->
+
+              <button type="button"
+                      class="add-field-button"
+                      (click)="
+                  openFieldSelector(
+                    rowIndex,
+                    columnIndex
+                  )
+                ">
+
+                <i class="fas fa-plus"></i>
+
+                افزودن فیلد
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- ================================================= -->
+        <!-- Empty rows -->
+        <!-- ================================================= -->
+
+        <div *ngIf="activeRows.length === 0"
+             class="empty-designer">
+
+          <i class="fas fa-layer-group"></i>
+
+          <div>
+            هنوز ردیفی ایجاد نشده است.
+          </div>
+
+
+          <button type="button"
+                  class="btn btn-primary btn-sm"
+                  (click)="addRow(3)">
+
+            <i class="fas fa-plus"></i>
+
+            افزودن ردیف
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- ======================================================= -->
+<!-- Tab modal -->
+<!-- ======================================================= -->
+
+<nz-modal [(nzVisible)]="tabModalVisible"
+          [nzTitle]="
+    isNewTab
+      ? 'ایجاد تب جدید'
+      : 'ویرایش تب'
+  "
+          [nzWidth]="450"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="closeTabModal()"
+          (nzOnOk)="saveTab()">
+
+  <ng-container *nzModalContent>
+
+    <div class="designer-modal">
+
+      <div class="form-group">
+
+        <label class="form-label">
+          نام تب
+        </label>
+
+
+        <input type="text"
+               class="form-control"
+               [(ngModel)]="
+            editingTabName
+          "
+               placeholder="نام تب را وارد کنید"
+               (keyup.enter)="saveTab()" />
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</nz-modal>
+
+
+<!-- ======================================================= -->
+<!-- Field selector modal -->
+<!-- ======================================================= -->
+
+<nz-modal [(nzVisible)]="fieldSelectorVisible"
+          nzTitle="انتخاب فیلد"
+          [nzWidth]="500"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="closeFieldSelector()"
+          (nzOnOk)="addSelectedField()">
+
+  <ng-container *nzModalContent>
+
+    <div class="designer-modal">
+
+      <div class="form-group">
+
+        <label class="form-label">
+          فیلد
+        </label>
+
+
+        <select class="form-select"
+                [(ngModel)]="
+            selectedEntityField
+          ">
+
+          <option [ngValue]="null">
+            انتخاب کنید
+          </option>
+
+
+          <option *ngFor="
+              let field of entityFields
+            "
+                  [ngValue]="field"
+                  [disabled]="
+              isFieldUsed(
+                getFieldRecordID(field) || ''
+              )
+            ">
+
+            {{ field.entityFieldName }}
+
+            -
+            {{ field.entityFieldEnName }}
+
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div *ngIf="selectedEntityField"
+           class="selected-field-preview">
+
+        <div>
+
+          <strong>
+            نام:
+          </strong>
+
+          {{ selectedEntityField.entityFieldName }}
+
+        </div>
+
+
+        <div>
+
+          <strong>
+            نام انگلیسی:
+          </strong>
+
+          {{ selectedEntityField.entityFieldEnName }}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</nz-modal>
+
+
+<!-- ======================================================= -->
+<!-- Column settings modal -->
+<!-- ======================================================= -->
+
+<nz-modal [(nzVisible)]="columnSettingsVisible"
+          nzTitle="تنظیم پهنای ستون"
+          [nzWidth]="520"
+          [nzMaskClosable]="false"
+          (nzOnCancel)="closeColumnSettings()"
+          (nzOnOk)="saveColumnSettings()">
+
+  <ng-container *nzModalContent>
+
+    <div class="column-settings-modal"
+         *ngIf="
+        selectedColumn &&
+        columnSettingsModel
+      ">
+
+      <div class="column-settings-description">
+
+        <i class="fas fa-info-circle"></i>
+
+        عرض هر ستون را برای اندازه‌های مختلف
+        صفحه تعیین کنید.
+
+      </div>
+
+
+      <div class="column-settings-grid">
+
+        <!-- XS -->
+
+        <div class="column-width-item">
+
+          <label>
+
+            XS
+
+            <small>
+              عرض پایه / موبایل
+            </small>
+
+          </label>
+
+
+          <select class="form-select"
+                  [(ngModel)]="
+              columnSettingsModel.colXs
+            ">
+
+            <option *ngFor="
+                let width of bootstrapWidthList
+              "
+                    [ngValue]="width">
+
+              {{ width }} / 12
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- SM -->
+
+        <div class="column-width-item">
+
+          <label>
+
+            SM
+
+            <small>
+              ≥ 576px
+            </small>
+
+          </label>
+
+
+          <select class="form-select"
+                  [(ngModel)]="
+              columnSettingsModel.colSm
+            ">
+
+            <option *ngFor="
+                let width of bootstrapWidthList
+              "
+                    [ngValue]="width">
+
+              {{ width }} / 12
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- MD -->
+
+        <div class="column-width-item">
+
+          <label>
+
+            MD
+
+            <small>
+              ≥ 768px
+            </small>
+
+          </label>
+
+
+          <select class="form-select"
+                  [(ngModel)]="
+              columnSettingsModel.colMd
+            ">
+
+            <option *ngFor="
+                let width of bootstrapWidthList
+              "
+                    [ngValue]="width">
+
+              {{ width }} / 12
+
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- LG -->
+
+        <div class="column-width-item">
+
+          <label>
+
+            LG
+
+            <small>
+              ≥ 992px
+            </small>
+
+          </label>
+
+
+          <select class="form-select"
+                  [(ngModel)]="
+              columnSettingsModel.colLg
+            ">
+
+            <option *ngFor="
+                let width of bootstrapWidthList
+              "
+                    [ngValue]="width">
+
+              {{ width }} / 12
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <!-- Preview -->
+
+      <div class="column-settings-preview">
+
+        <div class="column-settings-preview-title">
+
+          <i class="fas fa-eye"></i>
+
+          تنظیم فعلی
+
+        </div>
+
+
+        <div class="column-settings-preview-code">
+
+          col-{{ columnSettingsModel.colXs }}
+
+          col-sm-{{ columnSettingsModel.colSm }}
+
+          col-md-{{ columnSettingsModel.colMd }}
+
+          col-lg-{{ columnSettingsModel.colLg }}
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</nz-modal>

@@ -26,6 +26,7 @@
             ],
             "styles": [
               "src/styles.css",
+              "src/styles/sfn-select-box.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
               "node_modules/ag-grid-community/styles/ag-grid.css",
@@ -92,6 +93,7 @@
             ],
             "styles": [
               "src/styles.css",
+              "src/styles/sfn-select-box.css",
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/ng-zorro-antd/ng-zorro-antd.min.css",
               "node_modules/ag-grid-community/styles/ag-grid.css",

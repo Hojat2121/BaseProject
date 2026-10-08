@@ -6,7 +6,6 @@ namespace P_Model
     { 
         public Guid? SubSystemRecordID { set; get; } 
         public Guid? ActionTypeRecordID { set; get; } 
-        public Guid? RecordID { set; get; } 
         public Guid? ModifyByRecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public string? ActionTypeName { set; get; } 

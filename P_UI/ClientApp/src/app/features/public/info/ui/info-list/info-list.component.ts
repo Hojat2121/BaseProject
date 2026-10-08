@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
-import { InfoService } from '../../services';
-import { InfoMainModel } from '../../models';
+import { InfoService } from '../../services/info.service';
+import { InfoMainModel } from '../../models/info-main-model';
 import { SfnToolbarComponent } from '../../../../../shared/components/sfn-toolbar/sfn-toolbar.component';
 import { SfnSearchBoxComponent } from '../../../../../shared/components/sfn-search-box/sfn-search-box.component';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
@@ -14,7 +14,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
 @Component({
   selector: 'info-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './info-list.component.html'
 })
@@ -224,15 +224,14 @@ export class InfoListComponent implements OnInit {
     }
   ]
   columns = [
-    {
-      field: 'infoName', headerName: 'نام اطلاعات عمومی', width: 150
-    },
-    { field: 'persianCreateByDate', headerName: 'تاریخ ایجاد', width: 150 },
-    { field: 'modifyByName', headerName: 'کاربر ویرایش کننده', width: 150 },
-    { field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
-    { field: 'persianModifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
-    { field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
-    { field: '_Description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    { field: 'infoName', headerName: 'نام اطلاعات عمومی', width: 150 },
+    { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+
+    //{ field: 'persianCreateByDate', headerName: 'تاریخ ایجاد', width: 150 },
+    //{ field: 'modifyByName', headerName: 'کاربر ویرایش کننده', width: 150 },
+    //{ field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
+    //{ field: 'persianModifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
+    //{ field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
   ];
 
 

@@ -3,4 +3,6 @@
                     [valueExpr]="valueExpr"
                     [(ngModelValue)]="ngModelValue"
                     (ngModelValueChange)="ngModelValueChange.emit($event)"
-                    (onselected)="onselected.emit($event)"></app-sfn-select-box>
+                    (onselected)="onselected.emit($event)"
+                    (onchanged)="onchanged.emit($event)"
+                    ></app-sfn-select-box>

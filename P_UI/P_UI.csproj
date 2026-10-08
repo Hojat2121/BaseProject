@@ -113,8 +113,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="ClientApp\src\app\features\public\infoType\models\" />
-		<Folder Include="ClientApp\src\app\features\public\infoType\services\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-form\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-list\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-select\" />

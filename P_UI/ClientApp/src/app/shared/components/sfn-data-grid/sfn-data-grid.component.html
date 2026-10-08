@@ -2,32 +2,34 @@
 
   <!-- گرید -->
   <ag-grid-angular style="width: 100%; height: 486px;"
-                   [ngClass]="theme === 'dark' ? 'ag-theme-alpine-dark' : 'ag-theme-alpine'"
-                   [enableRtl]="true"
-                   [columnDefs]="columns"
-                   [defaultColDef]="defaultColDef"
-                   [rowData]="rowData"
-                   rowSelection="single"
-                   (gridReady)="onGridReady($event)"
-                   
-                   (rowDoubleClicked)="onRowDoubleClicked($event)"
-                   (rowClicked)="onRowClicked($event)"
-                   (sortChanged)="onSortChanged($event)">
+    [ngClass]="theme === 'dark' ? 'ag-theme-alpine-dark' : 'ag-theme-alpine'"
+    [enableRtl]="true"
+    [columnDefs]="columns"
+    [defaultColDef]="defaultColDef"
+    [rowData]="rowData"
+    rowSelection="single"
+    (gridReady)="onGridReady($event)"
+
+    (rowDoubleClicked)="onRowDoubleClicked($event)"
+    (rowClicked)="onRowClicked($event)"
+    (sortChanged)="onSortChanged($event)">
   </ag-grid-angular>
 
   <!-- پنل دکمه‌ها -->
   <div class="linksBtnRow"
-       [class.opened]="isCollapsedLinkDiv">
+    [class.opened]="isCollapsedLinkDiv">
     <div style="padding: 5px;">
-      <sfn-button *ngFor="let linkBtn of linksBtn"
-                  [hidden]="linkBtn.hidden"
-                  class="mr-3"
-                  [btnTitle]="linkBtn.title"
-                  [icon]="linkBtn.iconColor"
-                  (click)="linkBtn.onClick(linkBtn)"
-                  btnType="info"
-                  addedClass="linkBtn">
-      </sfn-button>
+      @for (linkBtn of linksBtn; track linkBtn) {
+        <sfn-button
+          [hidden]="linkBtn.hidden"
+          class="mr-3"
+          [btnTitle]="linkBtn.title"
+          [icon]="linkBtn.iconColor"
+          (click)="linkBtn.onClick(linkBtn)"
+          btnType="info"
+          addedClass="linkBtn">
+        </sfn-button>
+      }
     </div>
   </div>
 
@@ -46,11 +48,11 @@
     <div>
       <span>برو به صفحه: </span>
       <input type="number"
-             [value]="currentPage"
-             (change)="goToPage($event.target.value)"
-             min="1"
-             [max]="totalPages"
-             style="width: 60px; margin-right: 5px; border: solid 1px; text-align: center;" />
+        [value]="currentPage"
+        (change)="goToPage($event.target.value)"
+        min="1"
+        [max]="totalPages"
+        style="width: 60px; margin-right: 5px; border: solid 1px; text-align: center;" />
+      </div>
     </div>
   </div>
-</div>

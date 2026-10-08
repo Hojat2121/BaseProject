@@ -180,12 +180,12 @@ namespace P_Service.Report.EntityField
         }
 
 
-        public Task<mdlResponse<List_SelectModel_EntityField>> DeleteEntityFieldAsync(mdlEntityMultiRecordID delete_ParametersModel_EntityField)
+        public Task<mdlResponse<List_SelectModel_EntityField>> DeleteEntityFieldAsync(mdlEntityOneRecordID delete_ParametersModel_EntityField)
         {
             mdlResponse<List_SelectModel_EntityField> mdlResponseObj = new mdlResponse<List_SelectModel_EntityField>();
             try
             {
-                mdlResponseObj = DapperDALObj.DeleteAsync<mdlEntityMultiRecordID, List_SelectModel_EntityField>(delete_ParametersModel_EntityField, "[aot].SP_EntityField_Delete").Result;
+                mdlResponseObj = DapperDALObj.DeleteAsync<mdlEntityOneRecordID, List_SelectModel_EntityField>(delete_ParametersModel_EntityField, "[aot].SP_EntityField_Delete").Result;
             }
             catch (Exception ex)
             {

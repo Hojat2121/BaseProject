@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { MenuService } from '../../services';
 import { MenuMainModel } from '../../models';
@@ -15,7 +15,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
 @Component({
   selector: 'menu-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent, SfnTextBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent, SfnTextBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './menu-list.component.html'
 })
@@ -233,7 +233,7 @@ export class MenuListComponent implements OnInit {
     { field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
     { field: 'persianModifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
     { field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
-    { field: '_Description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
   ];
 
 

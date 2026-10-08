@@ -4,83 +4,94 @@
     <!-- Header -->
     <div class="modal-header" style="text-align: center; margin-bottom: 15px;">
       <i nz-icon [nzType]="showAlertModalModelInner.icon || 'info-circle'"
-         [ngClass]="showAlertModalModelInner.iconColorClass"
-         style="font-size: 36px;"></i>
+        [ngClass]="showAlertModalModelInner.iconColorClass"
+      style="font-size: 36px;"></i>
     </div>
 
     <!-- Body -->
     <div class="modal-body" style="padding: 22px; overflow:auto;">
 
       <div [ngClass]="loginAlertColor" style="margin-bottom: 15px;">
-        <label *ngIf="showAlertModalModelInner.alertModel && showAlertModalModelInner.alertModel.resultTypeCode !== 0">
-          [{{ showAlertModalModelInner.alertModel.resultTypeCode }}]
-        </label>
+        @if (showAlertModalModelInner.alertModel && showAlertModalModelInner.alertModel.resultTypeCode !== 0) {
+          <label>
+            [{{ showAlertModalModelInner.alertModel.resultTypeCode }}]
+          </label>
+        }
 
-        <div *ngFor="let title of showAlertModalModelInner.titles" [hidden]="showAlertModalModelInner.iconType === 'Image'">
-          <label [style.color]="showAlertModalModelInner.titlesColor">{{ title }}</label>
-        </div>
+        @for (title of showAlertModalModelInner.titles; track title) {
+          <div [hidden]="showAlertModalModelInner.iconType === 'Image'">
+            <label [style.color]="showAlertModalModelInner.titlesColor">{{ title }}</label>
+          </div>
+        }
       </div>
 
       <!-- Send Error Section -->
-      <div *ngIf="showAlertModalModelInner.btnType === 'SendError' &&
-                  showAlertModalModelInner.alertModel &&
-                  showAlertModalModelInner.alertModel.resultTypeCode !== 0 &&
-                  showAlertModalModelInner.alertModel.resultTechnicalMessageList?.length !== 0"
-           style="margin-bottom: 15px;">
-
-        <button nz-button nzType="default" nzShape="round" (click)="showDiv = !showDiv" style="margin-bottom: 10px;">
-          <i nz-icon nzType="ellipsis" nzTheme="outline"></i> نمایش جزئیات خطا
-        </button>
-
-        <div *ngIf="showDiv" style="border: 1px solid #f0f0f0; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
-
-          <div *ngFor="let techTitle of showAlertModalModelInner.alertModel.resultTechnicalMessageList" style="margin-bottom: 5px;">
-            <label>{{ techTitle }}</label>
-          </div>
-
-          <div style="margin-top: 10px;">
-            <label for="_Description" style="display:block; margin-bottom: 5px;">متن گزارش خطا:</label>
-            <textarea nz-input [(ngModel)]="errorSendDescription" id="_Description" rows="3" style="width: 100%;"></textarea>
-          </div>
-
-          <button nz-button nzType="primary" style="margin-top: 10px;" (click)="clicked('SendError')">
-            <i nz-icon nzType="reply" nzTheme="outline"></i> ارسال گزارش
+      @if (showAlertModalModelInner.btnType === 'SendError' &&
+        showAlertModalModelInner.alertModel &&
+        showAlertModalModelInner.alertModel.resultTypeCode !== 0 &&
+        showAlertModalModelInner.alertModel.resultTechnicalMessageList?.length !== 0) {
+        <div
+          style="margin-bottom: 15px;">
+          <button nz-button nzType="default" nzShape="round" (click)="showDiv = !showDiv" style="margin-bottom: 10px;">
+            <i nz-icon nzType="ellipsis" nzTheme="outline"></i> نمایش جزئیات خطا
           </button>
+          @if (showDiv) {
+            <div style="border: 1px solid #f0f0f0; padding: 10px; border-radius: 4px; max-height: 200px; overflow-y: auto; margin-bottom: 15px;">
+              @for (techTitle of showAlertModalModelInner.alertModel.resultTechnicalMessageList; track techTitle) {
+                <div style="margin-bottom: 5px;">
+                  <label>{{ techTitle }}</label>
+                </div>
+              }
+              <div style="margin-top: 10px;">
+                <label for="description" style="display:block; margin-bottom: 5px;">متن گزارش خطا:</label>
+                <textarea nz-input [(ngModel)]="errorSendDescription" id="description" rows="3" style="width: 100%;"></textarea>
+              </div>
+              <button nz-button nzType="primary" style="margin-top: 10px;" (click)="clicked('SendError')">
+                <i nz-icon nzType="reply" nzTheme="outline"></i> ارسال گزارش
+              </button>
+            </div>
+          }
         </div>
-      </div>
+      }
 
       <!-- Image Section -->
-      <div *ngIf="showAlertModalModelInner.iconType === 'Image'" style="width: 500px; height: 500px; overflow: auto;">
-        <img [src]="showAlertModalModelInner.titles[0]" alt="Image" style="max-width: 100%; max-height: 100%;" />
-      </div>
+      @if (showAlertModalModelInner.iconType === 'Image') {
+        <div style="width: 500px; height: 500px; overflow: auto;">
+          <img [src]="showAlertModalModelInner.titles[0]" alt="Image" style="max-width: 100%; max-height: 100%;" />
+        </div>
+      }
 
     </div>
 
     <!-- Footer -->
-    <div class="modal-footer" *ngIf="!hiddenButtons" style="text-align: center; margin-top: 20px;">
-      <button nz-button nzType="default" (click)="clicked('Ok')"
-              *ngIf="showAlertModalModelInner.btnType === 'SendError' || showAlertModalModelInner.btnType === 'OK'"
-              style="margin-right: 8px;">
-        <i nz-icon nzType="check"></i> متوجه شدم
-      </button>
-
-      <button nz-button nzType="default" (click)="clicked('No')"
-              *ngIf="showAlertModalModelInner.btnType === 'YesNo'"
-              style="margin-right: 8px;">
-        <i nz-icon nzType="close"></i> خیر
-      </button>
-
-      <button nz-button nzType="primary" (click)="clicked('Yes')"
-              *ngIf="showAlertModalModelInner.btnType === 'YesNo'">
-        <i nz-icon nzType="check"></i> بله
-      </button>
-
-      <button nz-button nzType="default" (click)="clicked('Ok')"
-              *ngIf="showAlertModalModelInner.iconType === 'Image'"
-              style="margin-left: 8px;">
-        <i nz-icon nzType="check"></i> بستن
-      </button>
-    </div>
+    @if (!hiddenButtons) {
+      <div class="modal-footer" style="text-align: center; margin-top: 20px;">
+        @if (showAlertModalModelInner.btnType === 'SendError' || showAlertModalModelInner.btnType === 'OK') {
+          <button nz-button nzType="default" (click)="clicked('Ok')"
+            style="margin-right: 8px;">
+            <i nz-icon nzType="check"></i> متوجه شدم
+          </button>
+        }
+        @if (showAlertModalModelInner.btnType === 'YesNo') {
+          <button nz-button nzType="default" (click)="clicked('No')"
+            style="margin-right: 8px;">
+            <i nz-icon nzType="close"></i> خیر
+          </button>
+        }
+        @if (showAlertModalModelInner.btnType === 'YesNo') {
+          <button nz-button nzType="primary" (click)="clicked('Yes')"
+            >
+            <i nz-icon nzType="check"></i> بله
+          </button>
+        }
+        @if (showAlertModalModelInner.iconType === 'Image') {
+          <button nz-button nzType="default" (click)="clicked('Ok')"
+            style="margin-left: 8px;">
+            <i nz-icon nzType="check"></i> بستن
+          </button>
+        }
+      </div>
+    }
 
   </div>
 </div>

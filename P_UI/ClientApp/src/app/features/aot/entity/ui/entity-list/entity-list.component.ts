@@ -1,8 +1,8 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
-import { EntityService } from '../../services';
-import { EntityMainModel } from '../../models';
+import { EntityService } from '../../services/entity.service';
+import { EntityMainModel } from '../../models/entity-main-model';
 import { SfnToolbarComponent } from '../../../../../shared/components/sfn-toolbar/sfn-toolbar.component';
 import { SfnSearchBoxComponent } from '../../../../../shared/components/sfn-search-box/sfn-search-box.component';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
@@ -14,7 +14,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
 @Component({
   selector: 'entity-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './entity-list.component.html'
 })
@@ -66,10 +66,31 @@ export class EntityListComponent implements OnInit {
             return;
           }
 
-          let res: any | null = await this.entityService.deleteEntity(this.selectedRow.recordID);
-          this.responseHandler.handleResponse(res);
-          this.dataGrid.loadData();
+          let delRes = await this.responseHandler.showDeleteYesNoModal();
+          if (delRes) {
+            let res: any | null = await this.entityService.deleteEntity(this.selectedRow.recordID);
+            this.responseHandler.handleResponse(res);
+            this.dataGrid.loadData();
+          }
 
+        }
+      },
+      {
+        title: 'ساخت کد',
+        icon: 'fas fa-trash-alt',
+        iconColor: null,
+        onClick: async () => {
+          if (!this.selectedRow) {
+            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
+            return;
+          }
+
+          let delRes = await this.responseHandler.showYesNoModal('آیا برای ساخت کد مطمئن هستید ؟');
+          if (delRes) {
+            let res: any | null = await this.entityService.generateCode(this.selectedRow.recordID);
+            this.responseHandler.handleResponse(res);
+            this.dataGrid.loadData();
+          }
         }
       },
       {
@@ -232,7 +253,7 @@ export class EntityListComponent implements OnInit {
     { field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
     { field: 'persianModifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
     { field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
-    { field: '_Description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
   ];
 
 

@@ -4,17 +4,18 @@
           [disabled]="disabled"
           [attr.name]="name"
           [attr.placeholder]="placeholder"
-          [attr.readonly]="readOnly"
-          [attr.spellcheck]="spellcheck"
+          [readonly]="readOnly"
+          [spellcheck]="spellcheck"
           [attr.tabindex]="tabIndex"
-          [attr.maxlength]="maxLength"
+          [attr.maxlength]="maxLength > 0 ? maxLength : null"
           [style.width]="width"
           [style.height]="height"
-          [attr.minHeight]="minHeight"
-          [attr.maxHeight]="maxHeight"
+          [style.min-height]="minHeight"
+          [style.max-height]="maxHeight"
           [attr.title]="hint"
-          [attr.autofocus]="focusStateEnabled"
-          [attr.required]="isValid === false ? true : null"
+          [autofocus]="focusStateEnabled"
+          [required]="isValid === false"
+          (ngModelChange)="ngModelChange.emit($event)"
           (input)="onInput.emit($event)"
           (change)="onChange.emit($event)"
           (focus)="onFocusIn.emit($event)"
@@ -24,9 +25,4 @@
           (keypress)="onKeyPress.emit($event)"
           (paste)="onPaste.emit($event)"
           (cut)="onCut.emit($event)"
-          (copy)="onCopy.emit($event)"
-
-
-
-
-          ></textarea>
+          (copy)="onCopy.emit($event)"></textarea>

@@ -4,19 +4,17 @@ namespace P_Model
    public class List_ParametersModel_Entity: mdlPublicAllListParameters 
     { 
         public Int64? NumberCode { set; get; } 
-        public Boolean? IsActive { set; get; } 
         public Boolean? IsNtoN { set; get; } 
         public DateTime? ModifyByDate { set; get; } 
         public string? PersianModifyByDate { set; get; } 
         public DateTime? CreateByDate { set; get; } 
         public string? PersianCreateByDate { set; get; } 
         public Int32? ShowIndex { set; get; } 
-        public string? _Description { set; get; } 
+        public string? Description { set; get; } 
         public string? EntityName { set; get; } 
         public string? EntityEnName { set; get; } 
         public string? ModuleFolderName { set; get; } 
         public string? SchemaName { set; get; } 
-        public Guid? RecordID { set; get; } 
         public Guid? ModifyByRecordID { set; get; } 
         public Guid? MenuRecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 

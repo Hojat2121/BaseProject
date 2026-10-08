@@ -5,7 +5,7 @@ using P_Model;
 using P_Service;
 using ProjectMode;
 
-namespace P_Api.Controllers
+namespace P_Api.Controllers.Security.Menu
 {
     [Route("api/Security/[controller]/[action]")]
     [EnableCors("CorsPolicy")]

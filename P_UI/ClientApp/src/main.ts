@@ -1,6 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { App } from './app/app';
-import { importProvidersFrom } from '@angular/core';
+import { importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { HttpClientModule } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
@@ -11,7 +11,7 @@ import { provideToastr } from 'ngx-toastr';
 
 bootstrapApplication(App, {
   providers: [
-    importProvidersFrom(HttpClientModule),
+    provideZoneChangeDetection(),importProvidersFrom(HttpClientModule),
     provideRouter(routes),
     importProvidersFrom(NzModalModule),
     provideAnimations(),   // ✅ این رو اضافه کن

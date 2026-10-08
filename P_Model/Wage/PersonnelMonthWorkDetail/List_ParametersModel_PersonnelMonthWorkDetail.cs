@@ -32,7 +32,6 @@ namespace P_Model
         public Int64? Reward { set; get; } 
         public Int64? DamagePrice { set; get; } 
         public Int64? AddedWorkTimePrice { set; get; } 
-        public Boolean? IsActive { set; get; } 
         public DateTime? CalcDate { set; get; } 
         public string? PersianCalcDate { set; get; } 
         public DateTime? AcceptDate { set; get; } 
@@ -63,7 +62,6 @@ namespace P_Model
         public Guid? ModifyByRecordID { set; get; } 
         public Guid? PersonnelRecordID { set; get; } 
         public Guid? PersonnelMonthWorkRecordID { set; get; } 
-        public Guid? RecordID { set; get; } 
         public Guid? CreateByRecordID { set; get; } 
         public Guid? AcceptDateRecordID { set; get; } 
         public string? PersonnelMonthWorkName { set; get; } 

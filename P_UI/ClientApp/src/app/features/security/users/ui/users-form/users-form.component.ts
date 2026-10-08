@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzInputModule } from 'ng-zorro-antd/input';
@@ -18,7 +18,6 @@ import { UsersSelectComponent } from '../users-select/users-select.component';
   selector: 'users-form',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     NzTabsModule,
     NzInputModule,
@@ -26,7 +25,7 @@ import { UsersSelectComponent } from '../users-select/users-select.component';
     SfnTextBoxComponent,
     SfnButtonComponent,
     UsersSelectComponent
-  ],
+],
   templateUrl: './users-form.component.html',
   styleUrls: ['./users-form.component.css']
 })

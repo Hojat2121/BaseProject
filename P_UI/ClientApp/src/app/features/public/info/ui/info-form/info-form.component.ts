@@ -1,30 +1,22 @@
 import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
-import { NzInputModule } from 'ng-zorro-antd/input';
-import { NzFormModule } from 'ng-zorro-antd/form';
-import { InfoMainModel } from '../../models';
-import { SfnButtonComponent } from '../../../../../shared/components/sfn-button/sfn-button.component';
+import { InfoMainModel } from '../../models/info-main-model';
 import { InfoService } from '../../services/info.service';
 import { NzModalRef } from 'ng-zorro-antd/modal';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
-import { ResponseModel, ResponseType } from '../../../../../shared/public-models';
-import { SfnTextBoxComponent } from '../../../../../shared/components/sfn-text-box/sfn-text-box.component';
+import { ResponseModel } from '../../../../../shared/public-models';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
+import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
 
 @Component({
   selector: 'info-form',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     NzTabsModule,
-    NzInputModule,
-    NzFormModule,
-    SfnTextBoxComponent,
-    SfnButtonComponent
-  ],
+    SFN_FORM_ELEMENTS,
+],
   templateUrl: './info-form.component.html',
   styleUrls: ['./info-form.component.css']
 })
@@ -64,20 +56,28 @@ export class InfoFormComponent {
     else
       res = await this.infoService.updateInfo(this.mainModel);
 
-    if (!res) return;
+    if (res?.resultTypeCode == 0) {
+      this.modalRef?.close();
+    }
 
     this.responseHandler.handleResponse(res);
-    this.modalRef?.close();
     this.parentList?.loadData();
   }
-
 
 
   async onDelete() {
     if (!this.mainModel.recordID) return;
 
-    let res: any | null = await this.infoService.deleteInfo(this.mainModel.recordID);
-    this.responseHandler.handleResponse(res);
-    this.parentList.loadData();
+
+    let delRes = await this.responseHandler.showDeleteYesNoModal();
+    if (delRes) {
+      let res: ResponseModel | null = await this.infoService.deleteInfo(this.mainModel.recordID);
+      if (res?.resultTypeCode == 0) {
+        this.modalRef?.close();
+      }
+      this.responseHandler.handleResponse(res);
+      this.parentList.loadData();
+    }
+
   }
 }

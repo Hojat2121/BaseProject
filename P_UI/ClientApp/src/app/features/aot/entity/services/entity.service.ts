@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
   //import { ResponseModel } from 'src/app/shared/public-models';
   //import { SfnServerPortService } from 'src/app/shared/public-service';
-import { EntityMainModel } from '../models';
+import { EntityMainModel } from '../models/entity-main-model';
 import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
 import { SfnServerPortService } from '../../../../shared/public-service';
 import { ResponseModel } from '../../../../shared/public-models';
@@ -81,6 +81,14 @@ export class EntityService {
     )
   }
 
+
+  
+  generateCode(recordID: string | null) {
+    return this.sfnServerPortService.post(
+      'api/aot/CodeGenerator/GenerateAllCode',
+      { recordID: recordID }
+    )
+  }
   /**
    * بروزرسانی موجودیت
    */

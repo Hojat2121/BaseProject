@@ -17,7 +17,6 @@ export class SfnServerPortService {
   constructor(
     private httpClient: HttpClient,
     private sfnToolsService: SfnToolsService,
-    private sfnAuthenticationService: SfnAuthenticationService,
     private sfnModalService: SfnModalService,
     private browserStorageService: BrowserStorageService,
     private ngxSpinnerService: NgxSpinnerService,
@@ -27,7 +26,6 @@ export class SfnServerPortService {
     this.baseUrl = this.baseUrl.replace('http://localhost:4200', 'http://localhost:5090');
   }
 
-  private decoder!: JwtHelperService;
   countErrorFromServer: number = 0;
   public baseUrl: string;
 

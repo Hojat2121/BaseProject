@@ -14,6 +14,10 @@ export class EntityMainModel extends PublicMainModel {
   public ntoNEntity2Name: string | null = null;
   public ntoNEntity1Name: string | null = null;
 
+
+  public formDesigneJson: string | null = null;
+  
+
   constructor() {
     super();
   }

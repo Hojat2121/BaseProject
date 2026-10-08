@@ -1,8 +1,8 @@
 <div class="sfn-entity-list">
   <div class="row list-filter-div" [@slideInOut]="filterDivShowState"
-style="transition: display 0.4s ease; color: #8b8b8b; ">
+    style="transition: display 0.4s ease; color: #8b8b8b; ">
     <div class="col-lg-4 col-md-6 col-sm-12">
-     
+
     </div>
 
     <!-- فیلدهای خالی یا آینده می‌توانند در این ستون‌ها قرار بگیرند -->
@@ -21,15 +21,17 @@ style="transition: display 0.4s ease; color: #8b8b8b; ">
         <sfn-toolbar [toolbars]="filterToolbars" style="direction: ltr;"></sfn-toolbar>
       </div>
     </div>
-    <sfn-data-grid *ngIf="apiUrl"
-                   [filterModel]="filterModel"
-                   [columns]="columns"
-                   [linksBtn]="linksBtn"
-                   (rowSelected)="onRowSelected($event)"
-                   (rowDoubleClicked)="onRowDoubleClicked($event)"
-                   [apiUrl]="apiUrl"
-                   [isCollapsedLinkDiv]="isCollapsedLinkDiv">
-    </sfn-data-grid>
+    @if (apiUrl) {
+      <sfn-data-grid
+        [filterModel]="filterModel"
+        [columns]="columns"
+        [linksBtn]="linksBtn"
+        (rowSelected)="onRowSelected($event)"
+        (rowDoubleClicked)="onRowDoubleClicked($event)"
+        [apiUrl]="apiUrl"
+        [isCollapsedLinkDiv]="isCollapsedLinkDiv">
+      </sfn-data-grid>
+    }
   </div>
 
 

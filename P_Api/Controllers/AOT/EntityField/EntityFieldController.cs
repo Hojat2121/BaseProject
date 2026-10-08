@@ -67,7 +67,7 @@ namespace ProjectApi.Controllers
         }
         [HttpPost]
         [AuthorizationMetadata("حذف فیلد ", Enums_ActionType.Delete,  true)]
-        public async Task<mdlResponse<List_SelectModel_EntityField>> DeleteEntityField([FromBody] mdlEntityMultiRecordID delete_ParametersModel_EntityField)
+        public async Task<mdlResponse<List_SelectModel_EntityField>> DeleteEntityField([FromBody] mdlEntityOneRecordID delete_ParametersModel_EntityField)
         {
             return await EntityFieldServiceObj.DeleteEntityFieldAsync(delete_ParametersModel_EntityField);
         }

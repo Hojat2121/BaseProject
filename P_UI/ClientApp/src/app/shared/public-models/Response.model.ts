@@ -8,7 +8,6 @@ export class ResponseModel<T = any> {
   public resultTechnicalMessageList: string[] = [];
   public resultDeveloperErrorList: string[] = [];
   public selectedList: T[] = [];
-
   constructor(init?: Partial<ResponseModel<T>>) {
     Object.assign(this, init);
   }

@@ -1,5 +1,5 @@
 import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { RoleUsersService } from '../../services';
 import { RoleUsersMainModel } from '../../models';
@@ -16,7 +16,7 @@ import { UsersMainModel } from '../../../../security/users/models';
 @Component({
   selector: 'roleUsers-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './roleUsers-list.component.html'
 })
@@ -238,7 +238,7 @@ export class RoleUsersListComponent implements OnInit {
     { field: 'usersName', headerName: 'کاربر منتصب', width: 150 },
     { field: 'modifyByName', headerName: 'کاربر ویرایش کننده', width: 150 },
     { field: 'recordID', headerName: 'کد گروه', width: 150 },
-    { field: '_Description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
     { field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
     { field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
     { field: 'createByRecordID', headerName: 'کد ایجاد کننده', width: 150 },

@@ -1,5 +1,5 @@
 import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { AppConfigService } from '../../public-service/sfnAppConfigService';
@@ -7,7 +7,7 @@ import { AppConfigService } from '../../public-service/sfnAppConfigService';
 @Component({
   selector: 'sfn-search-box',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './sfn-search-box.component.html',
   styleUrls: ['./sfn-search-box.component.css']
 })

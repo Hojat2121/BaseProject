@@ -6,7 +6,6 @@ namespace P_Model
     {
         public Guid? CreateByRecordID { set; get; }
         public Guid? ModifyByRecordID { set; get; }
-        public Guid? RecordID { set; get; }
         public string? CreateByName { set; get; }
         public string? ModifyByName { set; get; }
         public string? _Description { set; get; }

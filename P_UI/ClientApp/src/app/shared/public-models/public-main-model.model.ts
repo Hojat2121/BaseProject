@@ -4,7 +4,7 @@ export class PublicMainModel {
   public rowNum!: number | null;
   public showIndex!: number | null;
   public isActive!: boolean | null;
-  public _Description!: string | null;
+  public description!: string | null;
 
 
   public modifyByRecordID!: string | null;

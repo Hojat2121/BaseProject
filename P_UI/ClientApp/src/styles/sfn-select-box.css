@@ -1,0 +1,58 @@
+.sfh-selectBoxDiv {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+  .sfh-selectBoxDiv app-sfn-select-box {
+    flex: 1;
+    min-width: 0;
+  }
+
+/* آیکن‌ها به صورت پیش‌فرض مخفی */
+.selectBoxToolbarDiv {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+  gap: 3px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease;
+}
+
+/* با رفتن موس روی SelectBox ظاهر شوند */
+.sfh-selectBoxDiv:hover .selectBoxToolbarDiv {
+  opacity: 1;
+  visibility: visible;
+}
+
+.selectBoxToolbarDiv i {
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 16px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.selectBoxToolbarDiv i {
+  color: #1890ff;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 16px;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+  .selectBoxToolbarDiv i:hover {
+    color: #0056b3;
+  }

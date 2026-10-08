@@ -12,28 +12,38 @@ export class ResponseHandlerService {
     private modal: NzModalService
   ) { }
 
-  async handleResponse<T>(response: ResponseModel<T>): Promise<boolean> {
-    debugger;
-    switch (response.resultTypeCode) {
-      case ResponseType.Success:
-        this.message.success('عملیات با موفقیت انجام گردید', { nzDuration: 3000 });
-        return true;
+  async handleResponse<T>(response: ResponseModel<T> | null): Promise<boolean> {
+    if (response != null) {
+      if (response?.resultMessageList?.at(-1)?.includes('Warning')) {
+        response.resultMessageList.pop();
+        await this.showWarningModal2(response.resultMessageList);
+      }
 
-      case ResponseType.Error:
-        await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
-        return false;
+      switch (response.resultTypeCode) {
+        case ResponseType.Success:
+          this.message.success('عملیات با موفقیت انجام گردید', { nzDuration: 3000 });
+          return true;
 
-      case ResponseType.Warning:
-        await this.showWarningModal(response.resultMessageList);
-        return true;
+        case ResponseType.Error:
+          await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
+          return false;
 
-      case ResponseType.ConfirmWarning:
-        return await this.showConfirmWarningModal(response.resultMessageList);
+        case ResponseType.Warning:
+          await this.showWarningModal(response.resultMessageList);
+          return true;
 
-      default:
-        await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
-        return false;
+        case ResponseType.ConfirmWarning:
+          return await this.showConfirmWarningModal(response.resultMessageList);
+
+        default:
+          await this.showErrorModal(response.resultMessageList || [], response.resultTechnicalMessageList || []);
+          return false;
+      }
+
+
     }
+      return false;
+
   }
 
   private async showErrorModal(messages: string[], technicalMessages: string[] = []) {
@@ -43,7 +53,7 @@ export class ResponseHandlerService {
       nzData: { messages, technicalMessages },
       nzFooter: [
         {
-          label: 'باشه',
+          label: 'متوجه شدم',
           onClick: () => modalRef.close()
         }
       ],
@@ -54,12 +64,20 @@ export class ResponseHandlerService {
     // const instance = modalRef.getContentComponent();
   }
 
-  private async showWarningModal(messages: string[]): Promise<void> {
+  private async showWarningModal(messages: string[] | undefined): Promise<void> {
     this.modal.warning({
       nzTitle: 'هشدار',
-      nzContent: messages.join('<br>'),
+      nzContent: messages?.join('<br>'),
       nzClosable: true,
-      nzOkText: 'باشه'
+      nzOkText: 'متوجه شدم'
+    });
+  }
+  private async showWarningModal2(messages: string[] | undefined): Promise<void> {
+    this.modal.warning({
+      nzTitle: 'جهت اطلاع',
+      nzContent: messages?.join('<br>'),
+      nzClosable: true,
+      nzOkText: 'متوجه شدم'
     });
   }
 
@@ -75,4 +93,33 @@ export class ResponseHandlerService {
       });
     });
   }
+
+  public async showDeleteYesNoModal(): Promise<boolean> {
+    return new Promise(resolve => {
+      this.modal.confirm({
+        nzTitle: 'هشدار',
+        nzContent:  'آیا برای حذف مطمئن هستید ؟',
+        nzOkText: 'بله',
+        nzCancelText: 'خیر',
+        nzOnOk: () => resolve(true),
+        nzOnCancel: () => resolve(false)
+      });
+    });
+  }
+
+
+  public async showYesNoModal(messages: string): Promise<boolean> {
+    return new Promise(resolve => {
+      this.modal.confirm({
+        nzTitle: 'هشدار',
+        nzContent: messages,
+        nzOkText: 'بله',
+        nzCancelText: 'خیر',
+        nzOnOk: () => resolve(true),
+        nzOnCancel: () => resolve(false)
+      });
+    });
+  }
+
+
 }

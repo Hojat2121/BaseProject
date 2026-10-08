@@ -1,8 +1,18 @@
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectorRef,
+  Component,
+  EventEmitter,
+  Input,
+  OnInit,
+  OnChanges,
+  Output,
+  ViewChild,
+  SimpleChanges
+} from '@angular/core';
+
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
-import { EntityFieldService } from '../../services';
-import { EntityFieldMainModel } from '../../models';
+import { EntityFieldService } from '../../services/entityField.service';
+import { EntityFieldMainModel } from '../../models/entityField-main-model';
 import { SfnToolbarComponent } from '../../../../../shared/components/sfn-toolbar/sfn-toolbar.component';
 import { SfnSearchBoxComponent } from '../../../../../shared/components/sfn-search-box/sfn-search-box.component';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
@@ -14,7 +24,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
 @Component({
   selector: 'entityField-list',
   standalone: true,
-  imports: [FormsModule, CommonModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
+  imports: [FormsModule, SfnDataGridComponent, SfnToolbarComponent, SfnSearchBoxComponent],
   animations: [SlideInOutAnimation],
   templateUrl: './entityField-list.component.html'
 })
@@ -33,14 +43,14 @@ export class EntityFieldListComponent implements OnInit {
     const U_Model: any = this.cookieService.getObject('U_Model');
 
     this.apiUrl = this.entityFieldService.listUrl;
-    this.filterModel = new EntityFieldMainModel();
     this.toolbars = [
       {
         title: 'جدید',
         icon: 'fas fa-plus',
         iconColor: null,
         onClick: () => {
-          this.entityFieldService.showForm(null, this.dataGrid, false);
+          
+          this.entityFieldService.showForm(JSON.parse(JSON.stringify(this.filterModel)), this.dataGrid, false);
 
         }
       },
@@ -53,7 +63,8 @@ export class EntityFieldListComponent implements OnInit {
             alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
             return;
           }
-          this.entityFieldService.showForm(this.selectedRow, this.dataGrid, false);
+          this.showSelectedRecord(this.selectedRow.recordID)
+         
         }
       },
       {
@@ -61,15 +72,22 @@ export class EntityFieldListComponent implements OnInit {
         icon: 'fas fa-trash-alt',
         iconColor: null,
         onClick: async () => {
+
           if (!this.selectedRow) {
-            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
+            alert('لطفا یک رکورد را برای حذف انتخاب کنید.');
             return;
           }
 
-          let res: any | null = await this.entityFieldService.deleteEntityField(this.selectedRow.recordID);
-          this.responseHandler.handleResponse(res);
-          this.dataGrid.loadData();
+          const yesOrNo = await this.responseHandler.showDeleteYesNoModal();
 
+          if (!yesOrNo) {
+            return;
+          }
+
+          const result = await this.entityFieldService.deleteEntityField(this.selectedRow.recordID);
+          this.responseHandler.handleResponse(result);
+
+          this.dataGrid.loadData();
         }
       },
       {
@@ -122,13 +140,23 @@ export class EntityFieldListComponent implements OnInit {
 
   }
 
-  @Input() mainModel: EntityFieldMainModel = new EntityFieldMainModel();
+
+
   @Output() mainModelChange = new EventEmitter();
+
+  @Input() entityRecordID: string | null = null;
+
+
 
   @Input() parentList: any;
 
 
-  filterModel: EntityFieldMainModel = new EntityFieldMainModel();
+
+
+  @Input() filterModel: EntityFieldMainModel = new EntityFieldMainModel();
+
+
+
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
@@ -161,11 +189,6 @@ export class EntityFieldListComponent implements OnInit {
       onClick: (toolbar: any) => {
         toolbar.iconColor = null;
         toolbar.hidden = true;
-
-        if (this.mainModel == null)
-          this.filterModel = new EntityFieldMainModel();
-        else
-          this.filterModel = { ...this.mainModel };
 
         this.filterIsRed = false;
         this.cdr.detectChanges();
@@ -224,15 +247,14 @@ export class EntityFieldListComponent implements OnInit {
     }
   ]
   columns = [
-    {
-      field: 'entityFieldName', headerName: 'نام فیلد', width: 150
-    },
-    { field: 'persianCreateByDate', headerName: 'تاریخ ایجاد', width: 150 },
-    { field: 'modifyByName', headerName: 'کاربر ویرایش کننده', width: 150 },
-    { field: 'showIndex', headerName: 'ردیف نمایش', width: 150 },
-    { field: 'persianModifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
-    { field: 'createByName', headerName: 'کاربر ایجاد کننده', width: 150 },
-    { field: '_Description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    
+    { field: 'rowNum', headerName: 'ردیف', width: 70},
+    { field: 'entityFieldName', headerName: 'عنوان فارسی', width: 150},
+    { field: 'entityFieldEnName', headerName: 'عنوان انگلیسی', width: 150 },
+    { field: 'elementTypeInfoName', headerName: 'نوع نمایش', width: 150 },
+    { field: 'isDisabled', headerName: 'نمایش غیر فعال', width: 150 },
+    { field: 'isRelationship', headerName: 'فیلد رابط', width: 150 },
+    { field: 'relationshipEntityName', headerName: 'جدول ارتباطی', flex: 1 },
   ];
 
 
@@ -241,12 +263,27 @@ export class EntityFieldListComponent implements OnInit {
   }
 
   onSearchChanged(value: string | null) {
-    this.filterModel.searchValue = value;
-    this.dataGrid.loadData(); // متدی که توی sfn-data-grid برای خواندن مجدد دیتا داری
+    this.filterModel = {
+      ...this.filterModel,
+      searchValue: value
+    };
   }
 
   onRowDoubleClicked(row: any) {
-    this.entityFieldService.showForm(row, this.dataGrid, false);
+    this.showSelectedRecord(row.recordID);
+  }
+
+  showSelectedRecord(recordID: string | null) {
+    this.entityFieldService
+      .getEntityFieldList({ recordID: this.selectedRow.recordID })
+      .then((data: any) => {
+        if (data?.selectedList?.length > 0) {
+          this.entityFieldService.showForm(
+            data.selectedList[0],
+            this.dataGrid, false
+          );
+        }
+      });
   }
 
 }

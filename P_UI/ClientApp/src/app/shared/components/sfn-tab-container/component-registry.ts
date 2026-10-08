@@ -1,4 +1,4 @@
-// component-registry.ts
+﻿// component-registry.ts
 export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
   //--------------------------------------------------------------    subSystem   ----------------------------------------------------------------------------
   'sub-system-form': () =>
@@ -88,5 +88,21 @@ export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
 
 
 
+ 
+    ,  'miz-form': () =>
+    import('../../../features/aOTTest/miz/ui/miz-form/miz-form.component')
+    .then(m => m.MizFormComponent)
 
+
+  , 'miz-list': () =>
+    import('../../../features/aOTTest/miz/ui/miz-list/miz-list.component')
+      .then(m => m.MizListComponent)
+
+  , 'sandali-form': () =>
+    import('../../../features/aOTTest/sandali/ui/sandali-form/sandali-form.component')
+      .then(m => m.SandaliFormComponent)
+
+  , 'sandali-list': () =>
+    import('../../../features/aOTTest/sandali/ui/sandali-list/sandali-list.component')
+      .then(m => m.SandaliListComponent)
 }

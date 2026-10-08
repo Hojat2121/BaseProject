@@ -19,6 +19,41 @@ namespace P_Service.GeneralService
             _request = request;
         }
 
+        public string ToCamelCase(string? value)
+        {
+            if (string.IsNullOrEmpty(value))
+                return value;
+
+            return char.ToLowerInvariant(value[0]) + value.Substring(1);
+        }
+
+        public string ToPascalCase(string? value)
+        {
+            if (string.IsNullOrEmpty(value))
+                return value;
+
+            return char.ToUpperInvariant(value[0]) + value.Substring(1);
+        }
+
+        //public string ToKebabCase(string? value)
+        //{
+        //    if (string.IsNullOrEmpty(value))
+        //        return value;
+
+        //    var result = new StringBuilder();
+
+        //    for (int i = 0; i < value.Length; i++)
+        //    {
+        //        char c = value[i];
+
+        //        if (char.IsUpper(c) && i > 0)
+        //            result.Append('-');
+
+        //        result.Append(char.ToLowerInvariant(c));
+        //    }
+
+        //    return result.ToString();
+        //}
 
         public DataTable ConvertToTable<T>(List<T> selectedList, string tableName)
         {

@@ -1,6 +1,6 @@
-<div class="sfn-entity-form">
+﻿<div class="sfn-entity-form">
 
-  <nz-tabset [nzTabPosition]="position" [nzType]="nzType">
+  <nz-tabs [nzTabPosition]="position" [nzType]="nzType">
     <!-- تب 1: اطلاعات اصلی -->
     <nz-tab nzTitle="اطلاعات اصلی">
       <div class="row">
@@ -11,29 +11,41 @@
             <fieldset class="FormGroup FormGroup_FullData FormGroup_0 FormGroup_f965cce0-2269-4307-bc39-56434256197c">
               <div class="InnerGroupDiv GroupDiv_FullData">
                 <div class="form-group FieldDiv FieldDiv_EntityFieldName ">
-                  <label class="LabelForField" for="entityFieldName">نام فیلد موجودیت:</label>
+                  <label class="LabelForField" for="entityFieldName">عنوان فارسی:</label>
                   <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityFieldName" name="entityFieldName"></sfn-text-box>
                 </div>
                 <div class="form-group">
-                  <label class="LabelForField" for="entityFieldEnName">نام لاتین فیلد موجودیت:</label>
-                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityFieldEnName" name="entityFieldEnName"></sfn-text-box>
+                  <label class="LabelForField" for="entityFieldEnName">عنوان انگلیسی:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityFieldEnName"></sfn-text-box>
                 </div>
                 <div class="form-group" style="position: relative;">
-                  <label class="LabelForField" for="txtDBTypeInfoName"> نام نوع در پایگاه داده:</label>
-                  <info-select ngDefaultControl infotypeenname="DBTypeInfoName" [(ngModelValue)]="mainModel.dBTypeInfoRecordID" name="dBTypeInfoRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></info-select>
+                  <label class="LabelForField" for="txtElementTypeInfoName">  نوع نمایش:</label>
+                  <info-select ngDefaultControl [filterModel]="{infoTypeEnName: 'EntityFieldViewType' ,pageSize : 100}" [(ngModelValue)]="mainModel.elementTypeInfoRecordID"></info-select>
                 </div>
-                <div class="form-group" style="position: relative;">
-                  <label class="LabelForField" for="txtElementTypeInfoName"> نام نوع در نمایش:</label>
-                  <info-select ngDefaultControl infotypeenname="ElementTypeInfoName" [(ngModelValue)]="mainModel.elementTypeInfoRecordID" name="elementTypeInfoRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></info-select>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="نمایش غیر فعال" [(ngModel)]="mainModel.isDisabled"></sfn-switch>
                 </div>
-                <div class="form-group" style="position: relative;">
-                  <label class="LabelForField" for="txtRelationshipEntityName"> نام ارتباط فیلدی موجودیت:</label>
-                  <entity-select ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityRecordID" name="relationshipEntityRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="الزام مقدار دهی" [(ngModel)]="mainModel.isNotNull"></sfn-switch>
                 </div>
-                <div class="form-group" style="position: relative;">
-                  <label class="LabelForField" for="txtRelationshipEntityFieldName"> نام ارتباط فیلدی فیلد:</label>
-                  <entityField-select ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityFieldRecordID" name="relationshipEntityFieldRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entityField-select>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="فیلد رابط" [(ngModel)]="mainModel.isRelationship"></sfn-switch>
                 </div>
+
+                <div [hidden]="!mainModel.isRelationship">
+                  <div class="form-group">
+                    <label class="LabelForField"> جدول ارتباطی:</label>
+                    <entity-select (onchanged)="onEntityChange($event)" ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityRecordID" name="relationshipEntityRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                  </div>
+                </div>
+
+                <div [hidden]="!(mainModel.elementTypeInfoRecordID == 'bbb61ce7-1133-4f8d-9905-9f287e1f1760' || mainModel.elementTypeInfoRecordID == 'a9e41f63-6e17-4f49-8103-e3ee3a0d1683' || mainModel.elementTypeInfoRecordID == '4f9bfb81-6499-4d0b-a6b9-fa9fce79b20f' || mainModel.elementTypeInfoRecordID == '83791e80-3305-4bd4-ac47-68ee75d9d257')">
+                  <div class="form-group">
+                    <label class="LabelForField">موارد لیست:</label>
+                    <sfn-text-area ngDefaultControl [(ngModel)]="mainModel.listValues"></sfn-text-area>
+                  </div>
+                </div>
+
               </div>
             </fieldset>
           </div>
@@ -97,7 +109,7 @@
       </div>
 
     </nz-tab>
-  </nz-tabset>
+  </nz-tabs>
 
 
 </div>
@@ -121,6 +133,7 @@
 
 
 </div>
+
 
 
 

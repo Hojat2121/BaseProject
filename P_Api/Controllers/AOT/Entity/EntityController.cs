@@ -67,7 +67,7 @@ namespace ProjectApi.Controllers
         }
         [HttpPost]
         [AuthorizationMetadata("حذف موجودیت ", Enums_ActionType.Delete,  true)]
-        public async Task<mdlResponse<List_SelectModel_Entity>> DeleteEntity([FromBody] mdlEntityMultiRecordID delete_ParametersModel_Entity)
+        public async Task<mdlResponse<List_SelectModel_Entity>> DeleteEntity([FromBody] mdlEntityOneRecordID delete_ParametersModel_Entity)
         {
             return await EntityServiceObj.DeleteEntityAsync(delete_ParametersModel_Entity);
         }

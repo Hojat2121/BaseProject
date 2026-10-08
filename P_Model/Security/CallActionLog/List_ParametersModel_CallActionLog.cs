@@ -5,7 +5,6 @@ namespace P_Model
    public class List_ParametersModel_CallActionLog: mdlPublicAllListParameters 
     { 
         public Guid? CreateByRecordID { set; get; } 
-        public Guid? RecordID { set; get; } 
         public Guid? ModifyByRecordID { set; get; } 
         public string? ModifyByName { set; get; } 
         public string? CreateByName { set; get; } 
@@ -22,7 +21,6 @@ namespace P_Model
         public string? PersianCreateByDate { set; get; } 
         public DateTime? ModifyByDate { set; get; } 
         public string? PersianModifyByDate { set; get; } 
-        public Boolean? IsActive { set; get; }
 
 
         public Guid? ActionMethodRecordID { set; get; }

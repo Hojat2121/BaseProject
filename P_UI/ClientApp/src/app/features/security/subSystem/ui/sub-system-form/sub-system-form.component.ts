@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzInputModule } from 'ng-zorro-antd/input';
@@ -17,14 +17,13 @@ import { AppConfigService } from '../../../../../shared/public-service/sfnAppCon
   selector: 'sub-system-form',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     NzTabsModule,
     NzInputModule,
     NzFormModule,
     SfnTextBoxComponent,
     SfnButtonComponent
-  ],
+],
   templateUrl: './sub-system-form.component.html',
   styleUrls: ['./sub-system-form.component.css']
 })

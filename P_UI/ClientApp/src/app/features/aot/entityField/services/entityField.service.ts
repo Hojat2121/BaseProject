@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { EntityFieldMainModel } from '../models';
+import { EntityFieldMainModel } from '../models/entityField-main-model';
 import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
 import { SfnServerPortService } from '../../../../shared/public-service';
 import { ResponseModel } from '../../../../shared/public-models';
@@ -33,28 +33,25 @@ export class EntityFieldService {
             entityFieldMainModel = responseModel.selectedList[0];
             modalTitle = 'ویرایش ' + (entityFieldMainModel?.entityFieldName ?? '');
           }
-
-          this.entityShowManagmentService.showTabOrModal({
-            isShowInTab: isShowInTab,
-            title: modalTitle,
-            componentName: 'entityField-form',
-            parentList: parentList,
-            mainModel: entityFieldMainModel ?? this.getDefaultModel()
-          });
         });
     } else {
       // همیشه مدل پیش‌فرض داشته باشیم
-      if (!entityFieldMainModel) {
-        entityFieldMainModel = this.getDefaultModel();
-      }
-      this.entityShowManagmentService.showTabOrModal({
-        isShowInTab: isShowInTab,
-        title: modalTitle,
-        componentName: 'entityField-form',
-        parentList: parentList,
-        mainModel: entityFieldMainModel ?? this.getDefaultModel()
-      });
+      debugger;
+      entityFieldMainModel = {
+        ...this.getDefaultModel(),
+        ...entityFieldMainModel
+      };
+
     }
+
+    debugger;
+    this.entityShowManagmentService.showTabOrModal({
+      isShowInTab: isShowInTab,
+      title: modalTitle,
+      componentName: 'entityField-form',
+      parentList: parentList,
+      mainModel: entityFieldMainModel
+    });
   }
 
 
@@ -103,8 +100,10 @@ export class EntityFieldService {
    * مدل پیش‌فرض
    */
   getDefaultModel(): EntityFieldMainModel {
+    debugger;
     const entityFieldMainModel = new EntityFieldMainModel();
     entityFieldMainModel.isActive = true;
+    entityFieldMainModel.isRelationship = false;
     return entityFieldMainModel;
   }
 
