@@ -1,185 +1,177 @@
-﻿<div class="sfn-entity-form">
+<div class="sfn-entity-form">
 
   <nz-tabs [nzTabPosition]="position"
-             [nzType]="nzType">
+           [nzType]="nzType">
 
     <nz-tab nzTitle="اطلاعات اصلی">
 
-        <div class="row">
+      <div class="row">
 
-            <div class="TabColumn TabColumn_0
+        <div class="TabColumn TabColumn_0
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 نام میز:
-            </label>
+              </label>
 
-        <sfn-text-box
-            ngDefaultControl
-            
-            sfnValidator
-            [(ngModel)]="mainModel.mizName">
-        </sfn-text-box>
+              <sfn-text-box ngDefaultControl
+                            sfnValidator
+                            [(ngModel)]="mainModel.mizName">
+              </sfn-text-box>
 
-        </div>
+            </div>
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 توضیحات:
-            </label>
+              </label>
 
-        <sfn-text-area
-            ngDefaultControl
-            
-            sfnValidator
-            [(ngModel)]="mainModel.description">
-        </sfn-text-area>
+              <sfn-text-area ngDefaultControl
+                             sfnValidator
+                             [(ngModel)]="mainModel.description">
+              </sfn-text-area>
 
-        </div>
-
-        <div class="form-group">
-
-                <div class="form-group">
-                  <sfn-switch ngDefaultControl  label="وضعیت فعال" [(ngModel)]="mainModel.isActive"></sfn-switch>
-                </div>
-
-        </div>
-
-                </div>
             </div>
 
-            <div class="TabColumn TabColumn_1
+            <div class="form-group">
+
+              <div class="form-group">
+                <sfn-switch ngDefaultControl label="وضعیت فعال" [(ngModel)]="mainModel.isActive"></sfn-switch>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <div class="TabColumn TabColumn_1
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-                </div>
-            </div>
+          </div>
+        </div>
 
-            <div class="TabColumn TabColumn_2
+        <div class="TabColumn TabColumn_2
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-                </div>
-            </div>
-
+          </div>
         </div>
+
+      </div>
 
     </nz-tab>
 
     <nz-tab nzTitle="اطلاعات سیستمی">
 
-        <div class="row">
+      <div class="row">
 
-            <div class="TabColumn TabColumn_0
+        <div class="TabColumn TabColumn_0
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 نام ایجاد کننده:
-            </label>
+              </label>
 
-        <sfn-text-box
-            ngDefaultControl
-            [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.createByName">
-        </sfn-text-box>
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            sfnValidator
+                            [(ngModel)]="mainModel.createByName">
+              </sfn-text-box>
 
-        </div>
+            </div>
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 تاریخ ایجاد:
-            </label>
+              </label>
 
-        <sfn-text-box
-            ngDefaultControl
-            [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.createByDate">
-        </sfn-text-box>
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            sfnValidator
+                            [(ngModel)]="mainModel.createByDate">
+              </sfn-text-box>
 
-        </div>
+            </div>
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 نام ویرایش کننده:
-            </label>
+              </label>
 
-        <sfn-text-box
-            ngDefaultControl
-            [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.modifyByName">
-        </sfn-text-box>
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            sfnValidator
+                            [(ngModel)]="mainModel.modifyByName">
+              </sfn-text-box>
 
-        </div>
+            </div>
 
-        <div class="form-group">
+            <div class="form-group">
 
-            <label class="LabelForField">
+              <label class="LabelForField">
                 تاریخ ویرایش:
-            </label>
+              </label>
 
-        <sfn-text-box
-            ngDefaultControl
-            [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.modifyByDate">
-        </sfn-text-box>
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            sfnValidator
+                            [(ngModel)]="mainModel.modifyByDate">
+              </sfn-text-box>
 
-        </div>
-
-                </div>
             </div>
 
-            <div class="TabColumn TabColumn_1
+          </div>
+        </div>
+
+        <div class="TabColumn TabColumn_1
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-                </div>
-            </div>
+          </div>
+        </div>
 
-            <div class="TabColumn TabColumn_2
+        <div class="TabColumn TabColumn_2
                         col-lg-4
                         col-md-4
                         col-sm-12
                         col-xs-12">
 
-                <div class="sfn_InnerTabColumn">
+          <div class="sfn_InnerTabColumn">
 
-                </div>
-            </div>
-
+          </div>
         </div>
+
+      </div>
 
     </nz-tab>
   </nz-tabs>

@@ -1,26 +1,25 @@
 ﻿<div class="sfn-entity-form">
 
-  <nz-tabs [nzTabPosition]="position"
-             [nzType]="nzType">
+  <sfn-tabs [position]="position"
+             [type]="nzType">
 
-    <nz-tab nzTitle="اطلاعات اصلی">
+    <sfn-tab title="اطلاعات اصلی">
 
         <div class="row">
 
-            <div class="TabColumn TabColumn_0
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_0
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                نام صندلی:
-            </label>
-
+        <label class="LabelForField">
+            نام صندلی:
+        </label>
         <sfn-text-box
             ngDefaultControl
             
@@ -32,10 +31,9 @@
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                توضیحات:
-            </label>
-
+        <label class="LabelForField">
+            توضیحات:
+        </label>
         <sfn-text-area
             ngDefaultControl
             
@@ -46,62 +44,73 @@
         </div>
 
         <div class="form-group">
-
-                <div class="form-group">
-                  <sfn-switch ngDefaultControl  label="وضعیت فعال" [(ngModel)]="mainModel.isActive"></sfn-switch>
-                </div>
+        <sfn-switch
+            ngDefaultControl
+            
+            label="وضعیت فعال"
+            [(ngModel)]="mainModel.isActive">
+        </sfn-switch>
 
         </div>
 
                 </div>
             </div>
 
-            <div class="TabColumn TabColumn_1
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_1
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
         <div class="form-group">
 
+        <label class="LabelForField">
+            میز:
+        </label>
+          <div class="form-group">
+
             <label class="LabelForField">
-                میز:
+                جدول ارتباطی:
             </label>
 
-                  <div class="form-group">
-                    <label class="LabelForField"> جدول ارتباطی:</label>
-                    <miz-select (onChanged)="onMizChange($event)" ngDefaultControl  [(ngModelValue)]="mainModel.mizRecordID" name="mizRecordID" alwaysFilterName="UseInSandali"></miz-select>
-                  </div>
+            <miz-select
+                (onChanged)="onMizChange($event)"
+                ngDefaultControl
+                
+                [(ngModelValue)]="mainModel.mizRecordID"
+                name="mizRecordID"
+                alwaysFilterName="UseInSandali">
+            </miz-select>
 
-
+          </div>
 
         </div>
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                تاریخ ارسال:
-            </label>
-
-        <sfn-text-box
+        <label class="LabelForField">
+            تاریخ ارسال:
+        </label>
+        <sfn-number-box
+            format="#"
             ngDefaultControl
             
             sfnValidator
             [(ngModel)]="mainModel.sendDate">
-        </sfn-text-box>
+        </sfn-number-box>
 
         </div>
 
                 </div>
             </div>
 
-            <div class="TabColumn TabColumn_2
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_2
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
@@ -110,26 +119,25 @@
 
         </div>
 
-    </nz-tab>
+    </sfn-tab>
 
-    <nz-tab nzTitle="اطلاعات سیستمی">
+    <sfn-tab title="اطلاعات سیستمی">
 
         <div class="row">
 
-            <div class="TabColumn TabColumn_0
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_0
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                نام ایجاد کننده:
-            </label>
-
+        <label class="LabelForField">
+            نام ایجاد کننده:
+        </label>
         <sfn-text-box
             ngDefaultControl
             [disabled]="true"
@@ -141,25 +149,24 @@
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                تاریخ ایجاد:
-            </label>
-
-        <sfn-text-box
+        <label class="LabelForField">
+            تاریخ ایجاد:
+        </label>
+        <sfn-number-box
+            format="#"
             ngDefaultControl
             [disabled]="true"
             sfnValidator
             [(ngModel)]="mainModel.createByDate">
-        </sfn-text-box>
+        </sfn-number-box>
 
         </div>
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                نام ویرایش کننده:
-            </label>
-
+        <label class="LabelForField">
+            نام ویرایش کننده:
+        </label>
         <sfn-text-box
             ngDefaultControl
             [disabled]="true"
@@ -171,38 +178,38 @@
 
         <div class="form-group">
 
-            <label class="LabelForField">
-                تاریخ ویرایش:
-            </label>
-
-        <sfn-text-box
+        <label class="LabelForField">
+            تاریخ ویرایش:
+        </label>
+        <sfn-number-box
+            format="#"
             ngDefaultControl
             [disabled]="true"
             sfnValidator
             [(ngModel)]="mainModel.modifyByDate">
-        </sfn-text-box>
+        </sfn-number-box>
 
         </div>
 
                 </div>
             </div>
 
-            <div class="TabColumn TabColumn_1
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_1
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
                 </div>
             </div>
 
-            <div class="TabColumn TabColumn_2
-                        col-lg-4
-                        col-md-4
-                        col-sm-12
-                        col-xs-12">
+    <div class="TabColumn TabColumn_2
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
 
                 <div class="sfn_InnerTabColumn">
 
@@ -211,13 +218,14 @@
 
         </div>
 
-    </nz-tab>
-  </nz-tabs>
+    </sfn-tab>
+  </sfn-tabs>
 
 </div>
 
 
 <!-- دکمه‌های فرم -->
+
 <div class="button-group">
   <sfn-button btnTitle="ذخیره"
               icon="fontawesome"
@@ -234,4 +242,5 @@
               btnType="delete"
               class="btn-small sfn-form-btn">
   </sfn-button>
+
 </div>

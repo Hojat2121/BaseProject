@@ -324,8 +324,7 @@ END CATCH
             parameters.Add(
                 "    ,@ResultMessageList NVARCHAR(MAX) OUTPUT");
 
-            parameters.Add(
-                "    ,@CurrentUserRecordID UNIQUEIDENTIFIER = NULL");
+
 
             return string.Join(
                 Environment.NewLine,

@@ -1,0 +1,16 @@
+<nz-tabs [nzTabPosition]="position"
+         [nzType]="type"
+         [nzSelectedIndex]="selectedIndex">
+
+  @for (tab of tabList; track $index) {
+
+  <nz-tab [nzTitle]="tab.title">
+
+    <ng-container [ngTemplateOutlet]="tab.contentTemplate">
+    </ng-container>
+
+  </nz-tab>
+
+  }
+
+</nz-tabs>
