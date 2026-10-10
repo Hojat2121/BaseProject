@@ -4,6 +4,8 @@ namespace P_Model
 {
     public class List_SelectModel_Sandali : mdlPublicAllList
     {
+        public string? DeliveryDate { get; set; }
+
         public string? SendDate { get; set; }
 
         public Guid? MizRecordID { get; set; }

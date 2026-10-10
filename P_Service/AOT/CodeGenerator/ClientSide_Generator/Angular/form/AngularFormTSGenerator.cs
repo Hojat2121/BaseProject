@@ -26,10 +26,13 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
         DapperDAL DapperDALObj;
         GeneralTools GeneralToolsObj;
         List<List_SelectModel_EntityField> JoinedFields;
+        List<List_SelectModel_EntityField> EntityFields;
 
         public async Task<mdlResponse<List_SelectModel_Entity>> Generat(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
         {
             JoinedFields = entityFields.Where(field => field.IsRelationship).ToList();
+            EntityFields = entityFields;
+
 
             string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
 
@@ -81,6 +84,10 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
         {
 
             string imports = string.Empty;
+            string listsFilterModel = string.Empty;
+
+            
+
             string entityModuleName = string.Empty;
             string onChangeMethods = string.Empty;
 
@@ -89,18 +96,52 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
                 .Select(x => x.First()))
             {
                 imports += $$"""
+
         import { {{joinedField.RelationshipEntityEnNameUpper}}SelectComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-select/{{joinedField.RelationshipEntityEnNameLower}}-select.component';
-        """;
+     
+     """;
 
                 entityModuleName +=
                     $"  {joinedField.RelationshipEntityEnNameUpper}SelectComponent,";
 
                 onChangeMethods += $$"""
+
                       on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
           
 
                        }
                 """;
+
+            }
+
+
+            foreach (var joinedField in EntityFields
+    .Where(x => x.ElementTypeInfoEnName == "InnerList")
+    .GroupBy(x => x.RelationshipEntityEnNameUpper)
+    .Select(x => x.First()))
+            {
+                imports += $$"""
+
+        import { {{joinedField.RelationshipEntityEnNameUpper}}ListComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-list/{{joinedField.RelationshipEntityEnNameLower}}-list.component';
+        import { {{joinedField.RelationshipEntityEnNameUpper}}MainModel } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/models/{{joinedField.RelationshipEntityEnNameLower}}-main-model';
+      
+      """;
+
+                entityModuleName +=
+                    $$"""
+                     
+                     {{joinedField.RelationshipEntityEnNameUpper}}ListComponent,
+
+                    """;
+
+
+
+                listsFilterModel +=
+                    $$"""
+                      
+                    {{joinedField.RelationshipEntityEnNameLower}}filterModel: {{joinedField.RelationshipEntityEnNameUpper}}MainModel = new {{joinedField.RelationshipEntityEnNameUpper}}MainModel();
+
+                    """;
 
             }
 
@@ -151,6 +192,11 @@ export class {{componentName}} {
   position: any;
   nzType: any;
   theme: any;
+
+{{listsFilterModel}}
+
+
+
 
   constructor(
     private config: AppConfigService,

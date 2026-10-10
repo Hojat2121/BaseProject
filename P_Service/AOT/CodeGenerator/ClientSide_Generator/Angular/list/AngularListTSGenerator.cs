@@ -74,221 +74,133 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
         }
 
 
-        private string GenerateListTs(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
+
+        private string GenerateListTs(
+            List_SelectModel_Entity entity,
+            List<List_SelectModel_EntityField> entityFields)
         {
-            //   string entityEnName = entity.EntityEnName;
-
-            string modelName = $"{entity.EntityEnNameUpper}MainModel";
-            string serviceName = $"{entity.EntityEnNameUpper}Service";
-            string componentName = $"{entity.EntityEnNameUpper}ListComponent";
-
-            //string entityName = new GeneralTools(_request).ToCamelCase(entityEnName);
-            //string fileName = new GeneralTools(_request).ToCamelCase(entityEnName);
+            string entityName = entity.EntityEnNameLower;
+            string entityNameUpper = entity.EntityEnNameUpper;
+            string modelName = $"{entityNameUpper}MainModel";
+            string serviceName = $"{entityNameUpper}Service";
+            string componentName = $"{entityNameUpper}ListComponent";
 
             var ts = new StringBuilder();
 
-            // Imports
-            ts.AppendLine("""
-import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
-""");
+            ts.Append(
+                $$"""
+        import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+        import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
+        import { {{serviceName}} } from '../../services/{{entityName}}.service';
+        import { {{modelName}} } from '../../models/{{entityName}}-main-model';
+        import { SfnToolbarComponent } from '../../../../../shared/components/sfn-toolbar/sfn-toolbar.component';
+        import { SfnSearchBoxComponent } from '../../../../../shared/components/sfn-search-box/sfn-search-box.component';
+        import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
+        import { SlideInOutAnimation } from '../../../../../shared/public-animations/animationSlideInOut';
+        import { FormsModule } from '@angular/forms';
+        import { SfnReportService } from '../../../../../shared/public-service/sfnReport.service';
+        import { BrowserStorageService } from '../../../../../shared/public-service/security/browser-storage.service';
 
-            ts.AppendLine(
-                $"import {{ {serviceName} }} from '../../services/{entity.EntityEnNameLower}.service';");
+        @Component({
+          selector: '{{entityName}}-list',
+          standalone: true,
+          imports: [
+            FormsModule,
+            SfnDataGridComponent,
+            SfnToolbarComponent,
+            SfnSearchBoxComponent
+          ],
+          animations: [SlideInOutAnimation],
+          templateUrl: './{{entityName}}-list.component.html'
+        })
+        export class {{componentName}} implements OnInit {
 
-            ts.AppendLine(
-                $"import {{ {modelName} }} from '../../models/{entity.EntityEnNameLower}-main-model';");
+          constructor(
+            private {{entityName}}Service: {{serviceName}},
+            private responseHandler: ResponseHandlerService,
+            private cdr: ChangeDetectorRef,
+            private sfnReportService: SfnReportService,
+            private cookieService: BrowserStorageService
+          ) { }
 
-            ts.AppendLine("""
-import { SfnToolbarComponent } from '../../../../../shared/components/sfn-toolbar/sfn-toolbar.component';
-import { SfnSearchBoxComponent } from '../../../../../shared/components/sfn-search-box/sfn-search-box.component';
-import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
-import { SlideInOutAnimation } from '../../../../../shared/public-animations/animationSlideInOut';
-import { FormsModule } from '@angular/forms';
-import { SfnReportService } from '../../../../../shared/public-service/sfnReport.service';
-import { BrowserStorageService } from '../../../../../shared/public-service/security/browser-storage.service';
+          @ViewChild(SfnDataGridComponent) dataGrid!: SfnDataGridComponent;
 
-""");
+          @Input() mainModel: {{modelName}} = new {{modelName}}();
+          @Output() mainModelChange = new EventEmitter();
 
-            // Component
-            ts.AppendLine("@Component({");
+          @Input() parentList: any;
 
-            ts.AppendLine(
-                $"  selector: '{entity.EntityEnNameLower}-list',");
+          @Input() filterModel: {{modelName}} = new {{modelName}}();
+          apiUrl: string | null = '';
+          selectedRow: any = null;
+          filterIsRed: boolean = false;
+          isCollapsedLinkDiv: boolean = true;
 
-            ts.AppendLine("  standalone: true,");
+          filterDivShowState: string | null = 'out';
+          linkDivShowState: string | null = 'left';
 
-            ts.AppendLine("""
-  imports: [
-    FormsModule,
-    SfnDataGridComponent,
-    SfnToolbarComponent,
-    SfnSearchBoxComponent
-  ],
-  animations: [SlideInOutAnimation],
-""");
+          toolbars: any[] = [];
 
-            ts.AppendLine(
-                $"  templateUrl: './{entity.EntityEnNameLower}-list.component.html'");
+          linksBtn = [
+            {
+              title: 'لینک',
+              icon: 'fas fa-filter',
+              iconColor: null,
+              hidden: false,
+              onClick: () => {
+              }
+            }
+          ];
 
-            ts.AppendLine("})");
+        """
+            );
 
-            ts.AppendLine(
-                $"export class {componentName} implements OnInit {{");
-
-            // Constructor
-            ts.AppendLine("  constructor(");
-
-            ts.AppendLine(
-                $"    private {entity.EntityEnNameLower}Service: {serviceName},");
-
-            ts.AppendLine(
-                "    private responseHandler: ResponseHandlerService,");
-
-            ts.AppendLine(
-                "    private cdr: ChangeDetectorRef,");
-
-            ts.AppendLine(
-                "    private sfnReportService: SfnReportService,");
-
-            ts.AppendLine(
-                "    private cookieService: BrowserStorageService");
-
-            ts.AppendLine("  ) { }");
-
-            ts.AppendLine();
-
-            // ViewChild
-            ts.AppendLine(
-                "  @ViewChild(SfnDataGridComponent) dataGrid!: SfnDataGridComponent;");
+            GenerateFilterToolbars(ts, entity);
 
             ts.AppendLine();
 
-            // ngOnInit
-            ts.AppendLine("  ngOnInit(): void {");
+            GenerateColumns(ts, entity, entityFields);
 
-            ts.AppendLine(
-                "    const U_Model: any = this.cookieService.getObject('U_Model');");
+            ts.Append(
+                $$"""
 
-            ts.AppendLine();
+          ngOnInit(): void {
+            const U_Model: any = this.cookieService.getObject('U_Model');
 
-            ts.AppendLine(
-                $"    this.apiUrl = this.{entity.EntityEnNameLower}Service.listUrl;");
+            this.apiUrl = this.{{entityName}}Service.listUrl;
 
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"    this.filterModel = new {modelName}();");
-
-            ts.AppendLine();
+        """
+            );
 
             GenerateListToolbars(ts, entity);
 
-            ts.AppendLine("  }");
+            ts.Append(
+                """
 
-            ts.AppendLine();
+          }
 
-            // Inputs
-            ts.AppendLine(
-                $"  @Input() mainModel: {modelName} = new {modelName}();");
+          onRowSelected(row: any): void {
+            this.selectedRow = row;
+          }
 
-            ts.AppendLine(
-                "  @Output() mainModelChange = new EventEmitter();");
+          onSearchChanged(value: string | null): void {
+            this.filterModel.searchValue = value;
+            this.dataGrid.loadData();
+          }
 
-            ts.AppendLine();
+          onRowDoubleClicked(row: any): void {
+            this.
+        """
+            );
 
-            ts.AppendLine(
-                "  @Input() parentList: any;");
-
-            ts.AppendLine();
-
-            // Properties
-            ts.AppendLine(
-                $"  filterModel: {modelName} = new {modelName}();");
-
-            ts.AppendLine(
-                "  apiUrl: string | null = '';");
-
-            ts.AppendLine(
-                "  selectedRow: any = null;");
-
-            ts.AppendLine(
-                "  filterIsRed: boolean = false;");
-
-            ts.AppendLine(
-                "  isCollapsedLinkDiv: boolean = true;");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "  filterDivShowState: string | null = 'out';");
-
-            ts.AppendLine(
-                "  linkDivShowState: string | null = 'left';");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "  toolbars: any[] = [];");
-
-            ts.AppendLine();
-
-            // linksBtn
-            ts.AppendLine("""
-  linksBtn = [
-    {
-      title: 'لینک',
-      icon: 'fas fa-filter',
-      iconColor: null,
-      hidden: false,
-      onClick: () => {
-
-      }
-    }
-  ];
-""");
-
-            ts.AppendLine();
-
-            // Filter toolbars
-            GenerateFilterToolbars(ts,entity);
-
-            ts.AppendLine();
-
-            // Columns
-            GenerateColumns(ts, entity, entityFields);
-
-            ts.AppendLine();
-
-            // Row selected
-            ts.AppendLine("""
-  onRowSelected(row: any) {
-    this.selectedRow = row;
-  }
-
-""");
-
-            // Search
-            ts.AppendLine("""
-  onSearchChanged(value: string | null) {
-    this.filterModel.searchValue = value;
-    this.dataGrid.loadData();
-  }
-
-""");
-
-            // Double click
-            ts.AppendLine(
-                $"  onRowDoubleClicked(row: any) {{");
-
-            ts.AppendLine(
-                $"    this.{entity.EntityEnNameLower}Service.showForm(row, this.dataGrid, false);");
-
-            ts.AppendLine("  }");
-
-            ts.AppendLine();
-
-            ts.AppendLine("}");
+            ts.Append(entityName);
+            ts.Append(
+                """
+        Service.showForm(row, this.dataGrid, false);
+          }
+        }
+        """
+            );
 
             return ts.ToString();
         }

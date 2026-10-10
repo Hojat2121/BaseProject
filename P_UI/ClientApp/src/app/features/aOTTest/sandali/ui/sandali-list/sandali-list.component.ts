@@ -23,6 +23,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
   templateUrl: './sandali-list.component.html'
 })
 export class SandaliListComponent implements OnInit {
+
   constructor(
     private sandaliService: SandaliService,
     private responseHandler: ResponseHandlerService,
@@ -33,112 +34,12 @@ export class SandaliListComponent implements OnInit {
 
   @ViewChild(SfnDataGridComponent) dataGrid!: SfnDataGridComponent;
 
-  ngOnInit(): void {
-    const U_Model: any = this.cookieService.getObject('U_Model');
-
-    this.apiUrl = this.sandaliService.listUrl;
-
-    this.filterModel = new SandaliMainModel();
-
-    this.toolbars = [
-      {
-        title: 'جدید',
-        icon: 'fas fa-plus',
-        iconColor: null,
-        onClick: () => {
-          this.sandaliService.showForm(null, this.dataGrid, false);
-        }
-      },
-      {
-        title: 'ویرایش',
-        icon: 'fas fa-pen',
-        iconColor: null,
-        onClick: () => {
-          if (!this.selectedRow) {
-            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
-            return;
-          }
-          this.sandaliService.showForm(this.selectedRow, this.dataGrid, false);
-        }
-      },
-      {
-        title: 'حذف',
-        icon: 'fas fa-trash-alt',
-        iconColor: null,
-        onClick: async () => {
-
-          if (!this.selectedRow) {
-            alert('لطفا یک رکورد را برای حذف انتخاب کنید.');
-            return;
-          }
-
-          let res: any | null = await this.sandaliService.deleteSandali(this.selectedRow.recordID);
-          this.responseHandler.handleResponse(res);
-          this.dataGrid.loadData();
-        }
-      },
-      {
-        title: 'چاپ لیست',
-        icon: 'fas fa-print',
-        onClick: async () => {
-
-          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.showReportViewer(
-              result.selectedList[0].reportToken
-            );
-        }
-      },
-      {
-        title: 'طراحی چاپ',
-        icon: 'fas fa-pencil-ruler',
-        hidden: U_Model.isSystem == false,
-        onClick: async () => {
-
-          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.showReportDesigner(
-              result.selectedList[0].reportToken,
-              result.selectedList[0].reportDesignRecordID
-            );
-        }
-      },
-      {
-        title: 'دریافت فایل اکسل',
-        icon: 'fas fa-file-excel',
-        onClick: async () => {
-
-          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.exportToExcel(
-              result.selectedList[0].reportToken
-            );
-        }
-      },
-      {
-        title: 'بارگزاری',
-        icon: 'fas fa-sync-alt',
-        iconColor: null,
-        onClick: () => {
-          this.dataGrid.loadData();
-        }
-      }
-
-    ];
-  }
-
   @Input() mainModel: SandaliMainModel = new SandaliMainModel();
   @Output() mainModelChange = new EventEmitter();
 
   @Input() parentList: any;
 
-  filterModel: SandaliMainModel = new SandaliMainModel();
+  @Input() filterModel: SandaliMainModel = new SandaliMainModel();
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
@@ -156,11 +57,9 @@ export class SandaliListComponent implements OnInit {
       iconColor: null,
       hidden: false,
       onClick: () => {
-
       }
     }
   ];
-
   filterToolbars = [
     {
       title: 'حذف فیلتر',
@@ -261,6 +160,8 @@ export class SandaliListComponent implements OnInit {
   columns = [
     { field: 'sandaliName', headerName: 'نام', width: 150 },
     { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    //{ field: 'mizlist', headerName: 'میز لیست', width: 150 },
+    //{ field: 'deliveryDate', headerName: 'ماه تحویل', width: 150 },
     //{ field: 'sendDate', headerName: 'تاریخ ارسال', width: 150 },
     //{ field: 'mizName', headerName: 'نام میز', width: 150 },
     //{ field: 'createByDate', headerName: 'تاریخ ایجاد', width: 150 },
@@ -275,17 +176,115 @@ export class SandaliListComponent implements OnInit {
     //{ field: 'recordID', headerName: 'رکورد آی دی', width: 150 },
   ];
 
-  onRowSelected(row: any) {
+  ngOnInit(): void {
+    const U_Model: any = this.cookieService.getObject('U_Model');
+
+    this.apiUrl = this.sandaliService.listUrl;
+    this.filterModel = new SandaliMainModel();
+    this.toolbars = [
+      {
+        title: 'جدید',
+        icon: 'fas fa-plus',
+        iconColor: null,
+        onClick: () => {
+          this.sandaliService.showForm(null, this.dataGrid, false);
+        }
+      },
+      {
+        title: 'ویرایش',
+        icon: 'fas fa-pen',
+        iconColor: null,
+        onClick: () => {
+          if (!this.selectedRow) {
+            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
+            return;
+          }
+          this.sandaliService.showForm(this.selectedRow, this.dataGrid, false);
+        }
+      },
+      {
+        title: 'حذف',
+        icon: 'fas fa-trash-alt',
+        iconColor: null,
+        onClick: async () => {
+
+          if (!this.selectedRow) {
+            alert('لطفا یک رکورد را برای حذف انتخاب کنید.');
+            return;
+          }
+
+          let res: any | null = await this.sandaliService.deleteSandali(this.selectedRow.recordID);
+          this.responseHandler.handleResponse(res);
+          this.dataGrid.loadData();
+        }
+      },
+      {
+        title: 'چاپ لیست',
+        icon: 'fas fa-print',
+        onClick: async () => {
+
+          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.showReportViewer(
+              result.selectedList[0].reportToken
+            );
+        }
+      },
+      {
+        title: 'طراحی چاپ',
+        icon: 'fas fa-pencil-ruler',
+        hidden: U_Model.isSystem == false,
+        onClick: async () => {
+
+          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.showReportDesigner(
+              result.selectedList[0].reportToken,
+              result.selectedList[0].reportDesignRecordID
+            );
+        }
+      },
+      {
+        title: 'دریافت فایل اکسل',
+        icon: 'fas fa-file-excel',
+        onClick: async () => {
+
+          let result: any | null = await this.sandaliService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.exportToExcel(
+              result.selectedList[0].reportToken
+            );
+        }
+      },
+      {
+        title: 'بارگزاری',
+        icon: 'fas fa-sync-alt',
+        iconColor: null,
+        onClick: () => {
+          this.dataGrid.loadData();
+        }
+      }
+
+    ];
+
+  }
+
+  onRowSelected(row: any): void {
     this.selectedRow = row;
   }
 
-  onSearchChanged(value: string | null) {
+  onSearchChanged(value: string | null): void {
     this.filterModel.searchValue = value;
     this.dataGrid.loadData();
   }
 
-  onRowDoubleClicked(row: any) {
+  onRowDoubleClicked(row: any): void {
     this.sandaliService.showForm(row, this.dataGrid, false);
   }
-
 }

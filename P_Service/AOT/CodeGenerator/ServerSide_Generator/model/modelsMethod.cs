@@ -82,6 +82,7 @@ namespace P_Service.AOT.CodeGenerator.ServerSide_Generator.model
                 && !field.IsRelationship
                 && field.RelationshipNameRecordID == null
                 && ( !field.IsDisabled || field.RelationshipCodeRecordID.HasValue)
+                && field.ElementTypeInfoEnName != "InnerList"
                 );
 
 
@@ -115,6 +116,7 @@ namespace P_Service.AOT.CodeGenerator.ServerSide_Generator.model
 
                         "FromNumber",
                         "ToNumber",
+                        "RecordID",
     };
 
           
@@ -127,12 +129,14 @@ namespace P_Service.AOT.CodeGenerator.ServerSide_Generator.model
             var mdlPublicAllListParameters = getDefaultListParameters();
            
             var CSharpType = GetCSharpType(field);
+            CSharpType= CSharpType.Replace("?", "");
             Boolean returnVal =
                 (
                 !mdlPublicAllListParameters.Contains(field.EntityFieldEnNameUpper)
-                && (CSharpType == "GUID" || CSharpType == "bool")
+                && (CSharpType == "Guid" || CSharpType == "bool")
                 && !field.IsRelationship
-                && !field.IsDisabled
+                && (!field.IsDisabled || CSharpType == "Guid")
+                && field.ElementTypeInfoEnName != "InnerList"
                 );
 
 
@@ -169,6 +173,7 @@ namespace P_Service.AOT.CodeGenerator.ServerSide_Generator.model
                 (
                 !mdlPublicAllList.Contains(field.EntityFieldEnNameUpper)
                 && !field.IsRelationship
+                && field.ElementTypeInfoEnName != "InnerList"
                 );
         }
 

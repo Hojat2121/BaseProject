@@ -23,6 +23,7 @@ import { BrowserStorageService } from '../../../../../shared/public-service/secu
   templateUrl: './miz-list.component.html'
 })
 export class MizListComponent implements OnInit {
+
   constructor(
     private mizService: MizService,
     private responseHandler: ResponseHandlerService,
@@ -33,112 +34,12 @@ export class MizListComponent implements OnInit {
 
   @ViewChild(SfnDataGridComponent) dataGrid!: SfnDataGridComponent;
 
-  ngOnInit(): void {
-    const U_Model: any = this.cookieService.getObject('U_Model');
-
-    this.apiUrl = this.mizService.listUrl;
-
-    this.filterModel = new MizMainModel();
-
-    this.toolbars = [
-      {
-        title: 'جدید',
-        icon: 'fas fa-plus',
-        iconColor: null,
-        onClick: () => {
-          this.mizService.showForm(null, this.dataGrid, false);
-        }
-      },
-      {
-        title: 'ویرایش',
-        icon: 'fas fa-pen',
-        iconColor: null,
-        onClick: () => {
-          if (!this.selectedRow) {
-            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
-            return;
-          }
-          this.mizService.showForm(this.selectedRow, this.dataGrid, false);
-        }
-      },
-      {
-        title: 'حذف',
-        icon: 'fas fa-trash-alt',
-        iconColor: null,
-        onClick: async () => {
-
-          if (!this.selectedRow) {
-            alert('لطفا یک رکورد را برای حذف انتخاب کنید.');
-            return;
-          }
-
-          let res: any | null = await this.mizService.deleteMiz(this.selectedRow.recordID);
-          this.responseHandler.handleResponse(res);
-          this.dataGrid.loadData();
-        }
-      },
-      {
-        title: 'چاپ لیست',
-        icon: 'fas fa-print',
-        onClick: async () => {
-
-          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.showReportViewer(
-              result.selectedList[0].reportToken
-            );
-        }
-      },
-      {
-        title: 'طراحی چاپ',
-        icon: 'fas fa-pencil-ruler',
-        hidden: U_Model.isSystem == false,
-        onClick: async () => {
-
-          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.showReportDesigner(
-              result.selectedList[0].reportToken,
-              result.selectedList[0].reportDesignRecordID
-            );
-        }
-      },
-      {
-        title: 'دریافت فایل اکسل',
-        icon: 'fas fa-file-excel',
-        onClick: async () => {
-
-          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
-          if (result.resultTypeCode != 0)
-            this.responseHandler.handleResponse(result);
-          else
-            this.sfnReportService.exportToExcel(
-              result.selectedList[0].reportToken
-            );
-        }
-      },
-      {
-        title: 'بارگزاری',
-        icon: 'fas fa-sync-alt',
-        iconColor: null,
-        onClick: () => {
-          this.dataGrid.loadData();
-        }
-      }
-
-    ];
-  }
-
   @Input() mainModel: MizMainModel = new MizMainModel();
   @Output() mainModelChange = new EventEmitter();
 
   @Input() parentList: any;
 
-  filterModel: MizMainModel = new MizMainModel();
+  @Input() filterModel: MizMainModel = new MizMainModel();
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
@@ -156,11 +57,9 @@ export class MizListComponent implements OnInit {
       iconColor: null,
       hidden: false,
       onClick: () => {
-
       }
     }
   ];
-
   filterToolbars = [
     {
       title: 'حذف فیلتر',
@@ -261,6 +160,7 @@ export class MizListComponent implements OnInit {
   columns = [
     { field: 'mizName', headerName: 'نام', width: 150 },
     { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    //{ field: 'sandaliName', headerName: 'نام صندلی', width: 150 },
     //{ field: 'createByDate', headerName: 'تاریخ ایجاد', width: 150 },
     //{ field: 'modifyByName', headerName: 'نام ویرایش کننده', width: 150 },
     //{ field: 'modifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
@@ -273,17 +173,114 @@ export class MizListComponent implements OnInit {
     //{ field: 'recordID', headerName: 'رکورد آی دی', width: 150 },
   ];
 
-  onRowSelected(row: any) {
+  ngOnInit(): void {
+    const U_Model: any = this.cookieService.getObject('U_Model');
+
+    this.apiUrl = this.mizService.listUrl;
+    this.toolbars = [
+      {
+        title: 'جدید',
+        icon: 'fas fa-plus',
+        iconColor: null,
+        onClick: () => {
+          this.mizService.showForm(null, this.dataGrid, false);
+        }
+      },
+      {
+        title: 'ویرایش',
+        icon: 'fas fa-pen',
+        iconColor: null,
+        onClick: () => {
+          if (!this.selectedRow) {
+            alert('لطفا یک رکورد را برای ویرایش انتخاب کنید.');
+            return;
+          }
+          this.mizService.showForm(this.selectedRow, this.dataGrid, false);
+        }
+      },
+      {
+        title: 'حذف',
+        icon: 'fas fa-trash-alt',
+        iconColor: null,
+        onClick: async () => {
+
+          if (!this.selectedRow) {
+            alert('لطفا یک رکورد را برای حذف انتخاب کنید.');
+            return;
+          }
+
+          let res: any | null = await this.mizService.deleteMiz(this.selectedRow.recordID);
+          this.responseHandler.handleResponse(res);
+          this.dataGrid.loadData();
+        }
+      },
+      {
+        title: 'چاپ لیست',
+        icon: 'fas fa-print',
+        onClick: async () => {
+
+          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.showReportViewer(
+              result.selectedList[0].reportToken
+            );
+        }
+      },
+      {
+        title: 'طراحی چاپ',
+        icon: 'fas fa-pencil-ruler',
+        hidden: U_Model.isSystem == false,
+        onClick: async () => {
+
+          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.showReportDesigner(
+              result.selectedList[0].reportToken,
+              result.selectedList[0].reportDesignRecordID
+            );
+        }
+      },
+      {
+        title: 'دریافت فایل اکسل',
+        icon: 'fas fa-file-excel',
+        onClick: async () => {
+
+          let result: any | null = await this.mizService.getViewReportTokenForFormList(this.filterModel);
+          if (result.resultTypeCode != 0)
+            this.responseHandler.handleResponse(result);
+          else
+            this.sfnReportService.exportToExcel(
+              result.selectedList[0].reportToken
+            );
+        }
+      },
+      {
+        title: 'بارگزاری',
+        icon: 'fas fa-sync-alt',
+        iconColor: null,
+        onClick: () => {
+          this.dataGrid.loadData();
+        }
+      }
+
+    ];
+
+  }
+
+  onRowSelected(row: any): void {
     this.selectedRow = row;
   }
 
-  onSearchChanged(value: string | null) {
+  onSearchChanged(value: string | null): void {
     this.filterModel.searchValue = value;
     this.dataGrid.loadData();
   }
 
-  onRowDoubleClicked(row: any) {
+  onRowDoubleClicked(row: any): void {
     this.mizService.showForm(row, this.dataGrid, false);
   }
-
 }

@@ -279,6 +279,8 @@ namespace P_Service
 CREATE OR ALTER PROCEDURE [{schemaName}].[SP_{entityName}_List]
 
     @ActionMethodNames NVARCHAR(MAX),
+    @RecordID UNIQUEIDENTIFIER = NULL,
+
     @JsonData NVARCHAR(MAX),
     @IsAdmin BIT,
     @IsActive BIT,

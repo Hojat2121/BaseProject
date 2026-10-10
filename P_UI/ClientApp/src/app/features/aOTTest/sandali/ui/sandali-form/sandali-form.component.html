@@ -70,11 +70,6 @@
             میز:
         </label>
           <div class="form-group">
-
-            <label class="LabelForField">
-                جدول ارتباطی:
-            </label>
-
             <miz-select
                 (onChanged)="onMizChange($event)"
                 ngDefaultControl
@@ -93,13 +88,26 @@
         <label class="LabelForField">
             تاریخ ارسال:
         </label>
-        <sfn-number-box
-            format="#"
+ <sfn-date-box
             ngDefaultControl
             
-            sfnValidator
-            [(ngModel)]="mainModel.sendDate">
-        </sfn-number-box>
+  [(ngModel)]="mainModel.sendDate"
+  mode="day">
+</sfn-date-box>
+
+        </div>
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            ماه تحویل:
+        </label>
+ <sfn-date-box
+            ngDefaultControl
+            
+  [(ngModel)]="mainModel.deliveryDate"
+  mode="month">
+</sfn-date-box>
 
         </div>
 
@@ -113,6 +121,34 @@
                 col-12">
 
                 <div class="sfn_InnerTabColumn">
+
+                </div>
+            </div>
+
+        </div>
+
+    </sfn-tab>
+
+    <sfn-tab title="لیست میز">
+
+        <div class="row">
+
+    <div class="TabColumn TabColumn_0
+                col-lg-12
+                col-md-12
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            میز لیست:
+        </label>
+<miz-list [filterModel]="{...mizfilterModel,sandaliRecordID: mainModel.recordID}"></miz-list>
+
+        </div>
 
                 </div>
             </div>
@@ -152,13 +188,12 @@
         <label class="LabelForField">
             تاریخ ایجاد:
         </label>
-        <sfn-number-box
-            format="#"
+ <sfn-date-box
             ngDefaultControl
             [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.createByDate">
-        </sfn-number-box>
+  [(ngModel)]="mainModel.createByDate"
+  mode="day">
+</sfn-date-box>
 
         </div>
 
@@ -181,13 +216,12 @@
         <label class="LabelForField">
             تاریخ ویرایش:
         </label>
-        <sfn-number-box
-            format="#"
+ <sfn-date-box
             ngDefaultControl
             [disabled]="true"
-            sfnValidator
-            [(ngModel)]="mainModel.modifyByDate">
-        </sfn-number-box>
+  [(ngModel)]="mainModel.modifyByDate"
+  mode="day">
+</sfn-date-box>
 
         </div>
 

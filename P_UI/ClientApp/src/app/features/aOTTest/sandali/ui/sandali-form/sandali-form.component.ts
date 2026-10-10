@@ -8,7 +8,14 @@ import { ResponseHandlerService } from '../../../../../shared/public-service/sfn
 import { ResponseModel } from '../../../../../shared/public-models';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
-import { MizSelectComponent } from '../../../../aOTTest/miz/ui/miz-select/miz-select.component';import { UsersSelectComponent } from '../../../../security/users/ui/users-select/users-select.component';
+
+   import { MizSelectComponent } from '../../../../aOTTest/miz/ui/miz-select/miz-select.component';
+
+   import { UsersSelectComponent } from '../../../../security/users/ui/users-select/users-select.component';
+
+  import { MizListComponent } from '../../../../aOTTest/miz/ui/miz-list/miz-list.component';
+  import { MizMainModel } from '../../../../aOTTest/miz/models/miz-main-model';
+
 
 
 @Component({
@@ -19,7 +26,9 @@ import { MizSelectComponent } from '../../../../aOTTest/miz/ui/miz-select/miz-se
     NzTabsModule,
     SFN_FORM_ELEMENTS,
 
-     MizSelectComponent,  UsersSelectComponent,
+     MizSelectComponent,  UsersSelectComponent, 
+ MizListComponent,
+
 
   ],
   templateUrl: './sandali-form.component.html',
@@ -35,6 +44,13 @@ export class SandaliFormComponent {
   position: any;
   nzType: any;
   theme: any;
+
+  
+mizfilterModel: MizMainModel = new MizMainModel();
+
+
+
+
 
   constructor(
     private config: AppConfigService,
@@ -90,10 +106,12 @@ export class SandaliFormComponent {
     }
 
   }
-          onMizChange(value: any): void {
+    
+      onMizChange(value: any): void {
 
 
-       }      onUsersChange(value: any): void {
+       }
+      onUsersChange(value: any): void {
 
 
        }

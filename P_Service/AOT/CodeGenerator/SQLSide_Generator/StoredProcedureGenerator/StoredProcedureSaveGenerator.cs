@@ -349,8 +349,10 @@ END CATCH
                 if (IsRelationship(field))
                     continue;
 
-                if (IsSaveSystemField(
-                    field.EntityFieldEnName))
+                if (IsSaveSystemField(field.EntityFieldEnName))
+                    continue;
+
+                if (field.ElementTypeInfoEnName == "InnerList")
                     continue;
 
                 if (string.IsNullOrWhiteSpace(
@@ -404,6 +406,10 @@ END CATCH
                     field.EntityFieldEnName))
                     continue;
 
+
+                if (field.ElementTypeInfoEnName == "InnerList")
+                    continue;
+
                 result.Add(
                     $"            @{field.EntityFieldEnName}");
             }
@@ -450,6 +456,10 @@ END CATCH
 
                 if (string.IsNullOrWhiteSpace(
                     field.EntityFieldEnName))
+                    continue;
+
+
+                if (field.ElementTypeInfoEnName == "InnerList")
                     continue;
 
                 result.Add(

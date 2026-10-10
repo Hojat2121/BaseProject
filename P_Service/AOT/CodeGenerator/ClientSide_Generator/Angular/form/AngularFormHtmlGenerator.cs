@@ -355,6 +355,13 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
                     );
                     break;
 
+                case "InnerList":
+                    GenerateInnerList(
+                        html,
+                        field
+                    );
+                    break;
+
                 case "Progress":
                     GenerateProgress(
                         html,
@@ -495,6 +502,14 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
                     );
                     break;
 
+                case "DateBoxMonth":
+                    GenerateDateBoxMonth(
+                        html,
+                        field
+                    );
+                    break;
+
+
                 default:
                     GenerateTextBox(
                         html,
@@ -526,11 +541,6 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
             html.AppendLine(
                 $"""
                           <div class="form-group">
-
-                            <label class="LabelForField">
-                                جدول ارتباطی:
-                            </label>
-
                             <{field.RelationshipEntityEnNameLower}-select
                                 (onChanged)="on{field.RelationshipEntityEnNameUpper}Change($event)"
                                 ngDefaultControl
@@ -545,6 +555,24 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
             );
         }
 
+
+
+        private void GenerateInnerList(
+StringBuilder html,
+List_SelectModel_EntityField field)
+        {
+            var disabledAttribute =
+                field.IsDisabled
+                    ? "[disabled]=\"true\""
+                    : string.Empty;
+
+
+            html.AppendLine(
+                $$"""
+    <{{field.RelationshipEntityEnNameLower}}-list [filterModel]="{...{{field.RelationshipEntityEnNameLower}}filterModel,{{entity.EntityEnNameLower}}RecordID: mainModel.recordID}"></{{field.RelationshipEntityEnNameLower}}-list>
+    """
+            );
+        }
         // =============================================================
         // TextBox
         // =============================================================
@@ -604,16 +632,36 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
 
             html.AppendLine(
                 $"""
-                        <sfn-number-box
-                            format="#"
+                 <sfn-date-box
                             ngDefaultControl
                             {disabledAttribute}
-                            sfnValidator
-                            [(ngModel)]="mainModel.{field.EntityFieldEnNameLower}">
-                        </sfn-number-box>
+                  [(ngModel)]="mainModel.{field.EntityFieldEnNameLower}"
+                  mode="day">
+                </sfn-date-box>
                 """
             );
         }
+
+        private void GenerateDateBoxMonth(
+    StringBuilder html,
+    List_SelectModel_EntityField field)
+        {
+            var disabledAttribute =
+                GetDisabledAttribute(field);
+
+            html.AppendLine(
+                $"""
+                 <sfn-date-box
+                            ngDefaultControl
+                            {disabledAttribute}
+                  [(ngModel)]="mainModel.{field.EntityFieldEnNameLower}"
+                  mode="month">
+                </sfn-date-box>
+                """
+            );
+        }
+
+
 
         // =============================================================
         // IntegerBox

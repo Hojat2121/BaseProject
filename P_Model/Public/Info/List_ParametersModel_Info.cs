@@ -11,7 +11,7 @@ namespace P_Model
         public string? InfoTypeEnName { set; get; }
         public string? CreateByName { set; get; }
         public string? ModifyByName { set; get; }
-        public string? _Description { set; get; }
+        public string? Description { set; get; }
         public string? InfoName { set; get; }
         public string? InfoEnName { set; get; }
         public Int32? ShowIndex { set; get; }

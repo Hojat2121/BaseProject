@@ -8,7 +8,11 @@ import { ResponseHandlerService } from '../../../../../shared/public-service/sfn
 import { ResponseModel } from '../../../../../shared/public-models';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
-import { UsersSelectComponent } from '../../../../security/users/ui/users-select/users-select.component';
+
+   import { SandaliSelectComponent } from '../../../../aOTTest/sandali/ui/sandali-select/sandali-select.component';
+
+   import { UsersSelectComponent } from '../../../../security/users/ui/users-select/users-select.component';
+
 
 
 @Component({
@@ -19,7 +23,7 @@ import { UsersSelectComponent } from '../../../../security/users/ui/users-select
     NzTabsModule,
     SFN_FORM_ELEMENTS,
 
-     UsersSelectComponent,
+     SandaliSelectComponent,  UsersSelectComponent,
 
   ],
   templateUrl: './miz-form.component.html',
@@ -35,6 +39,11 @@ export class MizFormComponent {
   position: any;
   nzType: any;
   theme: any;
+
+
+
+
+
 
   constructor(
     private config: AppConfigService,
@@ -90,5 +99,13 @@ export class MizFormComponent {
     }
 
   }
+    
+      onSandaliChange(value: any): void {
 
+
+       }
+      onUsersChange(value: any): void {
+
+
+       }
 }

@@ -1,4 +1,5 @@
 import { SfnButtonComponent } from "./sfn-button/sfn-button.component";
+import { SfnDateBoxComponent } from "./sfn-date-box/sfn-date-box.component";
 import { SfnSwitchComponent } from "./sfn-switch/sfn-switch.component";
 import { SfnTabComponent } from "./sfn-tab/sfn-tab.component";
 import { SfnTabsComponent } from "./sfn-tabs/sfn-tabs.component";
@@ -12,4 +13,5 @@ export const SFN_FORM_ELEMENTS = [
   SfnSwitchComponent,
   SfnTabComponent,
   SfnTabsComponent,
+  SfnDateBoxComponent,
 ] as const;

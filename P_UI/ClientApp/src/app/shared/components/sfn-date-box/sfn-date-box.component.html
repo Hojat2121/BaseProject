@@ -1,0 +1,15 @@
+
+<persian-date-picker class="sfn-date-box"
+                     cssClass="sfn-date-box-popup"
+                     [ngModel]="value"
+                     (ngModelChange)="onValueChange($event)"
+                     calendarType="jalali"
+                     valueFormat="date"
+                     [mode]="mode"
+                     [format]="dateFormat"
+                     [rtl]="true"
+                     [minDate]="minDate"
+                     [maxDate]="maxDate"
+                     [disabled]="disabled"
+                     [showToday]="showToday">
+</persian-date-picker>
