@@ -47,7 +47,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
             Directory.CreateDirectory(htmlPath);
 
             // تولید HTML
-            string html = GenerateListTs(entity, entityFields);
+            string html =await  GenerateListTs(entity, entityFields);
 
             // مسیر فایل HTML
             string htmlFilePath =
@@ -75,7 +75,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
 
 
 
-        private string GenerateListTs(
+        private async Task<string> GenerateListTs(
             List_SelectModel_Entity entity,
             List<List_SelectModel_EntityField> entityFields)
         {
@@ -153,13 +153,13 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
           ];
 
         """
-            );
+            ); 
 
             GenerateFilterToolbars(ts, entity);
 
             ts.AppendLine();
 
-            GenerateColumns(ts, entity, entityFields);
+           await  GenerateColumns(ts, entity, entityFields);
 
             ts.Append(
                 $$"""
@@ -224,7 +224,9 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
 """);
 
             ts.AppendLine(
-                $"          this.{entity.EntityEnNameLower}Service.showForm(null, this.dataGrid, false);");
+                $$"""          this.{{entity.EntityEnNameLower}}Service.showForm({ ...this.filterModel, isActive: true }, this.dataGrid, false);"""
+                
+                );
 
             ts.AppendLine("""
         }

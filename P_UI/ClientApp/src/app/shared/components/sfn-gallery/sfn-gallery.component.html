@@ -1,0 +1,28 @@
+<div class="widget-container sfn-gallery-container"
+     dir="rtl">
+
+  <div class="row">
+    <sfn-toolbar [toolbars]="toolbars"
+                 style="margin-right: 17px; margin-top: 2px;">
+    </sfn-toolbar>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+
+      <sfn-image-gallery 
+                         [height]="galleryHeight"
+                         [showCounter]="showIndicator"
+                         [showThumbnails]="true"
+                         [enableLightbox]="true"
+                         [enableZoom]="true"
+                         [enableRotation]="true"
+                         (change)="onChange($event)"
+                           [dataSource]="dataSource"
+                         >
+      </sfn-image-gallery>
+
+    </div>
+  </div>
+
+</div>

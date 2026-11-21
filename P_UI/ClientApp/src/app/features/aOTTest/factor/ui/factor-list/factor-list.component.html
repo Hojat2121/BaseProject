@@ -1,0 +1,61 @@
+﻿<div class="sfn-entity-list">
+
+  <div class="row list-filter-div"
+       [@slideInOut]="filterDivShowState"
+       style="transition: display 0.4s ease; color: #8b8b8b;">
+
+    <div class="col-lg-4 col-md-6 col-sm-12">
+
+    </div>
+
+    <div class="col-lg-4 col-md-6 col-sm-12"></div>
+
+    <div class="col-lg-4 col-md-6 col-sm-12"></div>
+
+  </div>
+
+  <div class="row">
+
+    <div class="row list-toolbar-div"
+         style="margin: 0px; padding: 0px; padding-bottom: 4px;">
+
+      <div class="col-md-4 col-12">
+        <sfn-toolbar [toolbars]="toolbars"></sfn-toolbar>
+      </div>
+
+      <div class="col-md-4 col-12"></div>
+
+      <div class="col-md-4 col-12"
+           style="display: flex; align-items: center;">
+
+        <sfn-search-box
+          [(searchValue)]="filterModel.searchValue"
+          (searchValueChange)="onSearchChanged($event)"
+          style="flex: 1;">
+        </sfn-search-box>
+
+        <sfn-toolbar
+          [toolbars]="filterToolbars">
+        </sfn-toolbar>
+
+      </div>
+
+    </div>
+
+    @if (apiUrl) {
+
+      <sfn-data-grid
+        [filterModel]="filterModel"
+        [columns]="columns"
+        [linksBtn]="linksBtn"
+        (rowSelected)="onRowSelected($event)"
+        (rowDoubleClicked)="onRowDoubleClicked($event)"
+        [apiUrl]="apiUrl"
+        [isCollapsedLinkDiv]="isCollapsedLinkDiv">
+      </sfn-data-grid>
+
+    }
+
+  </div>
+
+</div>

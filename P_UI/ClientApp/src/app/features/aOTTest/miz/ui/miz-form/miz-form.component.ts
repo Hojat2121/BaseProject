@@ -1,4 +1,4 @@
-﻿import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Optional, Output, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { MizMainModel } from '../../models/miz-main-model';
@@ -11,7 +11,6 @@ import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-ele
 
    import { SandaliSelectComponent } from '../../../../aOTTest/sandali/ui/sandali-select/sandali-select.component';
 
-   import { UsersSelectComponent } from '../../../../security/users/ui/users-select/users-select.component';
 
 
 
@@ -23,7 +22,7 @@ import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-ele
     NzTabsModule,
     SFN_FORM_ELEMENTS,
 
-     SandaliSelectComponent,  UsersSelectComponent,
+     SandaliSelectComponent,
 
   ],
   templateUrl: './miz-form.component.html',

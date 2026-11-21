@@ -1,1 +1,40 @@
-<p>SfnFileUploaderComponent works!</p>
+
+<div class="sfn-file-uploader">
+
+  <label class="btn btn-outline-primary">
+    {{ selectButtonText }}
+
+    <input type="file"
+           hidden
+           [accept]="accept"
+           [disabled]="disabled"
+           (change)="onFileSelected($event)" />
+  </label>
+
+  <div class="sfn-file-uploader-label">
+    {{ labelText }}
+  </div>
+
+  <div *ngIf="errorMessage"
+       class="text-danger mt-2">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="imgURL"
+       class="sfn-file-preview">
+
+    <img [src]="imgURL"
+         alt="پیش‌نمایش فایل"
+         width="90"
+         height="90" />
+
+    <button type="button"
+            class="btn btn-sm btn-outline-danger"
+            [disabled]="disabled"
+            (click)="clearFile()">
+      حذف فایل
+    </button>
+
+  </div>
+
+</div>

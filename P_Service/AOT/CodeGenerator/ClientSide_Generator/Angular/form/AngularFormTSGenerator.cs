@@ -8,6 +8,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -25,6 +26,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
         }
         DapperDAL DapperDALObj;
         GeneralTools GeneralToolsObj;
+        List<FormDesignerModel.FormDesignerTabModel> tabs;
         List<List_SelectModel_EntityField> JoinedFields;
         List<List_SelectModel_EntityField> EntityFields;
 
@@ -32,6 +34,9 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
         {
             JoinedFields = entityFields.Where(field => field.IsRelationship).ToList();
             EntityFields = entityFields;
+
+            tabs = DeserializeTabs(entity.FormDesigneJson);
+
 
 
             string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
@@ -91,28 +96,66 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
             string entityModuleName = string.Empty;
             string onChangeMethods = string.Empty;
 
+
+
+
+
+            tabs = DeserializeTabs(entity.FormDesigneJson);
+
+            // نام موجودیت‌های مرتبطی که واقعاً در فرم استفاده شده‌اند
+            var usedRelationshipEntityNames = tabs
+                .SelectMany(tab => tab.Rows)
+                .SelectMany(row => row.Columns)
+                .SelectMany(column => column.Fields)
+                .Select(field => field.EntityFieldEnNameUpper);
+
             foreach (var joinedField in JoinedFields
                 .GroupBy(x => x.RelationshipEntityEnNameUpper)
-                .Select(x => x.First()))
+                .Select(x => x.First())
+                .Where(x => usedRelationshipEntityNames.Contains(x.EntityFieldEnNameUpper)))
             {
                 imports += $$"""
 
         import { {{joinedField.RelationshipEntityEnNameUpper}}SelectComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-select/{{joinedField.RelationshipEntityEnNameLower}}-select.component';
-     
-     """;
+
+        """;
 
                 entityModuleName +=
                     $"  {joinedField.RelationshipEntityEnNameUpper}SelectComponent,";
 
                 onChangeMethods += $$"""
 
-                      on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
+        on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
+
+        }
+        """;
+            }
+
+
+
+
+     //       foreach (var joinedField in JoinedFields
+     //           .GroupBy(x => x.RelationshipEntityEnNameUpper)
+     //           .Select(x => x.First()))
+     //       {
+     //           imports += $$"""
+
+     //   import { {{joinedField.RelationshipEntityEnNameUpper}}SelectComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-select/{{joinedField.RelationshipEntityEnNameLower}}-select.component';
+     
+     //""";
+
+     //           entityModuleName +=
+     //               $"  {joinedField.RelationshipEntityEnNameUpper}SelectComponent,";
+
+     //           onChangeMethods += $$"""
+
+     //                 on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
           
 
-                       }
-                """;
+     //                  }
+     //           """;
 
-            }
+     //       }
 
 
             foreach (var joinedField in EntityFields
@@ -260,7 +303,72 @@ export class {{componentName}} {
         }
 
 
+        public List<FormDesignerModel.FormDesignerTabModel> DeserializeTabs(
+    string? json)
+        {
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return new List<FormDesignerModel.FormDesignerTabModel>();
+            }
 
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+
+            try
+            {
+                json = json.Trim();
+
+                // -----------------------------------------------------
+                // JSON Array
+                // -----------------------------------------------------
+
+                if (json.StartsWith("["))
+                {
+                    return
+                        JsonSerializer.Deserialize<
+                            List<FormDesignerModel.FormDesignerTabModel>
+                        >(
+                            json,
+                            options
+                        )
+                        ??
+                        new List<FormDesignerModel.FormDesignerTabModel>();
+                }
+
+                // -----------------------------------------------------
+                // JSON Object
+                // -----------------------------------------------------
+
+                if (json.StartsWith("{"))
+                {
+                    var formDesigner =
+                        JsonSerializer.Deserialize<FormDesignerModel>(
+                            json,
+                            options
+                        );
+
+                    return
+                        formDesigner?.Tabs
+                        ??
+                        new List<FormDesignerModel.FormDesignerTabModel>();
+                }
+
+                throw new JsonException(
+                    "ساختار JSON فرم نامعتبر است."
+                );
+            }
+            catch (JsonException ex)
+            {
+                throw new Exception(
+                    "خطا در خواندن FormDesigner JSON.",
+                    ex
+                );
+            }
+        }
 
     }
+
+
 }

@@ -1,0 +1,217 @@
+<div class="sfn-entity-form">
+
+  <sfn-tabs [position]="position"
+            [type]="nzType">
+
+    <!-- اطلاعات اصلی -->
+    <sfn-tab title="اطلاعات اصلی">
+
+      <div class="row">
+
+        <div class="TabColumn TabColumn_0
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+
+            <!-- نام فایل -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                نام فایل:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            sfnValidator
+                            [(ngModel)]="mainModel.filesName"
+                            name="filesName">
+              </sfn-text-box>
+
+            </div>
+
+            <!-- توضیحات -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                توضیحات:
+              </label>
+
+              <sfn-text-area ngDefaultControl
+                             sfnValidator
+                             [(ngModel)]="mainModel.description"
+                             name="description">
+              </sfn-text-area>
+
+            </div>
+
+            <!-- وضعیت فعال -->
+            <div class="form-group">
+
+              <sfn-switch ngDefaultControl
+                          label="وضعیت فعال"
+                          [(ngModel)]="mainModel.isActive"
+                          name="isActive">
+              </sfn-switch>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="TabColumn TabColumn_1
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+
+            <!-- انتخاب فایل -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                فایل:
+              </label>
+
+              <sfn-file-uploader ngDefaultControl
+                                 [(ngModel)]="mainModel.systemFileBase64"
+                                 name="systemFileBase64"
+                                 [(fullFileTypeName)]="mainModel.fullFileTypeName"
+                                 [(fileType)]="mainModel.fileTypeEnName">
+              </sfn-file-uploader>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="TabColumn TabColumn_2
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
+        </div>
+
+      </div>
+
+    </sfn-tab>
+
+    <!-- اطلاعات سیستمی -->
+    <sfn-tab title="اطلاعات سیستمی">
+
+      <div class="row">
+
+        <div class="TabColumn TabColumn_0
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+
+            <!-- نام ایجاد کننده -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                نام ایجاد کننده:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.createByName"
+                            name="createByName">
+              </sfn-text-box>
+
+            </div>
+
+            <!-- تاریخ ایجاد -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                تاریخ ایجاد:
+              </label>
+
+              <sfn-date-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.createByDate"
+                            mode="day"
+                            name="createByDate">
+              </sfn-date-box>
+
+            </div>
+
+            <!-- نام ویرایش کننده -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                نام ویرایش کننده:
+              </label>
+
+              <sfn-text-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.modifyByName"
+                            name="modifyByName">
+              </sfn-text-box>
+
+            </div>
+
+            <!-- تاریخ ویرایش -->
+            <div class="form-group">
+
+              <label class="LabelForField">
+                تاریخ ویرایش:
+              </label>
+
+              <sfn-date-box ngDefaultControl
+                            [disabled]="true"
+                            [(ngModel)]="mainModel.modifyByDate"
+                            mode="day"
+                            name="modifyByDate">
+              </sfn-date-box>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="TabColumn TabColumn_1
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
+        </div>
+
+        <div class="TabColumn TabColumn_2
+                    col-lg-4 col-md-4 col-sm-12 col-12">
+
+          <div class="sfn_InnerTabColumn">
+          </div>
+
+        </div>
+
+      </div>
+
+    </sfn-tab>
+
+  </sfn-tabs>
+
+</div>
+
+<!-- دکمه‌های فرم -->
+<div class="button-group">
+
+  <sfn-button btnTitle="ذخیره"
+              icon="fontawesome"
+              iconClass="fas fa-save"
+              (onClick)="save()"
+              btnType="save"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+  <sfn-button btnTitle="حذف"
+              icon="fontawesome"
+              iconClass="fas fa-trash"
+              (onClick)="onDelete()"
+              btnType="delete"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+</div>

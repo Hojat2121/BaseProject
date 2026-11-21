@@ -5,21 +5,18 @@ import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NzInputModule } from 'ng-zorro-antd/input';
 import { NzFormModule } from 'ng-zorro-antd/form';
 import { EntityMainModel } from '../../models/entity-main-model';
-import { SfnButtonComponent } from '../../../../../shared/components/sfn-button/sfn-button.component';
 import { EntityService } from '../../services/entity.service';
 import { NzModalRef } from 'ng-zorro-antd/modal';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
 import { ResponseModel, ResponseType } from '../../../../../shared/public-models';
 import { MenuSelectComponent } from '../../../../security/menu/ui/menu-select/menu-select.component';
-import { EntitySelectComponent } from '../entity-select/entity-select.component';
-import { SfnSwitchComponent } from '../../../../../shared/components/sfn-switch/sfn-switch.component';
 import { fadeSlideAnimation } from '../../../../../shared/public-animations/fade-slide.animation';
-import { SfnTextBoxComponent } from '../../../../../shared/components/sfn-text-box/sfn-text-box.component';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 import { EntityFieldListComponent } from '../../../entityField/ui/entityField-list/entityField-list.component';
 import { EntityFieldMainModel } from '../../../entityField/models/entityField-main-model';
 import { EntityFormDesignerComponent, FormDesignerTab } from '../entity-formDesigner/entity-formDesigner.component';
 import { EntityFieldService } from '../../../entityField/services/entityField.service';
+import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
 
 @Component({
   selector: 'entity-form',
@@ -29,14 +26,12 @@ import { EntityFieldService } from '../../../entityField/services/entityField.se
     NzTabsModule,
     NzInputModule,
     NzFormModule,
-    SfnTextBoxComponent,
-    SfnButtonComponent,
-    SfnSwitchComponent,
 
     MenuSelectComponent,
-    EntitySelectComponent,
     EntityFieldListComponent,
     EntityFormDesignerComponent,
+
+    SFN_FORM_ELEMENTS, 
   ],
   templateUrl: './entity-form.component.html',
   styleUrls: ['./entity-form.component.css'],

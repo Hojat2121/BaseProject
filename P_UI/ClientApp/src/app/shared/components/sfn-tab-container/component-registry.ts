@@ -1,4 +1,4 @@
-﻿// component-registry.ts
+// component-registry.ts
 export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
   //--------------------------------------------------------------    subSystem   ----------------------------------------------------------------------------
   'sub-system-form': () =>
@@ -105,4 +105,36 @@ export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
   , 'sandali-list': () =>
     import('../../../features/aOTTest/sandali/ui/sandali-list/sandali-list.component')
       .then(m => m.SandaliListComponent)
+
+  , 'factorItem-form': () =>
+    import('../../../features/aOTTest/factorItem/ui/factorItem-form/factorItem-form.component')
+      .then(m => m.FactorItemFormComponent)
+
+  , 'factorItem-list': () =>
+    import('../../../features/aOTTest/factorItem/ui/factorItem-list/factorItem-list.component')
+      .then(m => m.FactorItemListComponent)
+
+  , 'factor-form': () =>
+    import('../../../features/aOTTest/factor/ui/factor-form/factor-form.component')
+      .then(m => m.FactorFormComponent)
+
+  , 'factor-list': () =>
+    import('../../../features/aOTTest/factor/ui/factor-list/factor-list.component')
+      .then(m => m.FactorListComponent)
+
+  , 'files-form': () =>
+    import('../../../features/security/files/ui/files-form/files-form.component')
+      .then(m => m.FilesFormComponent)
+
+  , 'files-list': () =>
+    import('../../../features/security/files/ui/files-list/files-list.component')
+      .then(m => m.FilesListComponent)
+
+  , 'lastTest-form': () =>
+    import('../../../features/aOTTest/lastTest/ui/lastTest-form/lastTest-form.component')
+      .then(m => m.LastTestFormComponent)
+
+  , 'lastTest-list': () =>
+    import('../../../features/aOTTest/lastTest/ui/lastTest-list/lastTest-list.component')
+      .then(m => m.LastTestListComponent)
 }

@@ -1,0 +1,31 @@
+.sfn-gallery-container {
+  width: 100%;
+  padding: 6px 12px;
+  border: 1px solid #555;
+  box-sizing: border-box;
+}
+
+  .sfn-gallery-container > .row:first-child {
+    margin-bottom: 4px;
+  }
+
+  .sfn-gallery-container > .row {
+    min-width: 0;
+  }
+
+  .sfn-gallery-container .col-12 {
+    min-width: 0;
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+@media (max-width: 576px) {
+  .sfn-gallery-container {
+    padding: 4px 6px;
+  }
+
+    .sfn-gallery-container .col-12 {
+      padding-right: 3px;
+      padding-left: 3px;
+    }
+}

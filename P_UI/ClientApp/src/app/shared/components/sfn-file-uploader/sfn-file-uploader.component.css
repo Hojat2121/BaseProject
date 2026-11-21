@@ -1,1 +1,31 @@
-/* Styles for SfnFileUploaderComponent */
+
+.sfn-file-uploader {
+  position: relative;
+  min-height: 150px;
+  padding: 12px;
+  border: 1px solid #ddd9d9;
+  border-radius: 4px;
+  direction: rtl;
+}
+
+.sfn-file-uploader-label {
+  margin-top: 8px;
+  color: #777;
+  font-size: 13px;
+}
+
+.sfn-file-preview {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+  .sfn-file-preview img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 13px;
+    border: 1px solid #eee;
+  }

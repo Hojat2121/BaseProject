@@ -1,5 +1,5 @@
-﻿import { Component, Input, AfterViewInit, ElementRef, ViewChild, SimpleChanges } from '@angular/core';
-import { CommonModule, NgClass, NgStyle } from '@angular/common';
+import { Component, Input, AfterViewInit, ElementRef, ViewChild, SimpleChanges } from '@angular/core';
+import { CommonModule, NgClass } from '@angular/common';
 import { NzTooltipModule } from 'ng-zorro-antd/tooltip';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
@@ -12,7 +12,6 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
   imports: [
     CommonModule,
     NgClass,
-    NgStyle,
     NzTooltipModule,
     NzDropDownModule,
     NzMenuModule,

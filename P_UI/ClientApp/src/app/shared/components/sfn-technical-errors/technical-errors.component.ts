@@ -9,7 +9,7 @@ import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
   imports: [NzCollapseModule],
   template: `
     <div style="direction: rtl; text-align: right;">
-      @if (data.messages?.length) {
+      @if (data.messages.length) {
         <div>
           @for (msg of data.messages; track msg) {
             <div>- {{ msg }}</div>
@@ -17,7 +17,7 @@ import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
         </div>
       }
     
-      @if (data.technicalMessages?.length) {
+      @if (data.technicalMessages.length) {
         <nz-collapse [nzBordered]="false" style="margin-top:10px;">
           <nz-collapse-panel nzHeader="نمایش خطاهای فنی" [nzActive]="false" [nzShowArrow]="true">
             <div style="max-height:200px; overflow-y:auto;">

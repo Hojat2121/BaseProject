@@ -11,7 +11,6 @@ import { NzModalRef } from 'ng-zorro-antd/modal';
 import { ResponseHandlerService } from '../../../../../shared/public-service/sfnResponseHandlerService';
 import { ResponseModel, ResponseType } from '../../../../../shared/public-models';
 import { EntitySelectComponent } from '../../../entity/ui/entity-select/entity-select.component';
-import { EntityFieldSelectComponent } from '../entityField-select/entityField-select.component';
 import { InfoSelectComponent } from '../../../../public/info/ui/info-select/info-select.component';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 
@@ -25,7 +24,6 @@ import { AppConfigService } from '../../../../../shared/public-service/sfnAppCon
     NzFormModule,
     SFN_FORM_ELEMENTS,
     EntitySelectComponent,
-    EntityFieldSelectComponent,
     InfoSelectComponent
   ],
   templateUrl: './entityField-form.component.html',

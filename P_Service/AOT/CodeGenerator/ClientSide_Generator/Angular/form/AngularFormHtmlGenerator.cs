@@ -569,7 +569,10 @@ List_SelectModel_EntityField field)
 
             html.AppendLine(
                 $$"""
-    <{{field.RelationshipEntityEnNameLower}}-list [filterModel]="{...{{field.RelationshipEntityEnNameLower}}filterModel,{{entity.EntityEnNameLower}}RecordID: mainModel.recordID}"></{{field.RelationshipEntityEnNameLower}}-list>
+        @if(mainModel.recordID != null)
+            {
+            <{{field.RelationshipEntityEnNameLower}}-list [filterModel]="{...{{field.RelationshipEntityEnNameLower}}filterModel,{{entity.EntityEnNameLower}}RecordID: mainModel.recordID}"></{{field.RelationshipEntityEnNameLower}}-list>
+            }
     """
             );
         }

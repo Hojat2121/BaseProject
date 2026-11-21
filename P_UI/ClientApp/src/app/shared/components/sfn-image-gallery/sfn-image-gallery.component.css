@@ -1,0 +1,505 @@
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: #212529;
+}
+
+.sfn-gallery {
+  width: 100%;
+  min-width: 0;
+  direction: rtl;
+  box-sizing: border-box;
+}
+
+/* قاب اصلی عکس: همیشه مربعی و متناسب با عرض ستون */
+
+/* قاب عکس با نسبت A5 افقی */
+.sfn-gallery__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 210 / 148;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+}
+
+/* نمایش کامل عکس بدون برش */
+.sfn-gallery__main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  user-select: none;
+}
+
+/* پیش‌نمایش فایل‌های غیرتصویری */
+
+.sfn-gallery__file-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  overflow: auto;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.sfn-gallery__file-icon {
+  font-size: 4rem;
+  line-height: 1.2;
+}
+
+.sfn-gallery__file-name {
+  max-width: 90%;
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.sfn-gallery__file-extension {
+  padding: 4px 10px;
+  color: #495057;
+  background: #e9ecef;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.sfn-gallery__open-file {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 12px;
+  color: #fff;
+  background: var(--bs-primary, #0d6efd);
+  border: 1px solid var(--bs-primary, #0d6efd);
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+  .sfn-gallery__open-file:hover {
+    filter: brightness(0.92);
+  }
+
+/* دکمه‌های قبلی و بعدی */
+
+.sfn-gallery__nav,
+.sfn-gallery__lightbox-nav {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  line-height: 1;
+  transition: background-color 0.15s ease;
+}
+
+.sfn-gallery__nav {
+  top: 50%;
+  width: 38px;
+  height: 46px;
+  color: #fff;
+  background: rgb(0 0 0 / 45%);
+  border-radius: 6px;
+  transform: translateY(-50%);
+  font-size: 2rem;
+}
+
+  .sfn-gallery__nav:hover {
+    background: rgb(0 0 0 / 75%);
+  }
+
+.sfn-gallery__nav--previous {
+  right: 8px;
+}
+
+.sfn-gallery__nav--next {
+  left: 8px;
+}
+
+/* ابزارهای روی تصویر */
+
+.sfn-gallery__stage-actions {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  gap: 5px;
+}
+
+.sfn-gallery__icon-button,
+.sfn-gallery__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: rgb(0 0 0 / 58%);
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sfn-gallery__icon-button {
+  width: 34px;
+  height: 34px;
+  font-size: 1.25rem;
+}
+
+.sfn-gallery__counter {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  color: #fff;
+  background: rgb(0 0 0 / 65%);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  direction: ltr;
+}
+
+/* توضیحات عکس */
+
+.sfn-gallery__caption {
+  padding: 6px 2px;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* بندانگشتی‌ها: فاصله و ارتفاع کمتر */
+
+.sfn-gallery__thumbnails {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 2px 2px 4px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  box-sizing: border-box;
+}
+
+.sfn-gallery__thumbnail {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 52px;
+  padding: 2px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+  .sfn-gallery__thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 3px;
+  }
+
+/* آیکون فایل‌های غیرتصویری در بندانگشتی */
+
+.sfn-gallery__thumbnail-file {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  background: #f8f9fa;
+}
+
+  .sfn-gallery__thumbnail-file span {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .sfn-gallery__thumbnail-file small {
+    color: #495057;
+    font-size: 0.6rem;
+    font-weight: 700;
+  }
+
+.sfn-gallery__thumbnail--active {
+  border-color: var(--bs-primary, #0d6efd);
+  box-shadow: 0 0 0 1px var(--bs-primary, #0d6efd);
+}
+
+/* گالری خالی */
+
+.sfn-gallery__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 150px;
+  padding: 12px;
+  color: #6c757d;
+  background: #f8f9fa;
+  border: 1px dashed #ced4da;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.sfn-gallery__empty-icon {
+  font-size: 2rem;
+}
+
+/* نمایش تمام‌صفحه */
+
+.sfn-gallery__lightbox {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: rgb(0 0 0 / 94%);
+  color: #fff;
+  direction: rtl;
+}
+
+/* نوار ابزار نمایش تمام‌صفحه */
+
+.sfn-gallery__lightbox-toolbar {
+  position: absolute;
+  z-index: 3;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 40px;
+}
+
+.sfn-gallery__tool {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  background: rgb(255 255 255 / 12%);
+  border-color: rgb(255 255 255 / 24%);
+  font-size: 1.25rem;
+}
+
+  .sfn-gallery__tool:hover:not(:disabled) {
+    background: rgb(255 255 255 / 25%);
+  }
+
+  .sfn-gallery__tool:disabled {
+    cursor: not-allowed;
+    opacity: 0.35;
+  }
+
+.sfn-gallery__zoom-value {
+  min-width: 56px;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.sfn-gallery__toolbar-divider {
+  width: 1px;
+  height: 26px;
+  margin: 0 3px;
+  background: rgb(255 255 255 / 30%);
+}
+
+.sfn-gallery__close {
+  margin-inline-start: 6px;
+  font-size: 1.7rem;
+}
+
+/* ناحیه نمایش عکس تمام‌صفحه */
+
+.sfn-gallery__lightbox-image-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 70px 64px 58px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.sfn-gallery__lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transform-origin: center center;
+  transition: transform 0.15s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* دکمه‌های پیمایش در نمایش تمام‌صفحه */
+
+.sfn-gallery__lightbox-nav {
+  top: 50%;
+  width: 42px;
+  height: 52px;
+  color: #fff;
+  background: rgb(255 255 255 / 13%);
+  border-radius: 6px;
+  transform: translateY(-50%);
+  font-size: 2.4rem;
+}
+
+  .sfn-gallery__lightbox-nav:hover {
+    background: rgb(255 255 255 / 25%);
+  }
+
+.sfn-gallery__lightbox-nav--previous {
+  right: 10px;
+}
+
+.sfn-gallery__lightbox-nav--next {
+  left: 10px;
+}
+
+/* پایین نمایش تمام‌صفحه */
+
+.sfn-gallery__lightbox-footer {
+  position: absolute;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  color: rgb(255 255 255 / 85%);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+  .sfn-gallery__lightbox-footer span:first-child {
+    flex: 0 0 auto;
+    direction: ltr;
+  }
+
+  .sfn-gallery__lightbox-footer span:last-child {
+    max-width: 70%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+/* دسترس‌پذیری */
+
+.sfn-gallery button:focus-visible {
+  outline: 2px solid #86b7fe;
+  outline-offset: 2px;
+}
+
+/* موبایل */
+
+@media (max-width: 576px) {
+  .sfn-gallery__stage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+  }
+
+  .sfn-gallery__file-icon {
+    font-size: 3rem;
+  }
+
+  .sfn-gallery__nav {
+    width: 32px;
+    height: 40px;
+    font-size: 1.8rem;
+  }
+
+  .sfn-gallery__nav--previous {
+    right: 5px;
+  }
+
+  .sfn-gallery__nav--next {
+    left: 5px;
+  }
+
+  .sfn-gallery__thumbnail {
+    flex-basis: 58px;
+    width: 58px;
+    height: 48px;
+  }
+
+  .sfn-gallery__lightbox-toolbar {
+    right: 6px;
+    left: 6px;
+    gap: 4px;
+  }
+
+  .sfn-gallery__tool {
+    min-width: 32px;
+    height: 36px;
+    padding: 0 5px;
+  }
+
+  .sfn-gallery__zoom-value {
+    min-width: 46px;
+  }
+
+  .sfn-gallery__lightbox-image-wrap {
+    padding: 82px 42px 64px;
+  }
+
+  .sfn-gallery__lightbox-nav {
+    width: 32px;
+    height: 42px;
+    font-size: 1.8rem;
+  }
+
+  .sfn-gallery__lightbox-nav--previous {
+    right: 3px;
+  }
+
+  .sfn-gallery__lightbox-nav--next {
+    left: 3px;
+  }
+
+  .sfn-gallery__lightbox-footer {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+}
+
+/* احترام به تنظیم کاهش حرکت سیستم‌عامل */
+
+@media (prefers-reduced-motion: reduce) {
+  .sfn-gallery__nav,
+  .sfn-gallery__icon-button,
+  .sfn-gallery__tool,
+  .sfn-gallery__lightbox-image {
+    transition: none;
+  }
+}

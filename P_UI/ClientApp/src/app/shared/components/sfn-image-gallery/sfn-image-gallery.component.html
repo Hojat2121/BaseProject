@@ -1,0 +1,232 @@
+<section class="sfn-gallery"
+         dir="rtl"
+         [style.--sfn-gallery-height]="galleryHeight">
+
+  <ng-container *ngIf="hasImages; else emptyState">
+
+    <!-- ناحیه نمایش فایل -->
+    <div class="sfn-gallery__stage">
+
+      <!-- تصویر اصلی -->
+      <img *ngIf="isCurrentImage; else filePreview"
+           class="sfn-gallery__main-image"
+           [src]="imageUrl"
+           [alt]="imageAlt"
+           [class.sfn-gallery__main-image--zoomable]="enableLightbox"
+           (click)="openLightbox()" />
+
+      <!-- پیش‌نمایش فایل غیرتصویری -->
+      <ng-template #filePreview>
+        <div class="sfn-gallery__file-preview">
+
+          <span class="sfn-gallery__file-icon" aria-hidden="true">
+            {{ currentFileIcon }}
+          </span>
+
+          <div class="sfn-gallery__file-name">
+            {{ currentFileName || 'فایل بدون نام' }}
+          </div>
+
+          <span class="sfn-gallery__file-extension">
+            {{ getFileExtensionLabel(currentImage) }}
+          </span>
+
+          <button type="button"
+                  class="sfn-gallery__open-file"
+                  (click)="openCurrentFile()">
+            <span aria-hidden="true">↗</span>
+            باز کردن / دانلود فایل
+          </button>
+
+        </div>
+      </ng-template>
+
+      <!-- فایل قبلی -->
+      <button *ngIf="galleryImages.length > 1"
+              type="button"
+              class="sfn-gallery__nav sfn-gallery__nav--previous"
+              aria-label="فایل قبلی"
+              title="فایل قبلی"
+              (click)="previous()">
+        ‹
+      </button>
+
+      <!-- فایل بعدی -->
+      <button *ngIf="galleryImages.length > 1"
+              type="button"
+              class="sfn-gallery__nav sfn-gallery__nav--next"
+              aria-label="فایل بعدی"
+              title="فایل بعدی"
+              (click)="next()">
+        ›
+      </button>
+
+      <!-- بزرگ‌نمایی فقط برای عکس -->
+      <div class="sfn-gallery__stage-actions"
+           *ngIf="enableLightbox && isCurrentImage">
+
+        <button type="button"
+                class="sfn-gallery__icon-button"
+                aria-label="نمایش بزرگ تصویر"
+                title="نمایش بزرگ تصویر"
+                (click)="openLightbox()">
+          ⛶
+        </button>
+
+      </div>
+
+      <!-- شمارنده -->
+      <div class="sfn-gallery__counter" *ngIf="showCounter">
+        {{ currentIndex + 1 }} / {{ galleryImages.length }}
+      </div>
+
+    </div>
+
+    <!-- توضیحات -->
+    <div class="sfn-gallery__caption" *ngIf="imageCaption">
+      {{ imageCaption }}
+    </div>
+
+    <!-- بندانگشتی عکس‌ها و آیکون فایل‌ها -->
+    <div class="sfn-gallery__thumbnails"
+         *ngIf="showThumbnails && galleryImages.length > 1">
+
+      <button *ngFor="let item of galleryImages; let i = index; trackBy: trackByIndex"
+              type="button"
+              class="sfn-gallery__thumbnail"
+              [class.sfn-gallery__thumbnail--active]="i === currentIndex"
+              [attr.aria-label]="thumbnailAlt(i)"
+              [attr.aria-current]="i === currentIndex ? 'true' : null"
+              (click)="selectImage(i)">
+
+        <!-- بندانگشتی عکس -->
+        <img *ngIf="isImageFile(item); else thumbnailFile"
+             [src]="thumbnailUrl(item)"
+             [alt]="thumbnailAlt(i)"
+             loading="lazy" />
+
+        <!-- آیکون فایل غیرتصویری -->
+        <ng-template #thumbnailFile>
+          <div class="sfn-gallery__thumbnail-file">
+            <span aria-hidden="true">{{ getFileIcon(item) }}</span>
+            <small>{{ getFileExtensionLabel(item) }}</small>
+          </div>
+        </ng-template>
+
+      </button>
+
+    </div>
+
+    <!-- نمایش تمام صفحه؛ فقط برای تصاویر -->
+    <div *ngIf="isLightboxOpen && isCurrentImage"
+         class="sfn-gallery__lightbox"
+         (click)="onBackdropClick($event)">
+
+      <!-- نوار ابزار -->
+      <div class="sfn-gallery__lightbox-toolbar"
+           role="toolbar"
+           aria-label="ابزارهای تصویر">
+
+        <button type="button"
+                class="sfn-gallery__tool"
+                (click)="zoomOut()"
+                [disabled]="!enableZoom"
+                aria-label="کوچک‌نمایی"
+                title="کوچک‌نمایی">
+          −
+        </button>
+
+        <button type="button"
+                class="sfn-gallery__tool sfn-gallery__zoom-value"
+                (click)="resetZoom()"
+                [disabled]="!enableZoom"
+                aria-label="بازنشانی بزرگ‌نمایی"
+                title="بازنشانی بزرگ‌نمایی">
+          {{ zoomLabel }}
+        </button>
+
+        <button type="button"
+                class="sfn-gallery__tool"
+                (click)="zoomIn()"
+                [disabled]="!enableZoom"
+                aria-label="بزرگ‌نمایی"
+                title="بزرگ‌نمایی">
+          +
+        </button>
+
+        <span class="sfn-gallery__toolbar-divider"></span>
+
+        <button type="button"
+                class="sfn-gallery__tool"
+                (click)="rotateRight()"
+                [disabled]="!enableRotation"
+                aria-label="چرخش به راست"
+                title="چرخش به راست">
+          ↻
+        </button>
+
+        <button type="button"
+                class="sfn-gallery__tool"
+                (click)="rotateLeft()"
+                [disabled]="!enableRotation"
+                aria-label="چرخش به چپ"
+                title="چرخش به چپ">
+          ↺
+        </button>
+
+        <button type="button"
+                class="sfn-gallery__tool sfn-gallery__close"
+                (click)="closeLightbox()"
+                aria-label="بستن"
+                title="بستن">
+          ×
+        </button>
+
+      </div>
+
+      <!-- تصویر قبلی -->
+      <button *ngIf="galleryImages.length > 1"
+              type="button"
+              class="sfn-gallery__lightbox-nav sfn-gallery__lightbox-nav--previous"
+              aria-label="تصویر قبلی"
+              (click)="previous()">
+        ‹
+      </button>
+
+      <!-- تصویر بزرگ -->
+      <div class="sfn-gallery__lightbox-image-wrap">
+        <img class="sfn-gallery__lightbox-image"
+             [src]="imageUrl"
+             [alt]="imageAlt"
+             [style.transform]="'scale(' + zoomLevel + ') rotate(' + rotation + 'deg)'"
+             draggable="false" />
+      </div>
+
+      <!-- تصویر بعدی -->
+      <button *ngIf="galleryImages.length > 1"
+              type="button"
+              class="sfn-gallery__lightbox-nav sfn-gallery__lightbox-nav--next"
+              aria-label="تصویر بعدی"
+              (click)="next()">
+        ›
+      </button>
+
+      <!-- پایین نمایش تمام صفحه -->
+      <div class="sfn-gallery__lightbox-footer">
+        <span>{{ currentIndex + 1 }} / {{ galleryImages.length }}</span>
+        <span *ngIf="imageCaption">{{ imageCaption }}</span>
+      </div>
+
+    </div>
+
+  </ng-container>
+
+  <!-- گالری خالی -->
+  <ng-template #emptyState>
+    <div class="sfn-gallery__empty">
+      <span class="sfn-gallery__empty-icon" aria-hidden="true">▧</span>
+      <span>فایلی برای نمایش وجود ندارد.</span>
+    </div>
+  </ng-template>
+
+</section>

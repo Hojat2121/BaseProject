@@ -1,4 +1,4 @@
-﻿<div class="sfn-entity-form">
+<div class="sfn-entity-form">
 
   <nz-tabs [nzTabPosition]="position"
              [nzType]="nzType">
@@ -63,6 +63,7 @@
         <div class="TabColumn TabColumn_1 col-lg-4 col-md-4 col-sm-12 col-xs-12">
 
           <div class="sfn_InnerTabColumn">
+            <sfn-gallery [baseTableName]="mainModel.infoEnName" [baseTableRecordID]="mainModel.recordID"></sfn-gallery>
           </div>
 
         </div>
