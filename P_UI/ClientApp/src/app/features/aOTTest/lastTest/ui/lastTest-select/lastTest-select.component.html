@@ -1,4 +1,4 @@
-﻿
+
 <div class="sfh-selectBoxDiv">
 
   <!-- SelectBox -->
@@ -9,7 +9,8 @@
                       [filterModel]="filterModel"
                       [(ngModelValue)]="ngModelValue"
                       (ngModelValueChange)="ngModelValueChange.emit($event)"
-                      (onselected)="onselectedInner($event)">
+                      (onChanged)="onChanged.emit($event)"
+                      (onSelected)="onSelected.emit($event)">
   </app-sfn-select-box>
 
 

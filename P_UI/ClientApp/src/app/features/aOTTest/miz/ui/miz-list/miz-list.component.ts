@@ -1,4 +1,4 @@
-﻿import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { MizService } from '../../services/miz.service';
 import { MizMainModel } from '../../models/miz-main-model';
@@ -43,7 +43,7 @@ export class MizListComponent implements OnInit {
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
 
   filterDivShowState: string | null = 'out';
   linkDivShowState: string | null = 'left';

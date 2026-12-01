@@ -13,6 +13,7 @@ import { ResponseModel, ResponseType } from '../../../../../shared/public-models
 import { EntitySelectComponent } from '../../../entity/ui/entity-select/entity-select.component';
 import { InfoSelectComponent } from '../../../../public/info/ui/info-select/info-select.component';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
+import { EntityMainModel } from '../../../entity/models/entity-main-model';
 
 @Component({
   selector: 'entityField-form',
@@ -85,9 +86,11 @@ export class EntityFieldFormComponent {
 
 
   onEntityChange(value: any): void {
+    const entityMainModel = value as EntityMainModel;
+
     if (value) {
-      this.mainModel.entityFieldName = value.data.entityName;
-      this.mainModel.entityFieldEnName = value.data.entityEnName;
+      this.mainModel.entityFieldName = entityMainModel.entityName;
+      this.mainModel.entityFieldEnName = entityMainModel.entityEnName;
     }
     else {
       this.mainModel.entityFieldName = '';

@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Diagnostics;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace P_DAL
 {
@@ -558,6 +559,14 @@ namespace P_DAL
             string sql,
             int commandTimeout = 120)
         {
+
+
+
+
+
+
+
+            string userSqlConnectionString = await getUserConnectionString(); 
             var response =
                 new mdlResponse<object>();
 
@@ -578,7 +587,7 @@ namespace P_DAL
 
                 await using var connection =
                     new SqlConnection(
-                        _defaultConnectionString);
+                        userSqlConnectionString);
 
                 await connection.OpenAsync();
 
@@ -604,6 +613,126 @@ namespace P_DAL
             }
 
             return response;
+        }
+
+        private async Task<string> getUserConnectionString()
+        {
+
+
+                           return   (await     SelectAsync<
+                            List_ParametersModel_Setting,
+                            List_SelectModel_Setting>(
+                                new List_ParametersModel_Setting() {IsAdmin=true },
+                                "[sec].SP_Setting_List"))
+                        .SelectedList[0].ConnectionString;
+
+
+
+        }
+
+
+
+
+        // =========================================================
+        // Update Stored Procedure Definition
+        // =========================================================
+
+        public async Task<bool> UpdateStoredProcedureAsync(
+            string schemaName,
+            string procedureName,
+            Func<string, string?> updateDefinition,
+            int commandTimeout = 120)
+        {
+            string userSqlConnectionString = await getUserConnectionString();
+
+
+            if (string.IsNullOrWhiteSpace(schemaName))
+                throw new ArgumentException(nameof(schemaName));
+
+            if (string.IsNullOrWhiteSpace(procedureName))
+                throw new ArgumentException(nameof(procedureName));
+
+            if (updateDefinition == null)
+                throw new ArgumentNullException(nameof(updateDefinition));
+
+            await using var connection =
+                new SqlConnection(userSqlConnectionString);
+
+            await connection.OpenAsync();
+
+            await using var transaction =
+                await connection.BeginTransactionAsync(
+                    IsolationLevel.Serializable);
+
+            try
+            {
+                // دریافت متن Stored Procedure
+                const string query = """
+            SELECT OBJECT_DEFINITION(
+                OBJECT_ID(
+                    QUOTENAME(@SchemaName)
+                    + N'.'
+                    + QUOTENAME(@ProcedureName),
+                    N'P'
+                )
+            );
+            """;
+
+                string? procedureContent =
+                    await connection.QuerySingleOrDefaultAsync<string?>(
+                        new CommandDefinition(
+                            query,
+                            new
+                            {
+                                SchemaName = schemaName,
+                                ProcedureName = procedureName
+                            },
+                            transaction: transaction,
+                            commandTimeout: commandTimeout
+                        ));
+
+                if (string.IsNullOrWhiteSpace(procedureContent))
+                {
+                    throw new Exception(
+                        $"Stored Procedure [{schemaName}].[{procedureName}] پیدا نشد یا قابل خواندن نیست.");
+                }
+
+                // اعمال تغییرات روی متن SP
+                string? updatedContent =
+                    updateDefinition(procedureContent);
+
+                // اگر تغییری وجود نداشت
+                if (string.IsNullOrWhiteSpace(updatedContent))
+                {
+                    await transaction.RollbackAsync();
+                    return false;
+                }
+
+                // اجرای نسخه جدید Stored Procedure
+                await connection.ExecuteAsync(
+                    new CommandDefinition(
+                        updatedContent,
+                        transaction: transaction,
+                        commandTimeout: commandTimeout
+                    ));
+
+                await transaction.CommitAsync();
+
+                return true;
+            }
+            catch
+            {
+                try
+                {
+                    await transaction.RollbackAsync();
+                }
+                catch
+                {
+                    // جلوگیری از پوشاندن خطای اصلی
+                }
+
+                throw;
+            }
         }
 
         // =========================================================

@@ -1,8 +1,31 @@
 
+:host {
+  display: block;
+  flex: 0 1 auto;
+  max-width: calc(100% - 120px);
+  min-width: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.toolbar-div {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  gap: 1px;
+  padding: 1px;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
 
 .toolbar-btn {
+  box-sizing: border-box;
   width: 40px;
+  min-width: 40px;
   height: 38px;
+  flex: 0 0 40px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,64 +37,61 @@
   border: 1px solid;
 }
 
-.toolbar-btn:hover {
-  background:#eee;
-}
+  .toolbar-btn:hover {
+    background: #eee;
+  }
 
 .menu-backdrop {
-  position: fixed; inset:0;
+  position: fixed;
+  inset: 0;
   backdrop-filter: blur(1px);
   background: rgba(0,0,0,.15);
 }
 
 .advanced-menu {
   position: absolute;
-  top:50px;
-  right:0;
-  width:230px;
-  background:#fff;
-  border-radius:10px;
-  box-shadow:0 4px 12px rgba(0,0,0,.2);
-  padding:10px;
-  z-index:10000;
+  top: 50px;
+  right: 0;
+  width: 230px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+  padding: 10px;
+  z-index: 10000;
 }
 
 .search-box {
-  width:100%;
-  padding:6px;
-  border-radius:6px;
-  border:1px solid #ccc;
-  margin-bottom:6px;
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 6px;
 }
 
 .menu-item {
-  display:flex;
-  gap:8px;
-  padding:6px;
-  cursor:pointer;
-  border-radius:5px;
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  cursor: pointer;
+  border-radius: 5px;
 }
 
-.menu-item:hover {
-  background:#f2f2f2;
-}
+  .menu-item:hover {
+    background: #f2f2f2;
+  }
 
 .animate-fade {
   animation: fade .25s ease-out;
 }
+
 @keyframes fade {
-  from { opacity:0; transform: translateY(-5px); }
-  to   { opacity:1; transform: translateY(0); }
-}
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
 
-
-.toolbar-div {
-  display: flex;
-  gap: 1px;
-  /*border: 1px solid #ccc;*/
-  padding: 1px;
-  border-radius: 8px;
-  /*background: #fff;*/
-  white-space: nowrap;
-  overflow: hidden;
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

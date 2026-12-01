@@ -29,7 +29,10 @@
         (rowSelected)="onRowSelected($event)"
         (rowDoubleClicked)="onRowDoubleClicked($event)"
         [apiUrl]="apiUrl"
-        [isCollapsedLinkDiv]="isCollapsedLinkDiv">
+        [isCollapsedLinkDiv]="isCollapsedLinkDiv"
+        [showCheckbox]="showCheckbox"
+        (selectedRowsChange)="SelectedRowsChange($event)"
+        >
       </sfn-data-grid>
     }
   </div>

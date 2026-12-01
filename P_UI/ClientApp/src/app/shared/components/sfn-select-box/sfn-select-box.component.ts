@@ -29,8 +29,8 @@ export class SfnSelectBoxComponent implements OnInit {
   @Output() ngModelValueChange = new EventEmitter<any>();
 
   @Output() modelChange = new EventEmitter<any>();
-  @Output() onchanged = new EventEmitter<any>();
-  @Output() onselected = new EventEmitter<any>();
+  @Output() onChanged = new EventEmitter<any>();
+  @Output() onSelected = new EventEmitter<any>();
 
   @Input() filterModel: any = {
     pageIndex: 1,
@@ -144,6 +144,7 @@ export class SfnSelectBoxComponent implements OnInit {
    */
   onValueChange(value: any): void {
 
+
     this.ngModelValue = value;
 
     // اطلاع تغییر مقدار
@@ -157,12 +158,12 @@ export class SfnSelectBoxComponent implements OnInit {
       x => x.value === value
     );
 
+    this.onChanged.emit(selectedItem?.data);
     // تغییر انتخاب
-    this.onchanged.emit(selectedItem);
 
     // اگر آیتم وجود داشت، اطلاعات اصلی آن را ارسال کن
     if (selectedItem) {
-      this.onselected.emit(selectedItem.data);
+      this.onSelected.emit(selectedItem.data);
     }
   }
 

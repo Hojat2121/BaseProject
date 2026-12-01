@@ -1,4 +1,4 @@
-// component-registry.ts
+﻿// component-registry.ts
 export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
   //--------------------------------------------------------------    subSystem   ----------------------------------------------------------------------------
   'sub-system-form': () =>
@@ -130,11 +130,93 @@ export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
     import('../../../features/security/files/ui/files-list/files-list.component')
       .then(m => m.FilesListComponent)
 
-  , 'lastTest-form': () =>
-    import('../../../features/aOTTest/lastTest/ui/lastTest-form/lastTest-form.component')
-      .then(m => m.LastTestFormComponent)
-
   , 'lastTest-list': () =>
     import('../../../features/aOTTest/lastTest/ui/lastTest-list/lastTest-list.component')
       .then(m => m.LastTestListComponent)
+
+  , 'moduleFolder-form': () =>
+    import('../../../features/aot/moduleFolder/ui/moduleFolder-form/moduleFolder-form.component')
+      .then(m => m.ModuleFolderFormComponent)
+
+  , 'moduleFolder-list': () =>
+    import('../../../features/aot/moduleFolder/ui/moduleFolder-list/moduleFolder-list.component')
+      .then(m => m.ModuleFolderListComponent)
+
+  
+
+
+
+
+
+  , 'testTwo-form': () =>
+    import('../../../features/aOTTest/testTwo/ui/testTwo-form/testTwo-form.component')
+      .then(m => m.TestTwoFormComponent)
+
+ 
+
+  , 'usersTestTwo-form': () =>
+    import('../../../features/aOTTest/usersTestTwo/ui/usersTestTwo-form/usersTestTwo-form.component')
+      .then(m => m.UsersTestTwoFormComponent)
+
+
+
+  , 'usersTestTwo-list-append-users': () =>
+    import('../../../features/aOTTest/usersTestTwo/ui/usersTestTwo-list-append-users/usersTestTwo-list-append-users.component')
+      .then(m => m.UsersTestTwoListAppendUsersComponent)
+
+  , 'testTwo-list': () =>
+    import('../../../features/aOTTest/testTwo/ui/testTwo-list/testTwo-list.component')
+      .then(m => m.TestTwoListComponent)
+
+  , 'usersTestTwo-list': () =>
+    import('../../../features/aOTTest/usersTestTwo/ui/usersTestTwo-list/usersTestTwo-list.component')
+      .then(m => m.UsersTestTwoListComponent)
+
+
+
+
+
+  , 'kala-form': () =>
+    import('../../../features/aOTTest/kala/ui/kala-form/kala-form.component')
+      .then(m => m.KalaFormComponent)
+
+  , 'kala-list': () =>
+    import('../../../features/aOTTest/kala/ui/kala-list/kala-list.component')
+      .then(m => m.KalaListComponent)
+
+  , 'anbar-form': () =>
+    import('../../../features/aOTTest/anbar/ui/anbar-form/anbar-form.component')
+      .then(m => m.AnbarFormComponent)
+
+  , 'anbar-list': () =>
+    import('../../../features/aOTTest/anbar/ui/anbar-list/anbar-list.component')
+      .then(m => m.AnbarListComponent)
+
+  , 'anbarKala-form': () =>
+    import('../../../features/aOTTest/anbarKala/ui/anbarKala-form/anbarKala-form.component')
+      .then(m => m.AnbarKalaFormComponent)
+
+  , 'anbarKala-list': () =>
+    import('../../../features/aOTTest/anbarKala/ui/anbarKala-list/anbarKala-list.component')
+      .then(m => m.AnbarKalaListComponent)
+
+
+
+
+
+  , 'anbarKala-list-append-anbar': () =>
+    import('../../../features/aOTTest/anbarKala/ui/anbarKala-list-append-anbar/anbarKala-list-append-anbar.component')
+      .then(m => m.AnbarKalaListAppendAnbarComponent)
+
+  , 'anbarKala-list-append-kala': () =>
+    import('../../../features/aOTTest/anbarKala/ui/anbarKala-list-append-kala/anbarKala-list-append-kala.component')
+      .then(m => m.AnbarKalaListAppendKalaComponent)
+
+  , 'setting-form': () =>
+    import('../../../features/security/setting/ui/setting-form/setting-form.component')
+      .then(m => m.SettingFormComponent)
+
+  , 'setting-list': () =>
+    import('../../../features/security/setting/ui/setting-list/setting-list.component')
+      .then(m => m.SettingListComponent)
 }

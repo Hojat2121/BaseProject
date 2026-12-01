@@ -1,4 +1,4 @@
-﻿import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { MizMainModel } from '../models/miz-main-model';
 import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
 import { SfnServerPortService } from '../../../../shared/public-service';
@@ -62,6 +62,48 @@ export class MizService {
       isShowInTab: isShowInTab,
       title: modalTitle,
       componentName: 'miz-form',
+      parentList: parentList,
+      mainModel: mizMainModel ?? this.getDefaultModel()
+    });
+
+  }
+
+
+
+  async showList(
+    mizMainModel: MizMainModel | null,
+    parentList: any,
+    isShowInTab: boolean = true
+  ) {
+
+    let modalTitle = 'لیست میز';
+
+    if (mizMainModel?.recordID) {
+
+      const responseModel: ResponseModel | null =
+        await this.getMizList({
+          recordID: mizMainModel.recordID
+        });
+
+      if (responseModel?.selectedList?.length) {
+
+        mizMainModel = responseModel.selectedList[0];
+
+        modalTitle += ' برای ' + (mizMainModel?.mizName ?? '');
+      }
+
+    }
+    else {
+
+      if (!mizMainModel) {
+        mizMainModel = this.getDefaultModel();
+      }
+    }
+
+    this.entityShowManagmentService.showTabOrModal({
+      isShowInTab: isShowInTab,
+      title: modalTitle,
+      componentName: 'miz-list',
       parentList: parentList,
       mainModel: mizMainModel ?? this.getDefaultModel()
     });

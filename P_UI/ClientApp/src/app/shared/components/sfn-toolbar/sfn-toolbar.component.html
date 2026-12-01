@@ -1,36 +1,58 @@
+
 <div class="toolbar-div" #toolbarContainer>
+
   @for (tool of visibleTools; track tool) {
-    <button
-      class="toolbar-btn"
-      (mouseenter)="tool.showTip = true"
-      (mouseleave)="tool.showTip = false"
-      (click)="tool.onClick(tool)"
-      nz-tooltip
-      nzTooltipPlacement="top"
-      [nzTooltipVisible]="tool.showTip"
-      [nzTooltipTitle]="tool.title">
-      <i [ngClass]="tool.icon"></i>
-    </button>
+
+  <button type="button"
+          class="toolbar-btn"
+          (mouseenter)="tool.showTip = true"
+          (mouseleave)="tool.showTip = false"
+          (click)="tool.onClick(tool)"
+          nz-tooltip
+          nzTooltipPlacement="top"
+          [nzTooltipVisible]="tool.showTip"
+          [nzTooltipTitle]="tool.title">
+
+    <i [ngClass]="tool.icon"></i>
+
+  </button>
+
   }
 
   <!-- دکمه سه نقطه -->
   @if (hiddenTools.length > 0) {
-    <button
-      nz-dropdown
-      [nzDropdownMenu]="menu"
-      class="toolbar-btn">
-      <i class="fas fa-ellipsis-h"></i>
-    </button>
+
+  <button type="button"
+          nz-dropdown
+          [nzDropdownMenu]="menu"
+          class="toolbar-btn">
+
+    <i class="fas fa-ellipsis-h"></i>
+
+  </button>
+
   }
+
 </div>
 
 <nz-dropdown-menu #menu="nzDropdownMenu">
+
   <ul nz-menu>
+
     @for (tool of hiddenTools; track tool) {
-      <li nz-menu-item (click)="tool.onClick(tool)">
-        <i [ngClass]="tool.icon" style="margin-left:6px;"></i>
-        {{tool.title}}
-      </li>
+
+    <li nz-menu-item (click)="tool.onClick(tool)">
+
+      <i [ngClass]="tool.icon"
+         style="margin-left:6px;">
+      </i>
+
+      {{ tool.title }}
+
+    </li>
+
     }
+
   </ul>
+
 </nz-dropdown-menu>

@@ -3,7 +3,7 @@ export class PublicMainModel {
   public recordID!: string | null;
   public rowNum!: number | null;
   public showIndex!: number | null;
-  public isActive!: boolean | null;
+  public isActive: boolean = true;
   public description!: string | null;
 
 

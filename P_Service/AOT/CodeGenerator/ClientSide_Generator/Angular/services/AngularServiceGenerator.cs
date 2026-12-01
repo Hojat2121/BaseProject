@@ -28,8 +28,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.services
             List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
         {
 
-            string mainPath =
-                @"G:\SafahanProject\Project2025\AOT2025";
+            string mainPath = await GeneralToolsObj.GetProjectPath();
 
             string servicePath =
                 Path.Combine(
@@ -77,570 +76,312 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.services
             };
         }
 
-        private string GenerateServiceTs(
-            List_SelectModel_Entity entity)
+
+
+        public string GenerateServiceTs(List_SelectModel_Entity entity)
         {
-            /*
-             * EntityEnName
-             * -------------------------
-             * Pol
-             *
-             * Entity Class
-             * -------------------------
-             * PolMainModel
-             *
-             * Service Class
-             * -------------------------
-             * PolService
-             *
-             * camelCase
-             * -------------------------
-             * pol
-             *
-             * Model variable
-             * -------------------------
-             * polMainModel
-             *
-             * Service variable
-             * -------------------------
-             * polService
-             *
-             * File name
-             * -------------------------
-             * pol
-             */
 
-            string entityEnName =
-                entity.EntityEnName;
 
-            // -----------------------------------------
-            // PascalCase / Class Name
-            // Pol
-            // -----------------------------------------
+
+
             string entityClassName = entity.EntityEnNameUpper;
+            string modelClassName = $"{entityClassName}MainModel";
+            string serviceClassName = $"{entityClassName}Service";
+            string fileName = entity.EntityEnNameLower;
+            string modelVariableName = $"{fileName}MainModel";
+            string moduleName = entity.ModuleFolderNameLower;
+
+
+            // متدهای مخصوص جدول واسط
+            string linkTableMethods = string.Empty;
+            if (entity.IsLinkTable == true)
+            {
+                linkTableMethods = $$"""
+
+insertByAppend{{entity.LinkEntity1EnNameUpper}}(appendModel: MdlEntityAppend) {
+  return this.sfnServerPortService.post(
+    'api/{{entity.ModuleFolderNameLower}}/{{entity.EntityEnNameLower}}/InsertByAppend{{entity.LinkEntity1EnNameLower}}',
+    appendModel
+  );
+}
+
+insertByAppend{{entity.LinkEntity2EnNameUpper}}(appendModel: MdlEntityAppend) {
+  return this.sfnServerPortService.post(
+    'api/{{entity.ModuleFolderNameLower}}/{{entity.EntityEnNameLower}}/InsertByAppend{{entity.LinkEntity2EnNameLower}}',
+    appendModel
+  );
+}
+
+
+deleteByDisAppend(disAppendModel: MdlEntityAppend) {
+  return this.sfnServerPortService.post(
+    'api/{{entity.ModuleFolderNameLower}}/{{entity.EntityEnNameLower}}/DeleteByDisAppend',
+    disAppendModel
+  );
+}
+
+
+async showListAppend{{entity.LinkEntity1EnNameUpper}}(
+  {{entity.EntityEnNameLower}}MainModel: {{entity.EntityEnNameUpper}}MainModel | null,
+  parentList: any,
+  isShowInTab: boolean = true
+) {
+  debugger;
+  this.entityShowManagmentService.showTabOrModal({
+    isShowInTab: isShowInTab,
+    title: '{{entity.LinkEntity1Name}}' + ' منتصب به ' + ({{entity.EntityEnNameLower}}MainModel?.{{entity.EntityEnNameLower}}Name ?? ''),
+    componentName: '{{entity.EntityEnNameLower}}-list-append-{{entity.LinkEntity1EnNameLower}}',
+    parentList: parentList,
+    mainModel: {{entity.EntityEnNameLower}}MainModel ?? this.getDefaultModel()
+  });
+
+}
+
+
+async showListAppend{{entity.LinkEntity2EnNameUpper}}(
+  {{entity.EntityEnNameLower}}MainModel: {{entity.EntityEnNameUpper}}MainModel | null,
+  parentList: any,
+  isShowInTab: boolean = true
+) {
+  debugger;
+  this.entityShowManagmentService.showTabOrModal({
+    isShowInTab: isShowInTab,
+    title: '{{entity.LinkEntity2Name}}' + ' منتصب به ' + ({{entity.EntityEnNameLower}}MainModel?.{{entity.EntityEnNameLower}}Name ?? ''),
+    componentName: '{{entity.EntityEnNameLower}}-list-append-{{entity.LinkEntity2EnNameLower}}',
+    parentList: parentList,
+    mainModel: {{entity.EntityEnNameLower}}MainModel ?? this.getDefaultModel()
+  });
+
+}
+
+""";
+            }
+
+            return $$"""
+import { Injectable } from '@angular/core';
+import { {{modelClassName}} } from '../models/{{fileName}}-main-model';
+import { EntityShowManagmentService } from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';
+import { SfnServerPortService } from '../../../../shared/public-service';
+import { {{(entity.IsLinkTable ? "MdlEntityAppend, " : "")}}ResponseModel } from '../../../../shared/public-models';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class {{serviceClassName}} {
+
+  constructor(
+    private sfnServerPortService: SfnServerPortService,
+    private entityShowManagmentService: EntityShowManagmentService,
+  ) { }
+
+  {{linkTableMethods}}
+
+  public listUrl = 'api/{{moduleName}}/{{fileName}}/List{{entityClassName}}';
+  public comboBoxListUrl = 'api/{{moduleName}}/{{fileName}}/List{{entityClassName}}ForComboBox';
+
+  getViewReportTokenForFormList({{modelVariableName}}: {{modelClassName}}) {
+    return this.sfnServerPortService.post(
+      'api/{{moduleName}}/{{fileName}}/ViewReportList',
+      {{modelVariableName}}
+    );
+  }
+
+  /**
+   * نمایش فرم {{entity.EntityName}}
+   */
 
-            // -----------------------------------------
-            // Class
-            // PolMainModel
-            // -----------------------------------------
-            string modelClassName =
-                $"{entityClassName}MainModel";
+  async showForm(
+    {{modelVariableName}}: {{modelClassName}} | null,
+    parentList: any,
+    isShowInTab: boolean = true
+  ) {
 
-            // -----------------------------------------
-            // Class
-            // PolService
-            // -----------------------------------------
-            string serviceClassName =
-                $"{entityClassName}Service";
+    let modalTitle = '{{entity.EntityName}} جدید';
 
-            // -----------------------------------------
-            // camelCase
-            // pol
-            // -----------------------------------------
- 
+    if ({{modelVariableName}}?.recordID) {
 
-            // -----------------------------------------
-            // kebab-case
-            // pol
-            // -----------------------------------------
-            string fileName =
-                entity.EntityEnNameLower;
+      const responseModel: ResponseModel | null =
+        await this.get{{entityClassName}}List({
+          recordID: {{modelVariableName}}.recordID
+        });
 
-            // -----------------------------------------
-            // Variable
-            // polMainModel
-            // -----------------------------------------
-            string modelVariableName =
-                $"{entity.EntityEnNameLower}MainModel";
+      if (responseModel?.selectedList?.length) {
 
-            var ts = new StringBuilder();
+        {{modelVariableName}} =
+          responseModel.selectedList[0];
 
-            // =========================================================
-            // Imports
-            // =========================================================
+        modalTitle = 'ویرایش ' +
+          ({{modelVariableName}}?.{{fileName}}Name ?? '');
 
-            ts.AppendLine(
-                "import { Injectable } from '@angular/core';");
+      }
 
-            ts.AppendLine(
-                $"import {{ {modelClassName} }} " +
-                $"from '../models/{fileName}-main-model';");
+    }
+    else {
 
-            ts.AppendLine(
-                "import { EntityShowManagmentService } " +
-                "from '../../../../shared/components/sfn-tab-container/sfn-entity-show-managment-service';");
+      if (!{{modelVariableName}}) {
+        {{modelVariableName}} = this.getDefaultModel();
+      }
 
-            ts.AppendLine(
-                "import { SfnServerPortService } " +
-                "from '../../../../shared/public-service';");
+    }
 
-            ts.AppendLine(
-                "import { ResponseModel } " +
-                "from '../../../../shared/public-models';");
+    this.entityShowManagmentService.showTabOrModal({
+      isShowInTab: isShowInTab,
+      title: modalTitle,
+      componentName: '{{fileName}}-form',
+      parentList: parentList,
+      mainModel: {{modelVariableName}} ?? this.getDefaultModel()
+    });
 
-            ts.AppendLine();
+  }
 
-            // =========================================================
-            // Injectable
-            // =========================================================
+ /**
+   * نمایش لیست {{entity.EntityName}}
+   */
 
-            ts.AppendLine("@Injectable({");
-            ts.AppendLine("  providedIn: 'root'");
-            ts.AppendLine("})");
+  async showList(
+    {{modelVariableName}}: {{modelClassName}} | null,
+    parentList: any,
+    isShowInTab: boolean = true
+  ) {
 
-            // =========================================================
-            // Class
-            // =========================================================
+    let modalTitle = '{{entity.EntityName}} لیست';
 
-            ts.AppendLine(
-                $"export class {serviceClassName} {{");
+    if ({{modelVariableName}}?.recordID) {
 
-            ts.AppendLine();
+      const responseModel: ResponseModel | null =
+        await this.get{{entityClassName}}List({
+          recordID: {{modelVariableName}}.recordID
+        });
 
-            // =========================================================
-            // Constructor
-            // =========================================================
+      if (responseModel?.selectedList?.length) {
 
-            ts.AppendLine("  constructor(");
+        {{modelVariableName}} =
+          responseModel.selectedList[0];
 
-            ts.AppendLine(
-                "    private sfnServerPortService: SfnServerPortService,");
+        modalTitle = ' های ' +
+          ({{modelVariableName}}?.{{fileName}}Name ?? '');
 
-            ts.AppendLine(
-                "    private entityShowManagmentService: EntityShowManagmentService,");
+      }
 
-            ts.AppendLine("  ) { }");
+    }
+    else {
 
-            ts.AppendLine();
+      if (!{{modelVariableName}}) {
+        {{modelVariableName}} = this.getDefaultModel();
+      }
 
-            // =========================================================
-            // URLs
-            // =========================================================
+    }
 
-            ts.AppendLine(
-                $"  public listUrl = " +
-                $"'api/{entity.ModuleFolderNameLower}/{fileName}/List{entityClassName}';");
+    this.entityShowManagmentService.showTabOrModal({
+      isShowInTab: isShowInTab,
+      title: modalTitle,
+      componentName: '{{fileName}}-list',
+      parentList: parentList,
+      mainModel: {{modelVariableName}} ?? this.getDefaultModel()
+    });
 
-            ts.AppendLine(
-                $"  public comboBoxListUrl = " +
-                $"'api/{entity.ModuleFolderNameLower}/{fileName}/List{entityClassName}ForComboBox';");
+  }
 
-            ts.AppendLine();
+  /**
+   * دریافت لیست {{entity.EntityName}} ها
+   */
 
-            // =========================================================
-            // Report
-            // =========================================================
+  get{{entityClassName}}List({{modelVariableName}}: Partial<{{modelClassName}}>) {
 
-            ts.AppendLine(
-                $"  getViewReportTokenForFormList(" +
-                $"{modelVariableName}: {modelClassName}) {{");
+    return this.sfnServerPortService.post(
+      'api/{{moduleName}}/{{fileName}}/List{{entityClassName}}',
+      {{modelVariableName}}
+    );
+  }
 
-            ts.AppendLine(
-                "    return this.sfnServerPortService.post(");
+  /**
+   * حذف {{entity.EntityName}}
+   */
 
-            ts.AppendLine(
-                $"      'api/{entity.ModuleFolderNameLower}/{fileName}/ViewReportList',");
+  delete{{entityClassName}}(recordID: string | null) {
 
-            ts.AppendLine(
-                $"      {modelVariableName}");
+    return this.sfnServerPortService.post(
+      'api/{{moduleName}}/{{fileName}}/Delete{{entityClassName}}',
+      { recordID: recordID }
+    );
+  }
 
-            ts.AppendLine(
-                "    );");
+  /**
+   * بروزرسانی {{entity.EntityName}}
+   */
 
-            ts.AppendLine("  }");
+  update{{entityClassName}}({{modelVariableName}}: Partial<{{modelClassName}}>) {
 
-            ts.AppendLine();
+    let req: ResponseModel =
+      this.validateModel({{modelVariableName}});
 
-            // =========================================================
-            // Show Form
-            // =========================================================
+    if (req.resultTypeCode != 0) return req;
 
-            ts.AppendLine("  /**");
-            ts.AppendLine(
-                $"   * نمایش فرم {entity.EntityName}");
-            ts.AppendLine("   */");
+    return this.sfnServerPortService.post(
+      'api/{{moduleName}}/{{fileName}}/Update{{entityClassName}}',
+      {{modelVariableName}}
+    );
+  }
 
-            ts.AppendLine();
+  /**
+   * درج {{entity.EntityName}} جدید
+   */
 
-            ts.AppendLine("  async showForm(");
+  insert{{entityClassName}}({{modelVariableName}}: Partial<{{modelClassName}}>) {
 
-            ts.AppendLine(
-                $"    {modelVariableName}: {modelClassName} | null,");
+    let req: ResponseModel =
+      this.validateModel({{modelVariableName}});
 
-            ts.AppendLine(
-                "    parentList: any,");
+    if (req.resultTypeCode != 0) return req;
 
-            ts.AppendLine(
-                "    isShowInTab: boolean = true");
+    return this.sfnServerPortService.post(
+      'api/{{moduleName}}/{{fileName}}/Insert{{entityClassName}}',
+      {{modelVariableName}}
+    );
+  }
 
-            ts.AppendLine("  ) {");
+  /**
+   * مدل پیش‌فرض
+   */
 
-            ts.AppendLine();
+  getDefaultModel(): {{modelClassName}} {
 
-            ts.AppendLine(
-                $"    let modalTitle = '{entity.EntityName} جدید';");
+    const {{modelVariableName}} = new {{modelClassName}}();
 
-            ts.AppendLine();
+    {{modelVariableName}}.isActive = true;
 
-            // Edit
-            ts.AppendLine(
-                $"    if ({modelVariableName}?.recordID) {{");
+    return {{modelVariableName}};
+  }
 
-            ts.AppendLine();
+  /**
+   * اعتبارسنجی مدل
+   */
 
-            ts.AppendLine(
-                "      const responseModel: ResponseModel | null =");
+  validateModel(mainModel: Partial<{{modelClassName}}>): ResponseModel {
 
-            ts.AppendLine(
-                $"        await this.get{entityClassName}List({{");
+    const responseModel = new ResponseModel();
 
-            ts.AppendLine(
-                $"          recordID: {modelVariableName}.recordID");
+    responseModel.resultMessageList.push(
+      'عملیات باموفقیت انجام گردید.');
 
-            ts.AppendLine(
-                "        });");
+    responseModel.resultTypeCode = 0;
 
-            ts.AppendLine();
+    // اعتبارسنجی فیلدهای اجباری این Entity
 
-            ts.AppendLine(
-                "      if (responseModel?.selectedList?.length) {");
+    if (responseModel.resultTypeCode !== 0) {
 
-            ts.AppendLine();
+      responseModel.resultMessageList[0] =
+        'عملیات انجام نگرفت';
 
-            ts.AppendLine(
-                $"        {modelVariableName} = " +
-                "responseModel.selectedList[0];");
+    }
 
-            ts.AppendLine();
+    return responseModel;
+  }
 
-            ts.AppendLine(
-                $"        modalTitle = 'ویرایش ' + " +
-                $"({modelVariableName}?.{entity.EntityEnNameLower}Name ?? '');");
-
-            ts.AppendLine(
-                "      }");
-
-            ts.AppendLine();
-
-            ts.AppendLine("    }");
-            ts.AppendLine("    else {");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"      if (!{modelVariableName}) {{");
-
-            ts.AppendLine(
-                $"        {modelVariableName} = " +
-                "this.getDefaultModel();");
-
-            ts.AppendLine(
-                "      }");
-
-            ts.AppendLine(
-                "    }");
-
-            ts.AppendLine();
-
-            // Show modal/tab
-            ts.AppendLine(
-                "    this.entityShowManagmentService.showTabOrModal({");
-
-            ts.AppendLine(
-                "      isShowInTab: isShowInTab,");
-
-            ts.AppendLine(
-                "      title: modalTitle,");
-
-            ts.AppendLine(
-                $"      componentName: '{fileName}-form',");
-
-            ts.AppendLine(
-                "      parentList: parentList,");
-
-            ts.AppendLine(
-                $"      mainModel: {modelVariableName} ?? " +
-                "this.getDefaultModel()");
-
-            ts.AppendLine(
-                "    });");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // List
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine(
-                $"   * دریافت لیست {entity.EntityName} ها");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  get{entityClassName}List(" +
-                $"{modelVariableName}: Partial<{modelClassName}>) {{");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    return this.sfnServerPortService.post(");
-
-            ts.AppendLine(
-                $"      'api/{entity.ModuleFolderNameLower}/{fileName}/List{entityClassName}',");
-
-            ts.AppendLine(
-                $"      {modelVariableName}");
-
-            ts.AppendLine(
-                "    );");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // Delete
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine(
-                $"   * حذف {entity.EntityName}");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  delete{entityClassName}(" +
-                "recordID: string | null) {");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    return this.sfnServerPortService.post(");
-
-            ts.AppendLine(
-                $"      'api/{entity.ModuleFolderNameLower}/{fileName}/" +
-                $"Delete{entityClassName}',");
-
-            ts.AppendLine(
-                "      { recordID: recordID }");
-
-            ts.AppendLine(
-                "    );");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // Update
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine(
-                $"   * بروزرسانی {entity.EntityName}");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  update{entityClassName}(" +
-                $"{modelVariableName}: Partial<{modelClassName}>) {{");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"    let req: ResponseModel = " +
-                $"this.validateModel({modelVariableName});");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    if (req.resultTypeCode != 0) return req;");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    return this.sfnServerPortService.post(");
-
-            ts.AppendLine(
-                $"      'api/{entity.ModuleFolderNameLower}/{fileName}/" +
-                $"Update{entityClassName}',");
-
-            ts.AppendLine(
-                $"      {modelVariableName}");
-
-            ts.AppendLine(
-                "    );");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // Insert
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine(
-                $"   * درج {entity.EntityName} جدید");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  insert{entityClassName}(" +
-                $"{modelVariableName}: Partial<{modelClassName}>) {{");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"    let req: ResponseModel = " +
-                $"this.validateModel({modelVariableName});");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    if (req.resultTypeCode != 0) return req;");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    return this.sfnServerPortService.post(");
-
-            ts.AppendLine(
-                $"      'api/{entity.ModuleFolderNameLower}/{fileName}/" +
-                $"Insert{entityClassName}',");
-
-            ts.AppendLine(
-                $"      {modelVariableName}");
-
-            ts.AppendLine(
-                "    );");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // Default Model
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine("   * مدل پیش‌فرض");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  getDefaultModel(): {modelClassName} {{");
-
-            // IMPORTANT:
-            // Variable = camelCase
-            // Class = PascalCase
-            //
-            // Pol:
-            // const polMainModel = new PolMainModel();
-
-            ts.AppendLine(
-                $"    const {modelVariableName} = " +
-                $"new {modelClassName}();");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"    {modelVariableName}.isActive = true;");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"    return {modelVariableName};");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // Validate
-            // =========================================================
-
-            ts.AppendLine("  /**");
-            ts.AppendLine("   * اعتبارسنجی مدل");
-            ts.AppendLine("   */");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                $"  validateModel(" +
-                $"mainModel: Partial<{modelClassName}>): ResponseModel {{");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    const responseModel = new ResponseModel();");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    responseModel.resultMessageList.push(" +
-                "'عملیات باموفقیت انجام گردید.');");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    responseModel.resultTypeCode = 0;");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    // اعتبارسنجی فیلدهای اجباری این Entity");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    if (responseModel.resultTypeCode !== 0) {");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "      responseModel.resultMessageList[0] = " +
-                "'عملیات انجام نگرفت';");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    }");
-
-            ts.AppendLine();
-
-            ts.AppendLine(
-                "    return responseModel;");
-
-            ts.AppendLine(
-                "  }");
-
-            ts.AppendLine();
-
-            // =========================================================
-            // End Class
-            // =========================================================
-
-            ts.AppendLine("}");
-
-            return ts.ToString();
+}
+""";
         }
+
 
         // =============================================================
         // Name Helpers

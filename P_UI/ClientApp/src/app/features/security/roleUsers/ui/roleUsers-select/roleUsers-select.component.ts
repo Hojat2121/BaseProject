@@ -18,7 +18,7 @@ export class RoleUsersSelectComponent {
   @Input() ngModelValue: any = null;
   @Output() ngModelValueChange = new EventEmitter();
 
-  @Output() onselected = new EventEmitter<object>();
+  @Output() onSelected = new EventEmitter<object>();
 
   apiUrl: string = '';
   ngOnInit() {

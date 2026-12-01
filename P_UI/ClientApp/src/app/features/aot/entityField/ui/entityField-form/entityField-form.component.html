@@ -1,4 +1,4 @@
-﻿<div class="sfn-entity-form">
+<div class="sfn-entity-form">
 
   <nz-tabs [nzTabPosition]="position" [nzType]="nzType">
     <!-- تب 1: اطلاعات اصلی -->
@@ -35,7 +35,7 @@
                 <div [hidden]="!mainModel.isRelationship">
                   <div class="form-group">
                     <label class="LabelForField"> جدول ارتباطی:</label>
-                    <entity-select (onchanged)="onEntityChange($event)" ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityRecordID" name="relationshipEntityRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                    <entity-select (onChanged)="onEntityChange($event)" ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityRecordID" name="relationshipEntityRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
                   </div>
                 </div>
 

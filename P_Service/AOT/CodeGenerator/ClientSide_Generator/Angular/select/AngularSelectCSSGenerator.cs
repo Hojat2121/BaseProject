@@ -24,7 +24,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular
 
         public async Task<mdlResponse<List_SelectModel_Entity>> Generat(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
         {
-            string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
+            string mainPath = await GeneralToolsObj.GetProjectPath();
 
             string htmlPath =
                 Path.Combine(

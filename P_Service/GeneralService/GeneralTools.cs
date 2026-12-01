@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 namespace P_Service.GeneralService
 {
@@ -298,6 +299,10 @@ namespace P_Service.GeneralService
             });
         }
 
+        internal async Task<string> GetProjectPath()
+        {
+            return (await new SettingService(_request).ListSettingAsync(new List_ParametersModel_Setting() { IsAdmin = true })).SelectedList[0].ProjectFolder;
+        }
     }
 
 

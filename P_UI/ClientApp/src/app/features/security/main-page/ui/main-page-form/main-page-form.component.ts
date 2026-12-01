@@ -76,7 +76,7 @@ export class MainPageFormComponent {
     this.appConfig.setTheme(this.isDark ? 'dark' : 'light');
   }
 
-  onselectedSubSystem(selectedItem: any): void {
+  onSelectedSubSystem(selectedItem: any): void {
     if (selectedItem != null) {
       let menuMainModel = new MenuMainModel();
       menuMainModel.subSystemRecordID = selectedItem.recordID;

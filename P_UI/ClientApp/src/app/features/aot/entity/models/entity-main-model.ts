@@ -16,8 +16,24 @@ export class EntityMainModel extends PublicMainModel {
 
 
   public formDesigneJson: string | null = null;
+  public moduleFolderRecordID: string | null = null;
+
+  public isLinkTable: boolean = false;
   
 
+
+  public linkEntity1Name: string | null = null;
+  public linkEntity2Name: string | null = null;
+
+  public linkEntity1EnName: string | null = null;
+  public linkEntity2EnName: string | null = null;
+
+  public linkEntity1RecordID: string | null = null;
+  public linkEntity2RecordID: string | null = null;
+  
+
+  
+  
   constructor() {
     super();
   }

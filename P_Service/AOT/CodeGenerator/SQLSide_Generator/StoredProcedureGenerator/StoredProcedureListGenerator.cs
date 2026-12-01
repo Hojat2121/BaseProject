@@ -89,6 +89,75 @@ namespace P_Service
                     await DapperDALObj.ExecuteSqlAsync(
                         createSchemaSql);
 
+
+
+                if (entity.IsLinkTable)
+                {
+                                        string filterCode = $$"""
+                                                                    ------------------------------------------------------------
+                                                                    -- {{entity.EntityEnNameUpper}} Append Filter
+                                                                    ------------------------------------------------------------
+
+                                                                    IF @AlwaysFilterName = N'UseIn{{entity.EntityEnNameUpper}}Append'
+                                                                    BEGIN
+
+                                                                        SET @SQLQuery += N'
+
+                                                                            AND {{entity.LinkEntity1EnNameUpper}}.RecordID NOT IN
+                                                                            (
+                                                                                SELECT relTable.{{entity.LinkEntity1EnNameUpper}}RecordID
+
+                                                                                FROM {{entity.SchemaName}}.{{entity.EntityEnNameUpper}} relTable
+
+                                                                                WHERE relTable.{{entity.LinkEntity2EnNameUpper}}RecordID = @RefrenceRecordID
+                                                                            )
+
+                                                                        ';
+
+                                                                    END;
+                                                                    """;
+
+                                        bool result = await AddAlwaysFilterToSP(
+                                            entity.LinkEntity1SchemaName,
+                                            "SP_" + entity.LinkEntity1EnNameUpper + "_List",
+                                            filterCode,
+                                            "-- " + entity.EntityEnNameUpper + " Append Filter"
+                                        );
+                    //-------------------------------------------------------------------------------------------------------
+                     filterCode = $$"""
+                                                                    ------------------------------------------------------------
+                                                                    -- {{entity.EntityEnNameUpper}} Append Filter
+                                                                    ------------------------------------------------------------
+
+                                                                    IF @AlwaysFilterName = N'UseIn{{entity.EntityEnNameUpper}}Append'
+                                                                    BEGIN
+
+                                                                        SET @SQLQuery += N'
+
+                                                                            AND {{entity.LinkEntity2EnNameUpper}}.RecordID NOT IN
+                                                                            (
+                                                                                SELECT relTable.{{entity.LinkEntity2EnNameUpper}}RecordID
+
+                                                                                FROM {{entity.SchemaName}}.{{entity.EntityEnNameUpper}} relTable
+
+                                                                                WHERE relTable.{{entity.LinkEntity1EnNameUpper}}RecordID = @RefrenceRecordID
+                                                                            )
+
+                                                                        ';
+
+                                                                    END;
+                                                                    """;
+
+                    result = await AddAlwaysFilterToSP(
+                        entity.LinkEntity2SchemaName,
+                        "SP_" + entity.LinkEntity2EnNameUpper + "_List",
+                        filterCode,
+                        "-- " + entity.EntityEnNameUpper + " Append Filter"
+                    );
+                }
+
+
+
                 if (schemaResponse.ResultTypeCode != 0)
                 {
                     return new mdlResponse<List_SelectModel_Entity>()
@@ -489,6 +558,7 @@ BEGIN
             @FinalSQLQuery,
 
             N'@ActionMethodNames NVARCHAR(MAX),
+              @RecordID UNIQUEIDENTIFIER,
               @SearchValue NVARCHAR(MAX),
               @ElementType NVARCHAR(MAX),
               @AlwaysFilterName NVARCHAR(MAX),
@@ -508,6 +578,7 @@ BEGIN
 {dynamicParameterDefinition}',
 
             @ActionMethodNames = @ActionMethodNames,
+            @RecordID = @RecordID,    
             @SearchValue = @SearchValue,
             @ElementType = @ElementType,
             @AlwaysFilterName = @AlwaysFilterName,
@@ -604,11 +675,11 @@ END;
     List_SelectModel_EntityField field)
         {
             var result = SplitFieldName(field.EntityFieldEnName);
-             return $"                [{result.A}_{field.RelationshipEntityEnName}].[{field.RelationshipEntityEnName}{result.B}] AS [{field.EntityFieldEnName}]";
+            return $"                [{result.A}_{field.RelationshipEntityEnName}].[{field.RelationshipEntityEnName}{result.B}] AS [{field.EntityFieldEnName}]";
 
         }
 
-   
+
 
 
         private (string A, string B) SplitFieldName(string fieldName)
@@ -1122,6 +1193,103 @@ END;
                 _ =>
                     "NVARCHAR(MAX)"
             };
+        }
+
+
+
+
+        // =========================================================
+        // Add Always Filter To Stored Procedure
+        // =========================================================
+
+        private async Task<bool> AddAlwaysFilterToSP(
+            string schemaName,
+            string procedureName,
+            string filterCode,
+            string filterMarker)
+        {
+            if (string.IsNullOrWhiteSpace(filterCode))
+                throw new ArgumentException(nameof(filterCode));
+
+            if (string.IsNullOrWhiteSpace(filterMarker))
+                throw new ArgumentException(nameof(filterMarker));
+
+            return await DapperDALObj.UpdateStoredProcedureAsync(
+                schemaName,
+                procedureName,
+                procedureContent =>
+                {
+                    // =================================================
+                    // Check Duplicate
+                    // =================================================
+
+                    if (procedureContent.Contains(
+                        filterMarker,
+                        StringComparison.OrdinalIgnoreCase))
+                    {
+                        return null;
+                    }
+
+                    // =================================================
+                    // Find View Filters Section
+                    // =================================================
+
+                    const string anchor = "-- Reference Record";
+
+                    int anchorIndex =
+                        procedureContent.IndexOf(
+                            anchor,
+                            StringComparison.OrdinalIgnoreCase);
+
+                    if (anchorIndex == -1)
+                    {
+                        throw new Exception(
+                            "قسمت View Filters در Stored Procedure پیدا نشد.");
+                    }
+
+                    // =================================================
+                    // Find Insert Position
+                    // =================================================
+
+                    const string separator =
+                        "------------------------------------------------------------";
+
+                    int insertIndex =
+                        procedureContent.LastIndexOf(
+                            separator,
+                            anchorIndex,
+                            StringComparison.Ordinal);
+
+                    if (insertIndex == -1)
+                    {
+                        throw new Exception(
+                            "محل درج فیلتر در Stored Procedure پیدا نشد.");
+                    }
+
+                    // =================================================
+                    // Insert Filter
+                    // =================================================
+
+                    string updatedContent =
+                        procedureContent.Insert(
+                            insertIndex,
+                            filterCode.Trim()
+                            + Environment.NewLine
+                            + Environment.NewLine);
+
+                    // =================================================
+                    // Convert CREATE To ALTER
+                    // =================================================
+
+                    updatedContent =
+                        System.Text.RegularExpressions.Regex.Replace(
+                            updatedContent,
+                            @"^\s*CREATE\s+(PROC(?:EDURE)?)\b",
+                            "ALTER $1",
+                            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+                    return updatedContent;
+                });
         }
     }
 }

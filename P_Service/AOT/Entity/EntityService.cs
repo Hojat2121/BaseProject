@@ -160,10 +160,18 @@ namespace P_Service.Report.Entity
             try
             {
                 mdlResponseObj = (await DapperDALObj.InsertAsync<Insert_ParametersModel_Entity, List_SelectModel_Entity>(insert_ParametersModel_Entity, "[aot].SP_Entity_Save"));
+
+
+
+
                 if (mdlResponseObj.ResultTypeCode == 0)
                 {
                     insert_ParametersModel_Entity.RecordID = mdlResponseObj.NewRowRecordID;
-                    await CreateDefaultFieldsAsync(insert_ParametersModel_Entity);
+
+                    List_SelectModel_Entity entity = ListEntityAsync(new List_ParametersModel_Entity() { IsAdmin = true, RecordID = mdlResponseObj.NewRowRecordID }).Result.SelectedList[0];
+
+
+                    await CreateDefaultFieldsAsync(entity,insert_ParametersModel_Entity);
 
                     insert_ParametersModel_Entity.FormDesigneJson = JsonSerializer.Serialize(
                         (await CreateDefaultForm(insert_ParametersModel_Entity)),
@@ -378,7 +386,7 @@ namespace P_Service.Report.Entity
             return FormDesignerModelibj;
         }
 
-        private async Task CreateDefaultFieldsAsync(Insert_ParametersModel_Entity insert_ParametersModel_Entity)
+        private async Task CreateDefaultFieldsAsync(List_SelectModel_Entity entity , Insert_ParametersModel_Entity insert_ParametersModel_Entity)
         {
             string EntityEnNameUpper = GeneralToolsObj.ToPascalCase(insert_ParametersModel_Entity.EntityEnName);
 
@@ -494,7 +502,31 @@ namespace P_Service.Report.Entity
             entityField_CreateByDate.EntityFieldName = "تاریخ ایجاد";
             entityField_CreateByDate.EntityFieldEnName = "CreateByDate";
             entityField_CreateByDate.RecordID = (await EntityFieldServiceobj.InsertEntityFieldAsync(entityField_CreateByDate)).NewRowRecordID;
+            //-----------------------------------------
 
+
+            if(entity.IsLinkTable)
+            {
+                //-------------------------
+                Insert_ParametersModel_EntityField entityField_LinkEntity1 = new Insert_ParametersModel_EntityField();
+                entityField_LinkEntity1.EntityRecordID = insert_ParametersModel_Entity.RecordID;
+                entityField_LinkEntity1.IsRelationship = true;
+                entityField_LinkEntity1.RelationshipEntityRecordID = entity.LinkEntity1RecordID;
+                entityField_LinkEntity1.EntityFieldName = entity.LinkEntity1Name;
+                entityField_LinkEntity1.EntityFieldEnName = entity.LinkEntity1EnNameUpper;
+                entityField_LinkEntity1.RecordID = (await EntityFieldServiceobj.InsertEntityFieldAsync(entityField_LinkEntity1)).NewRowRecordID;
+                //-------------------------
+
+                //-------------------------
+                Insert_ParametersModel_EntityField entityField_LinkEntity2 = new Insert_ParametersModel_EntityField();
+                entityField_LinkEntity2.EntityRecordID = insert_ParametersModel_Entity.RecordID;
+                entityField_LinkEntity2.IsRelationship = true;
+                entityField_LinkEntity2.RelationshipEntityRecordID = entity.LinkEntity2RecordID;
+                entityField_LinkEntity2.EntityFieldName = entity.LinkEntity2Name;
+                entityField_LinkEntity2.EntityFieldEnName = entity.LinkEntity2EnNameUpper;
+                entityField_LinkEntity2.RecordID = (await EntityFieldServiceobj.InsertEntityFieldAsync(entityField_LinkEntity2)).NewRowRecordID;
+                //-------------------------
+            }
         }
 
 

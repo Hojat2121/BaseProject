@@ -2,6 +2,7 @@
 using P_Model;
 using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form;
 using P_Service.AOT.CodeGenerator.ServerSide_Generator;
+using P_Service.AOT.CodeGenerator.SQLSide_Generator.StoredProcedureGenerator;
 using P_Service.GeneralService;
 using P_Service.Report.Entity;
 using P_Service.Report.EntityField;
@@ -41,6 +42,10 @@ namespace P_Service
                 mdlResponseObj = await new StoredProcedureSaveGenerator(_request).Generat(entity, entityFields);
                 mdlResponseObj = await new StoredProcedureListGenerator(_request).Generat(entity, entityFields);
 
+                if(entity.IsLinkTable)
+                {
+                    mdlResponseObj = await new StoredProcedureAppendGenerator(_request).Generat(entity, entityFields);
+                }
 
 
             }

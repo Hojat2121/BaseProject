@@ -2,57 +2,82 @@
 
   <!-- گرید -->
   <ag-grid-angular style="width: 100%; height: 486px;"
-    [ngClass]="theme === 'dark' ? 'ag-theme-alpine-dark' : 'ag-theme-alpine'"
-    [enableRtl]="true"
-    [columnDefs]="columns"
-    [defaultColDef]="defaultColDef"
-    [rowData]="rowData"
-    rowSelection="single"
-    (gridReady)="onGridReady($event)"
-
-    (rowDoubleClicked)="onRowDoubleClicked($event)"
-    (rowClicked)="onRowClicked($event)"
-    (sortChanged)="onSortChanged($event)">
+                   [ngClass]="theme === 'dark' ? 'ag-theme-alpine-dark' : 'ag-theme-alpine'"
+                   [enableRtl]="true"
+                   [columnDefs]="gridColumns"
+                   [defaultColDef]="defaultColDef"
+                   [rowData]="rowData"
+                   [getRowId]="getRowId"
+                   [rowSelection]="showCheckbox ? 'multiple' : 'single'"
+                   [suppressRowClickSelection]="showCheckbox"
+                   (gridReady)="onGridReady($event)"
+                   (selectionChanged)="onSelectionChanged($event)"
+                   (rowDoubleClicked)="onRowDoubleClicked($event)"
+                   (rowClicked)="onRowClicked($event)"
+                   (sortChanged)="onSortChanged($event)">
   </ag-grid-angular>
 
   <!-- پنل دکمه‌ها -->
   <div class="linksBtnRow"
-    [class.opened]="isCollapsedLinkDiv">
+       [class.opened]="isCollapsedLinkDiv">
     <div style="padding: 5px;">
       @for (linkBtn of linksBtn; track linkBtn) {
-        <sfn-button
-          [hidden]="linkBtn.hidden"
-          class="mr-3"
-          [btnTitle]="linkBtn.title"
-          [icon]="linkBtn.iconColor"
-          (click)="linkBtn.onClick(linkBtn)"
-          btnType="info"
-          addedClass="linkBtn">
-        </sfn-button>
+      <sfn-button [hidden]="linkBtn?.hidden ?? false"
+                  class="mr-3"
+                  [btnTitle]="linkBtn.title"
+                  [icon]="linkBtn.iconColor"
+                  (click)="linkBtn.onClick(linkBtn)"
+                  btnType="info"
+                  addedClass="linkBtn">
+      </sfn-button>
       }
     </div>
   </div>
 
   <!-- کنترل صفحه‌بندی -->
-  <div class="pagination-controls" style="margin: 10px; text-align: center;">
-    <button style="border: none;" [disabled]="currentPage === 1" (click)="prevPage()">
+  <div class="pagination-controls"
+       style="margin: 10px; text-align: center;">
+
+    <button style="border: none;"
+            [disabled]="currentPage === 1"
+            (click)="prevPage()">
       <i class="fas fa-arrow-right"></i>
     </button>
 
-    <span>صفحه {{ currentPage }} از {{ totalPages }}</span>
+    <span>
+      صفحه {{ currentPage }} از {{ totalPages }}
+    </span>
 
-    <button style="border: none;" [disabled]="currentPage === totalPages" (click)="nextPage()">
+    <button style="border: none;"
+            [disabled]="currentPage >= totalPages"
+            (click)="nextPage()">
       <i class="fas fa-arrow-left"></i>
     </button>
 
-    <div>
-      <span>برو به صفحه: </span>
-      <input type="number"
-        [value]="currentPage"
-        (change)="goToPage($event.target.value)"
-        min="1"
-        [max]="totalPages"
-        style="width: 60px; margin-right: 5px; border: solid 1px; text-align: center;" />
-      </div>
-    </div>
+    <span style="margin-right: 15px;">
+      برو به صفحه:
+    </span>
+
+    <input type="number"
+           [value]="currentPage"
+           (change)="goToPage($any($event.target).value)"
+           min="1"
+           [max]="totalPages"
+           style="width: 60px; margin-right: 5px; border: solid 1px; text-align: center;" />
+
+    <!-- تعداد کل رکوردها -->
+    <span style="
+      margin-right: 20px;
+      padding: 5px 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      display: inline-block;">
+
+      تعداد کل رکوردها:
+      <strong>{{ totalCount }}</strong>
+
+    </span>
+
   </div>
+
+</div>

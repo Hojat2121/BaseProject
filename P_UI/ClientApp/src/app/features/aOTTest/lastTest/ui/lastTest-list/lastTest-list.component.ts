@@ -1,4 +1,4 @@
-﻿import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { SfnDataGridComponent } from '../../../../../shared/components/sfn-data-grid/sfn-data-grid.component';
 import { LastTestService } from '../../services/lastTest.service';
 import { LastTestMainModel } from '../../models/lastTest-main-model';
@@ -43,7 +43,7 @@ export class LastTestListComponent implements OnInit {
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
 
   filterDivShowState: string | null = 'out';
   linkDivShowState: string | null = 'left';
@@ -160,9 +160,10 @@ export class LastTestListComponent implements OnInit {
   columns = [
     { field: 'lastTestName', headerName: 'نام', width: 150 },
     { field: 'description', headerName: 'توضیحات', flex: 1, minWidth: 200 },
+    //{ field: 'moduleFolderName', headerName: 'نام ماژول های دسته بندی', width: 150 },
     //{ field: 'filesName', headerName: 'نام فایل', width: 150 },
-    //{ field: 'modifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
     //{ field: 'createByDate', headerName: 'تاریخ ایجاد', width: 150 },
+    //{ field: 'modifyByDate', headerName: 'تاریخ ویرایش', width: 150 },
     //{ field: 'modifyByName', headerName: 'نام ویرایش کننده', width: 150 },
     //{ field: 'createByName', headerName: 'نام ایجاد کننده', width: 150 },
     //{ field: 'showIndex', headerName: 'اولویت نمایش', width: 150 },

@@ -23,6 +23,38 @@ namespace P_Model
         public string? NtoNEntity1Name { set; get; }
         public string? FormDesigneJson { set; get; }
 
+        public Guid? ModuleFolderRecordID { set; get; }
+        public Boolean IsLinkTable { set; get; }
+
+        public Guid? LinkEntity1RecordID { set; get; }
+        public Guid? LinkEntity2RecordID { set; get; }
+
+
+        public string? LinkEntity1Name { set; get; }
+        public string? LinkEntity2Name { set; get; }
+
+        public string? LinkEntity1SchemaName { set; get; }
+                       
+        public string? LinkEntity2SchemaName { set; get; }
+
+        public string? LinkEntity1EnName { set; get; }
+        public string? LinkEntity2EnName { set; get; }
+
+
+        public string? LinkEntity1EnNameUpper { set; get; }
+        public string? LinkEntity1EnNameLower { set; get; }
+        public string? LinkModuleFolder1NameUpper { set; get; }
+        public string? LinkModuleFolder1NameLower { set; get; }
+
+
+        public string? LinkEntity2EnNameUpper { set; get; }
+        public string? LinkEntity2EnNameLower { set; get; }
+        public string? LinkModuleFolder2NameUpper { set; get; }
+        public string? LinkModuleFolder2NameLower { set; get; }
+
+
+
+
     }
 }
 

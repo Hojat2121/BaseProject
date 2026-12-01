@@ -1,4 +1,4 @@
-﻿import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FactorItemService } from '../../services/factorItem.service';
 import { SfnSelectBoxComponent } from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
 
@@ -70,7 +70,7 @@ export class FactorItemSelectComponent {
   // Events
   // ---------------------------------------------------------
 
-  @Output() onselected = new EventEmitter<object>();
+  @Output() onSelected = new EventEmitter<object>();
 
 
   // ---------------------------------------------------------
@@ -92,7 +92,7 @@ export class FactorItemSelectComponent {
 
     this.selectedItem = item ?? null;
 
-    this.onselected.emit(item);
+    this.onSelected.emit(item);
 
   }
 

@@ -1,38 +1,29 @@
-﻿import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { LastTestService } from '../../services/lastTest.service';
-import { SfnSelectBoxComponent } from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
+import {Component, EventEmitter, Input, Output, OnInit} from '@angular/core';
+import {LastTestService} from '../../services/lastTest.service';
+import {SfnSelectBoxComponent} from '../../../../../shared/components/sfn-select-box/sfn-select-box.component';
 
 @Component({
   selector: 'lastTest-select',
   standalone: true,
-  imports: [
-    SfnSelectBoxComponent
-  ],
+  imports: [SfnSelectBoxComponent],
   templateUrl: './lastTest-select.component.html',
   styleUrl: './lastTest-select.component.css'
 })
-export class LastTestSelectComponent {
+export class LastTestSelectComponent implements OnInit {
 
   constructor(
     private lastTestService: LastTestService
-  ) {
-  }
-
+  ) {}
 
   // ---------------------------------------------------------
   // Select
   // ---------------------------------------------------------
 
   @Input() displayExpr: string = 'lastTestName';
-
   @Input() valueExpr: string = 'recordID';
-
   @Input() ngModelValue: any = null;
 
   @Output() ngModelValueChange = new EventEmitter<any>();
-
-
-  // fast filter with attr
 
   // ---------------------------------------------------------
   // Filter
@@ -40,14 +31,8 @@ export class LastTestSelectComponent {
 
   /**
    * فیلتر اولیه برای Add
-   *
-   * مثال:
-   * {
-   *   ...
-   * }
    */
   @Input() filterModel: any = {};
-
 
   // ---------------------------------------------------------
   // State
@@ -57,45 +42,22 @@ export class LastTestSelectComponent {
 
   apiUrl: string = '';
 
-  /**
-   * آخرین رکورد انتخاب شده
-   *
-   * onselected از SfnSelectBoxComponent
-   * کل object رکورد را برمی‌گرداند.
-   */
   selectedItem: any = null;
-
 
   // ---------------------------------------------------------
   // Events
   // ---------------------------------------------------------
 
-  @Output() onselected = new EventEmitter<object>();
-
+  @Output() onSelected = new EventEmitter<object>();
+  @Output() onChanged = new EventEmitter<object>();
 
   // ---------------------------------------------------------
   // Init
   // ---------------------------------------------------------
 
   ngOnInit(): void {
-
     this.apiUrl = this.lastTestService.listUrl;
-
   }
-
-
-  // ---------------------------------------------------------
-  // Select Event
-  // ---------------------------------------------------------
-
-  onselectedInner(item: any): void {
-
-    this.selectedItem = item ?? null;
-
-    this.onselected.emit(item);
-
-  }
-
 
   // ---------------------------------------------------------
   // Edit
@@ -108,11 +70,9 @@ export class LastTestSelectComponent {
       return;
     }
 
-
     const mainModelFilter = {
       recordID: this.ngModelValue
     };
-
 
     this.lastTestService
       .getLastTestList(mainModelFilter)
@@ -120,13 +80,12 @@ export class LastTestSelectComponent {
         if (data?.selectedList?.length > 0) {
           this.lastTestService.showForm(
             data.selectedList[0],
-            null,false
+            null,
+            false
           );
         }
       });
-
   }
-
 
   // ---------------------------------------------------------
   // Add
@@ -134,6 +93,7 @@ export class LastTestSelectComponent {
 
   add(): void {
     debugger;
+
     /**
      * کپی مستقل از filterModel
      * تا object اصلی parent تغییر نکند.
@@ -142,12 +102,11 @@ export class LastTestSelectComponent {
       ...this.filterModel
     };
 
-
     this.lastTestService.showForm(
       mainModelFilter,
-      null,false
+      null,
+      false
     );
-
   }
 
 }

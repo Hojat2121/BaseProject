@@ -58,7 +58,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.ComponentRegi
             // Names
             // ---------------------------------------------------------
 
-   
+
 
 
 
@@ -71,6 +71,9 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.ComponentRegi
             // PolListComponent
             string listComponentClass =
                 $"{entity.EntityEnNameUpper}ListComponent";
+
+
+
 
             // مثال:
             // ../../../features/security/pol/...
@@ -132,6 +135,73 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.ComponentRegi
                     InsertBeforeLastClosingBrace(
                         content,
                         listRegistry);
+            }
+
+            if (entity.IsLinkTable)
+            {
+                string append1ComponentClass =
+          $"{entity.EntityEnNameUpper}ListAppend{entity.LinkEntity1EnNameUpper}Component";
+
+
+                string append2ComponentClass =
+                     $"{entity.EntityEnNameUpper}ListAppend{entity.LinkEntity2EnNameUpper}Component";
+
+
+                // ---------------------------------------------------------
+                // append1
+                // ---------------------------------------------------------
+
+                string append1Key =
+                    $"'{entity.EntityEnNameLower}-list-append-{entity.LinkEntity1EnNameLower}'";
+
+                bool append1Exists =
+                    content.Contains(
+                        append1Key,
+                        StringComparison.Ordinal);
+
+                if (!append1Exists)
+                {
+                    string append1Registry =
+                        $"""
+
+  , '{entity.EntityEnNameLower}-list-append-{entity.LinkEntity1EnNameLower}': () =>
+    import('{featurePath}/{entity.EntityEnNameLower}-list-append-{entity.LinkEntity1EnNameLower}/{entity.EntityEnNameLower}-list-append-{entity.LinkEntity1EnNameLower}.component')
+      .then(m => m.{append1ComponentClass})
+""";
+
+                    content =
+                        InsertBeforeLastClosingBrace(
+                            content,
+                            append1Registry);
+                }
+                // ---------------------------------------------------------
+                // append2
+                // ---------------------------------------------------------
+
+                string append2Key =
+                    $"'{entity.EntityEnNameLower}-list-append-{entity.LinkEntity2EnNameLower}'";
+
+                bool append2Exists =
+                    content.Contains(
+                        append2Key,
+                        StringComparison.Ordinal);
+
+                if (!append2Exists)
+                {
+                    string append2Registry =
+                        $"""
+
+  , '{entity.EntityEnNameLower}-list-append-{entity.LinkEntity2EnNameLower}': () =>
+    import('{featurePath}/{entity.EntityEnNameLower}-list-append-{entity.LinkEntity2EnNameLower}/{entity.EntityEnNameLower}-list-append-{entity.LinkEntity2EnNameLower}.component')
+      .then(m => m.{append2ComponentClass})
+""";
+
+                    content =
+                        InsertBeforeLastClosingBrace(
+                            content,
+                            append2Registry);
+                }
+
             }
 
             // ---------------------------------------------------------

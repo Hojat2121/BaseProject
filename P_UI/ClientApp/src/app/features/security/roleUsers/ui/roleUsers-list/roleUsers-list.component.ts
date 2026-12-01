@@ -135,7 +135,7 @@ export class RoleUsersListComponent implements OnInit {
   apiUrl: string | null = '';
   selectedRow: RoleUsersMainModel = new RoleUsersMainModel();
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
 
 
 

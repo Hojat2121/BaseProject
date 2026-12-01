@@ -39,7 +39,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
 
 
 
-            string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
+            string mainPath = await GeneralToolsObj.GetProjectPath();
 
             string htmlPath =
                 Path.Combine(
@@ -117,7 +117,8 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
                 imports += $$"""
 
         import { {{joinedField.RelationshipEntityEnNameUpper}}SelectComponent } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/ui/{{joinedField.RelationshipEntityEnNameLower}}-select/{{joinedField.RelationshipEntityEnNameLower}}-select.component';
-
+        import { {{joinedField.RelationshipEntityEnNameUpper}}MainModel } from '../../../../{{joinedField.RelationshipModuleFolderNameLower}}/{{joinedField.RelationshipEntityEnNameLower}}/models/{{joinedField.RelationshipEntityEnNameLower}}-main-model';
+        
         """;
 
                 entityModuleName +=
@@ -126,6 +127,7 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
                 onChangeMethods += $$"""
 
         on{{joinedField.RelationshipEntityEnNameUpper}}Change(value: any): void {
+             const {{joinedField.RelationshipEntityEnNameLower}}Model = value as {{joinedField.RelationshipEntityEnNameUpper}}MainModel;
 
         }
         """;
@@ -194,6 +196,9 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
 
             //string entityName = new GeneralTools(_request).ToCamelCase(entityEnName);
             //string fileName = new GeneralTools(_request).ToCamelCase(entityEnName);
+
+            bool haveInnerListField = EntityFields.Any(x =>
+    x.ElementTypeInfoEnName == "InnerList");
 
             var ts = new StringBuilder();
 
@@ -268,9 +273,13 @@ export class {{componentName}} {
     else
       res = await this.{{entity.EntityEnNameLower}}Service.update{{entity.EntityEnNameUpper}}(this.mainModel);
 
-    if (res?.resultTypeCode == 0) {
+    this.mainModel.recordID = res?.newRowRecordID ?? null;
+
+    if (!(res?.resultTypeCode != 0 || ({{haveInnerListField.ToString().ToLower()}} && this.mainModel.recordID == null))) {
       this.modalRef?.close();
     }
+
+
 
     this.responseHandler.handleResponse(res);
     this.parentList?.loadData();

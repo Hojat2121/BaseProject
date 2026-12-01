@@ -18,8 +18,8 @@ export class EntitySelectComponent {
   @Input() ngModelValue: any = null;
   @Output() ngModelValueChange = new EventEmitter();
 
-  @Output() onselected = new EventEmitter<object>();
-  @Output() onchanged = new EventEmitter<any>();
+  @Output() onSelected = new EventEmitter<object>();
+  @Output() onChanged = new EventEmitter<any>();
 
   apiUrl: string = '';
   ngOnInit() {

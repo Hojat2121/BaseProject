@@ -1,4 +1,4 @@
-﻿<div class="sfn-entity-form">
+<div class="sfn-entity-form">
 
   <nz-tabs [nzTabPosition]="position" [nzType]="nzType">
     <!-- تب 1: اطلاعات اصلی -->
@@ -9,26 +9,59 @@
             <fieldset class="FormGroup FormGroup_FullData FormGroup_0 FormGroup_694c9cec-3723-4029-b4b8-97e642ad4246">
               <div class="InnerGroupDiv GroupDiv_FullData">
                 <div class="form-group">
-                  <label class="LabelForField" for="entity2Name">عنوان موجودیت:</label>
+                  <label class="LabelForField" for="entity2Name">عنوان فارسی:</label>
                   <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityName" name="entityName"></sfn-text-box>
                 </div>
 
                 <div class="form-group">
-                  <label class="LabelForField" for="entity2EnName">نام لاتین موجودیت:</label>
+                  <label class="LabelForField" for="entity2EnName">عنوان انگلیسی </label>
                   <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityEnName" name="entityEnName"></sfn-text-box>
+                </div>
+
+                <div class="form-group">
+
+                  <label class="LabelForField">
+                    ماژول های دسته بندی:
+                  </label>
+                  <div class="form-group">
+                    <moduleFolder-select (onChanged)="onModuleFolderChange($event)"
+                                         ngDefaultControl
+                                         [(ngModelValue)]="mainModel.moduleFolderRecordID"
+                                         name="moduleFolderRecordID"
+                                         alwaysFilterName="UseInLastTest">
+                    </moduleFolder-select>
+
+                  </div>
+
                 </div>
                 <div class="form-group">
                   <label class="LabelForField" for="moduleFolderName">نام فولدر ماژول:</label>
-                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.moduleFolderName" name="moduleFolderName"></sfn-text-box>
+                  <sfn-text-box ngDefaultControl [disabled]="true" [(ngModel)]="mainModel.moduleFolderName" name="moduleFolderName"></sfn-text-box>
                 </div>
                 <div class="form-group">
                   <label class="LabelForField" for="schemaName">شمای جدول:</label>
-                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.schemaName" name="schemaName"></sfn-text-box>
+                  <sfn-text-box ngDefaultControl [disabled]="true" [(ngModel)]="mainModel.schemaName" name="schemaName"></sfn-text-box>
                 </div>
-                <div class="form-group">
+
+                <!--<div class="form-group">
                   <label class="LabelForField" for="txtMenuName"> نام منو:</label>
                   <menu-select ngDefaultControl [(ngModelValue)]="mainModel.menuRecordID" name="menuRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></menu-select>
+                </div>-->
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="جدول رابط" [(ngModel)]="mainModel.isLinkTable"></sfn-switch>
                 </div>
+
+                <div [hidden]="!mainModel.isLinkTable">
+                  <div class="form-group">
+                    <label class="LabelForField"> جدول اول:</label>
+                    <entity-select (onChanged)="onLinkEntity1hange($event)" ngDefaultControl [(ngModelValue)]="mainModel.linkEntity1RecordID" name="linkEntity1RecordID" alwaysFilterName="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                  </div>
+                  <div class="form-group">
+                    <label class="LabelForField"> جدول دوم:</label>
+                    <entity-select (onChanged)="onLinkEntity2hange($event)" ngDefaultControl [(ngModelValue)]="mainModel.linkEntity2RecordID" name="linkEntity2RecordID" alwaysFilterName="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                  </div>
+                </div>
+
 
               </div>
             </fieldset>

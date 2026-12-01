@@ -17,6 +17,9 @@ import { EntityFieldMainModel } from '../../../entityField/models/entityField-ma
 import { EntityFormDesignerComponent, FormDesignerTab } from '../entity-formDesigner/entity-formDesigner.component';
 import { EntityFieldService } from '../../../entityField/services/entityField.service';
 import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
+import { ModuleFolderSelectComponent } from '../../../moduleFolder/ui/moduleFolder-select/moduleFolder-select.component';
+import { ModuleFolderMainModel } from '../../../moduleFolder/models/moduleFolder-main-model';
+import { EntitySelectComponent } from '../entity-select/entity-select.component';
 
 @Component({
   selector: 'entity-form',
@@ -27,11 +30,15 @@ import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-ele
     NzInputModule,
     NzFormModule,
 
-    MenuSelectComponent,
+    EntitySelectComponent,
     EntityFieldListComponent,
+    MenuSelectComponent,
     EntityFormDesignerComponent,
 
-    SFN_FORM_ELEMENTS, 
+    ModuleFolderSelectComponent,
+
+
+    SFN_FORM_ELEMENTS,
   ],
   templateUrl: './entity-form.component.html',
   styleUrls: ['./entity-form.component.css'],
@@ -135,6 +142,48 @@ export class EntityFormComponent {
     });
     return JSON.stringify(this.tabs);
   }
+
+
+  onModuleFolderChange(value: any): void {
+    const moduleFolderModel = value as ModuleFolderMainModel;
+    if (moduleFolderModel != null) {
+      this.mainModel.moduleFolderName = moduleFolderModel.folderName;
+      this.mainModel.schemaName = moduleFolderModel.sqlSchema;
+    }
+  }
+
+
+
+  onLinkEntity1hange(value: any): void {
+
+    const entityMainModel = value as EntityMainModel | null;
+
+    this.mainModel.linkEntity1Name = entityMainModel?.entityName ?? '';
+    this.mainModel.linkEntity1EnName = entityMainModel?.entityEnName ?? '';
+
+    this.mainModel.entityName =
+      `ارتباط ${this.mainModel.linkEntity1Name ?? ''} و ${this.mainModel.linkEntity2Name ?? ''}`;
+
+    this.mainModel.entityEnName =
+      `${this.mainModel.linkEntity1EnName ?? ''}${this.mainModel.linkEntity2EnName ?? ''}`;
+
+  }
+
+  onLinkEntity2hange(value: any): void {
+
+    const entityMainModel = value as EntityMainModel | null;
+
+    this.mainModel.linkEntity2Name = entityMainModel?.entityName ?? '';
+    this.mainModel.linkEntity2EnName = entityMainModel?.entityEnName ?? '';
+
+    this.mainModel.entityName =
+      `ارتباط ${this.mainModel.linkEntity1Name ?? ''} و ${this.mainModel.linkEntity2Name ?? ''}`;
+
+    this.mainModel.entityEnName =
+      `${this.mainModel.linkEntity1EnName ?? ''}${this.mainModel.linkEntity2EnName ?? ''}`;
+
+  }
+
 }
 
 

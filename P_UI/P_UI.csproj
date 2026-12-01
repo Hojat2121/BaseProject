@@ -113,6 +113,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Folder Include="ClientApp\src\app\features\aOTTest\testTwo\ui\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-form\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-list\" />
 		<Folder Include="ClientApp\src\app\features\public\infoType\ui\infoType-select\" />

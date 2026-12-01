@@ -133,17 +133,27 @@ export class UsersListComponent implements OnInit {
     return this._mainModel;
   }
 
-  filterModel: UsersMainModel = new UsersMainModel();
+  @Input() filterModel: UsersMainModel = new UsersMainModel();
 
   @Output() mainModelChange = new EventEmitter();
+  @Output() rowSelected = new EventEmitter<any>();
+  @Output() onSelectedRowsChange = new EventEmitter<any>();
 
+  
   @Input() parentList: any;
 
 
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
+
+  @Input() showCheckbox: boolean = false;
+
+  selectedRows: any[] = [];
+  @Output() selectedRowsChange = new EventEmitter<UsersMainModel[]>();
+
+
 
 
 
@@ -238,10 +248,10 @@ export class UsersListComponent implements OnInit {
         this.dataGrid.loadData();
       }
     }
-   
- 
 
-    
+
+
+
   ]
 
 
@@ -268,6 +278,7 @@ export class UsersListComponent implements OnInit {
 
   onRowSelected(row: any) {
     this.selectedRow = row;
+    this.rowSelected.emit(row);
   }
 
   onSearchChanged(value: string | null) {
@@ -277,6 +288,22 @@ export class UsersListComponent implements OnInit {
 
   onRowDoubleClicked(row: any) {
     this.usersService.showForm(row, this.dataGrid, false);
+  }
+
+
+
+  SelectedRowsChange(rows: any[]): void {
+    this.selectedRows = rows;
+    this.onSelectedRowsChange.emit(this.selectedRows);
+  }
+
+
+  getSelectedRows(): any[] {
+    return this.dataGrid.getSelectedRows();
+  }
+
+  loadData() {
+    this.dataGrid.loadData();
   }
 
 }

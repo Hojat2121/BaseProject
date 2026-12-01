@@ -1,6 +1,8 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using P_DAL;
 using P_Model;
+using P_Model.SfnSystemModels;
 using P_Service.GeneralService;
 using P_Service.Report.Entity;
 using System;
@@ -8,51 +10,50 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace P_Service.AOT.CodeGenerator.ServerSide_Generator
 {
     public class ControllerGenerator
     {
         private readonly RequestContext _request;
+
+        private DapperDAL DapperDALObj;
+        private GeneralTools GeneralToolsObj;
+
         public ControllerGenerator(RequestContext request)
         {
             DapperDALObj = new DapperDAL(request);
             GeneralToolsObj = new GeneralTools(request);
             _request = request;
         }
-        DapperDAL DapperDALObj;
-        GeneralTools GeneralToolsObj;
 
-        public async Task<mdlResponse<List_SelectModel_Entity>> Generat(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
+        public async Task<mdlResponse<List_SelectModel_Entity>> Generat(
+            List_SelectModel_Entity entity,
+            List<List_SelectModel_EntityField> entityFields)
         {
-            string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
+            string mainPath = await GeneralToolsObj.GetProjectPath();
 
-            string htmlPath =
-                Path.Combine(
-                    mainPath,
-                    "P_Api",
-                    "Controllers",
-                     entity.ModuleFolderNameUpper,
-                    entity.EntityEnNameUpper
-                );
+            string htmlPath = Path.Combine(
+                mainPath,
+                "P_Api",
+                "Controllers",
+                entity.ModuleFolderNameUpper,
+                entity.EntityEnNameUpper
+            );
 
-            // اگر پوشه وجود نداشت، ایجادش کن
             Directory.CreateDirectory(htmlPath);
 
-            // تولید HTML
-            string html = GenerateCSS(entity);
+            string controllerCode = GenerateCSS(entity);
 
-            // مسیر فایل HTML
-            string htmlFilePath =
-                Path.Combine(
-                    htmlPath,
-                    $"{entity.EntityEnNameUpper}Controller.cs"
-                );
+            string controllerFilePath = Path.Combine(
+                htmlPath,
+                $"{entity.EntityEnNameUpper}Controller.cs"
+            );
 
-            // ذخیره فایل
             await File.WriteAllTextAsync(
-                htmlFilePath,
-                html,
+                controllerFilePath,
+                controllerCode,
                 Encoding.UTF8
             );
 
@@ -60,33 +61,82 @@ namespace P_Service.AOT.CodeGenerator.ServerSide_Generator
             {
                 ResultTypeCode = 0,
                 SelectedList = new List<List_SelectModel_Entity>()
-                 {
-                 entity
-                  }
+                {
+                    entity
+                }
             };
         }
 
         private string GenerateCSS(List_SelectModel_Entity entity)
         {
+            string controllerClassName =
+                $"{entity.EntityEnNameUpper}Controller";
 
+            string serviceClassName =
+                $"{entity.EntityEnNameUpper}Service";
 
+            string serviceVariableName =
+                $"{entity.EntityEnNameUpper}ServiceObj";
 
-            string controllerClassName = $"{entity.EntityEnNameUpper}Controller";
+            string listParameterModelName =
+                $"List_ParametersModel_{entity.EntityEnNameUpper}";
 
-            string serviceClassName = $"{entity.EntityEnNameUpper}Service";
-            string serviceVariableName = $"{entity.EntityEnNameUpper}ServiceObj";
+            string listParameterVariableName =
+                $"list_ParametersModel_{entity.EntityEnNameUpper}";
 
-            string listParameterModelName = $"List_ParametersModel_{entity.EntityEnNameUpper}";
-            string listParameterVariableName = $"list_ParametersModel_{entity.EntityEnNameUpper}";
+            string listSelectModelName =
+                $"List_SelectModel_{entity.EntityEnNameUpper}";
 
+            string insertParameterModelName =
+                $"Insert_ParametersModel_{entity.EntityEnNameUpper}";
 
-            string listSelectModelName = $"List_SelectModel_{entity.EntityEnNameUpper}";
-
-            string insertParameterModelName = $"Insert_ParametersModel_{entity.EntityEnNameUpper}";
-            string insertParameterVariableName = $"insert_ParametersModel_{entity.EntityEnNameUpper}";
-            
+            string insertParameterVariableName =
+                $"insert_ParametersModel_{entity.EntityEnNameUpper}";
 
             string persianEntityName = entity.EntityName;
+
+            // متدهای مخصوص جدول واسط
+            string linkTableMethods = string.Empty;
+
+            if (entity.IsLinkTable == true)
+            {
+                linkTableMethods = $$"""
+
+        [HttpPost]
+        [AuthorizationMetadata("انتصاب {{entity.LinkEntity1Name}} به {{entity.LinkEntity2Name}}", Enums_ActionType.Insert, true)]
+        public async Task<mdlResponse<{{listSelectModelName}}>> InsertByAppend{{entity.LinkEntity1EnNameUpper}}(
+            [FromBody] mdlEntityAppend appendModel)
+        {
+            return await {{serviceVariableName}}.InsertByAppend{{entity.LinkEntity1EnNameUpper}}(
+                appendModel);
+        }
+
+
+        [HttpPost]
+        [AuthorizationMetadata("انتصاب {{entity.LinkEntity2Name}} به {{entity.LinkEntity1Name}}", Enums_ActionType.Insert, true)]
+        public async Task<mdlResponse<{{listSelectModelName}}>> InsertByAppend{{entity.LinkEntity2EnNameUpper}}(
+            [FromBody] mdlEntityAppend appendModel)
+        {
+            return await {{serviceVariableName}}.InsertByAppend{{entity.LinkEntity2EnNameUpper}}(
+                appendModel);
+        }
+
+
+        [HttpPost]
+        [AuthorizationMetadata("حذف انتساب از {{persianEntityName}}", Enums_ActionType.Insert, true)]
+        public async Task<mdlResponse<{{listSelectModelName}}>> DeleteByDisAppend(
+            [FromBody] mdlEntityAppend appendModel)
+        {
+            return await {{serviceVariableName}}.DeleteByDisAppend(
+                appendModel);
+        }
+
+
+
+
+
+""";
+            }
 
             return $$"""
 using Microsoft.AspNetCore.Cors;
@@ -100,7 +150,6 @@ namespace ProjectApi.Controllers
     [Route("api/{{entity.ModuleFolderNameUpper}}/[controller]/[action]")]
     [EnableCors("CorsPolicy")]
     [ApiController]
-
     public class {{controllerClassName}} : ControllerBase
     {
         private readonly RequestContext _request;
@@ -182,6 +231,10 @@ namespace ProjectApi.Controllers
             return await {{serviceVariableName}}.Delete{{entity.EntityEnNameUpper}}Async(
                 delete_ParametersModel_Entity);
         }
+
+
+        {{linkTableMethods}}
+
     }
 }
 """;

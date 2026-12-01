@@ -132,7 +132,7 @@ export class InfoListComponent implements OnInit {
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
 
 
 

@@ -9,7 +9,11 @@ import { ResponseModel } from '../../../../../shared/public-models';
 import { AppConfigService } from '../../../../../shared/public-service/sfnAppConfigService';
 import { SFN_FORM_ELEMENTS } from '../../../../../shared/components/sfn-form-elements';
 
+import { ModuleFolderSelectComponent } from '../../../../aot/moduleFolder/ui/moduleFolder-select/moduleFolder-select.component';
+import { ModuleFolderMainModel } from '../../../../aot/moduleFolder/models/moduleFolder-main-model';
+
 import { FilesSelectComponent } from '../../../../security/files/ui/files-select/files-select.component';
+import { FilesMainModel } from '../../../../security/files/models/files-main-model';
 
 
 
@@ -21,7 +25,7 @@ import { FilesSelectComponent } from '../../../../security/files/ui/files-select
     NzTabsModule,
     SFN_FORM_ELEMENTS,
 
-     FilesSelectComponent,
+    ModuleFolderSelectComponent, FilesSelectComponent,
 
   ],
   templateUrl: './lastTest-form.component.html',
@@ -97,8 +101,14 @@ export class LastTestFormComponent {
     }
 
   }
-    
-onFilesChange(value: any): void {
 
-}
+  onModuleFolderChange(value: any): void {
+    const moduleFolderModel = value as ModuleFolderMainModel;
+    debugger;
+
+  }
+  onFilesChange(value: any): void {
+    const filesModel = value as FilesMainModel;
+
+  }
 }

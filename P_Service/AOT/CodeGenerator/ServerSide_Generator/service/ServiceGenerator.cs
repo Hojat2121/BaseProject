@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using P_DAL;
 using P_Model;
 using P_Service.GeneralService;
@@ -8,50 +9,49 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 
 namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
 {
     internal class ServiceGenerator
     {
         private readonly RequestContext _request;
+
+        private DapperDAL DapperDALObj;
+        private GeneralTools GeneralToolsObj;
+
         public ServiceGenerator(RequestContext request)
         {
             DapperDALObj = new DapperDAL(request);
             GeneralToolsObj = new GeneralTools(request);
             _request = request;
         }
-        DapperDAL DapperDALObj;
-        GeneralTools GeneralToolsObj;
 
-        public async Task<mdlResponse<List_SelectModel_Entity>> Generat(List_SelectModel_Entity entity, List<List_SelectModel_EntityField> entityFields)
+        public async Task<mdlResponse<List_SelectModel_Entity>> Generat(
+            List_SelectModel_Entity entity,
+            List<List_SelectModel_EntityField> entityFields)
         {
-            string mainPath = @"G:\SafahanProject\Project2025\AOT2025";
+            string mainPath = await GeneralToolsObj.GetProjectPath();
 
-            string htmlPath =
-                Path.Combine(
-                    mainPath,
-                    "P_Service",
-                     entity.ModuleFolderNameUpper,
-                    entity.EntityEnNameUpper
-                );
+            string htmlPath = Path.Combine(
+                mainPath,
+                "P_Service",
+                entity.ModuleFolderNameUpper,
+                entity.EntityEnNameUpper
+            );
 
-            // اگر پوشه وجود نداشت، ایجادش کن
             Directory.CreateDirectory(htmlPath);
 
-            // تولید HTML
-            string html = GenerateService(entity);
+            string serviceCode = GenerateService(entity);
 
-            // مسیر فایل HTML
-            string htmlFilePath =
-                Path.Combine(
-                    htmlPath,
-                    $"{entity.EntityEnNameUpper}Service.cs"
-                );
+            string serviceFilePath = Path.Combine(
+                htmlPath,
+                $"{entity.EntityEnNameUpper}Service.cs"
+            );
 
-            // ذخیره فایل
             await File.WriteAllTextAsync(
-                htmlFilePath,
-                html,
+                serviceFilePath,
+                serviceCode,
                 Encoding.UTF8
             );
 
@@ -59,17 +59,15 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
             {
                 ResultTypeCode = 0,
                 SelectedList = new List<List_SelectModel_Entity>()
-                 {
-                 entity
-                  }
+                {
+                    entity
+                }
             };
         }
 
-        private string GenerateService(
-               List_SelectModel_Entity entity)
+        private string GenerateService(List_SelectModel_Entity entity)
         {
-            string entityName =
-                entity.EntityEnNameUpper;
+            string entityName = entity.EntityEnNameUpper;
 
             string serviceClassName =
                 $"{entityName}Service";
@@ -104,6 +102,112 @@ namespace P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form
             string deleteStoredProcedure =
                 $"[{entity.SchemaName}].SP_{entityName}_Delete";
 
+    
+            // متدهای مخصوص جدول واسط
+            string linkTableMethods = string.Empty;
+
+            if (entity.IsLinkTable == true)
+            {
+                linkTableMethods = $$"""
+
+        public async Task<mdlResponse<{{listSelectModelName}}>> InsertByAppend{{entity.LinkEntity1EnNameUpper}}(
+            mdlEntityAppend appendModel)
+        {
+            mdlResponse<{{listSelectModelName}}>
+                mdlResponseObj =
+                new mdlResponse<{{listSelectModelName}}>();
+
+            try
+            {
+                mdlResponseObj =
+                    await DapperDALObj
+                        .InsertAsync<
+                            mdlEntityAppend,
+                            {{listSelectModelName}}>(
+                                appendModel,
+                                "[{{entity.SchemaName}}].SP_{{entityName}}_Save_ByAppend{{entity.LinkEntity1EnNameUpper}}");
+            }
+            catch (Exception ex)
+            {
+                mdlResponseObj.ResultTypeCode = -20;
+
+                mdlResponseObj.ResultMessageList.Add(
+                    "خطا در انجام عملیات");
+
+                mdlResponseObj.ResultMessageList.Add(
+                    ex.Message.ToString());
+            }
+
+            return mdlResponseObj;
+        }
+
+
+        public async Task<mdlResponse<{{listSelectModelName}}>> InsertByAppend{{entity.LinkEntity2EnNameUpper}}(
+            mdlEntityAppend appendModel)
+        {
+            mdlResponse<{{listSelectModelName}}>
+                mdlResponseObj =
+                new mdlResponse<{{listSelectModelName}}>();
+
+            try
+            {
+                mdlResponseObj =
+                    await DapperDALObj
+                        .InsertAsync<
+                            mdlEntityAppend,
+                            {{listSelectModelName}}>(
+                                appendModel,
+                                "[{{entity.SchemaName}}].SP_{{entityName}}_Save_ByAppend{{entity.LinkEntity2EnNameUpper}}");
+            }
+            catch (Exception ex)
+            {
+                mdlResponseObj.ResultTypeCode = -20;
+
+                mdlResponseObj.ResultMessageList.Add(
+                    "خطا در انجام عملیات");
+
+                mdlResponseObj.ResultMessageList.Add(
+                    ex.Message.ToString());
+            }
+
+            return mdlResponseObj;
+        }
+
+
+        public async Task<mdlResponse<{{listSelectModelName}}>> DeleteByDisAppend(
+            mdlEntityAppend appendModel)
+        {
+            mdlResponse<{{listSelectModelName}}>
+                mdlResponseObj =
+                new mdlResponse<{{listSelectModelName}}>();
+
+            try
+            {
+                mdlResponseObj =
+                    await DapperDALObj
+                        .DeleteAsync<
+                            mdlEntityAppend,
+                            {{listSelectModelName}}>(
+                                appendModel,
+                                "[{{entity.SchemaName}}].SP_{{entityName}}_Delete_ByDisAppend");
+            }
+            catch (Exception ex)
+            {
+                mdlResponseObj.ResultTypeCode = -20;
+
+                mdlResponseObj.ResultMessageList.Add(
+                    "خطا در انجام عملیات");
+
+                mdlResponseObj.ResultMessageList.Add(
+                    ex.Message.ToString());
+            }
+
+            return mdlResponseObj;
+        }
+
+""";
+            }
+
             return $$"""
 using Microsoft.Extensions.Caching.Memory;
 using P_DAL;
@@ -113,6 +217,7 @@ using P_Service.Report.ActionMethod;
 using P_Service.Report.ReportDesign;
 using P_Service.Report.ReportTools_service;
 using System.Data;
+using P_Model.SfnSystemModels;
 
 namespace P_Service
 {
@@ -485,6 +590,11 @@ namespace P_Service
                 mdlResponse<{{listSelectModelName}}>>(
                     mdlResponseObj);
         }
+
+
+        // متدهای مخصوص جدول واسط
+        {{linkTableMethods}}
+
     }
 }
 """;

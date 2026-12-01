@@ -43,7 +43,7 @@ export class FilesListComponent implements OnInit {
   apiUrl: string | null = '';
   selectedRow: any = null;
   filterIsRed: boolean = false;
-  isCollapsedLinkDiv: boolean = true;
+  @Input() isCollapsedLinkDiv: boolean = true;
 
   filterDivShowState: string | null = 'out';
   linkDivShowState: string | null = 'left';

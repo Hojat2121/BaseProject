@@ -24,7 +24,10 @@ namespace P_Model
         public string? ModifyByName { set; get; } 
         public string? NtoNEntity2Name { set; get; } 
         public string? NtoNEntity1Name { set; get; } 
-        public string? CreateByName { set; get; } 
+        public string? CreateByName { set; get; }
+
+        public Guid? ModuleFolderRecordID { set; get; }
+
     }
 }
 

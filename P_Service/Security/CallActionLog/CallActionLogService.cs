@@ -152,7 +152,7 @@ namespace P_Service.Security.CallActionLog
             mdlResponse<List_SelectModel_CallActionLog> mdlResponseObj = new mdlResponse<List_SelectModel_CallActionLog>();
             try
             {
-                mdlResponseObj = DapperDALObj.InsertAsync<Insert_ParametersModel_CallActionLog, List_SelectModel_CallActionLog>(insert_ParametersModel_CallActionLog, "[sec].SP_CallActionLog_Save").Result;
+              //  mdlResponseObj = DapperDALObj.InsertAsync<Insert_ParametersModel_CallActionLog, List_SelectModel_CallActionLog>(insert_ParametersModel_CallActionLog, "[sec].SP_CallActionLog_Save").Result;
             }
             catch (Exception ex)
             {

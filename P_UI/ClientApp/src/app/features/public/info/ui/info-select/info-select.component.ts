@@ -70,7 +70,7 @@ export class InfoSelectComponent {
   // Events
   // ---------------------------------------------------------
 
-  @Output() onselected = new EventEmitter<object>();
+  @Output() onSelected = new EventEmitter<object>();
 
 
   // ---------------------------------------------------------
@@ -92,7 +92,7 @@ export class InfoSelectComponent {
 
     this.selectedItem = item ?? null;
 
-    this.onselected.emit(item);
+    this.onSelected.emit(item);
 
   }
 

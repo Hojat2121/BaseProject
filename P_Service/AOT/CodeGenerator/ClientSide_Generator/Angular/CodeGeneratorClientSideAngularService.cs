@@ -1,6 +1,8 @@
 ﻿using P_DAL;
 using P_Model;
 using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular;
+using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.append1;
+using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.append2;
 using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.ComponentRegistry;
 using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.form;
 using P_Service.AOT.CodeGenerator.ClientSide_Generator.Angular.models;
@@ -56,7 +58,17 @@ namespace P_Service
                 mdlResponseObj = await new AngularSelectTSGenerator(_request).Generat(entity, entityFields);
                 mdlResponseObj = await new AngularSelectCSSGenerator(_request).Generat(entity, entityFields);
 
+                if(entity.IsLinkTable)
+                {
+                    mdlResponseObj = await new AngularAppend1HtmlGenerator(_request).Generat(entity, entityFields);
+                    mdlResponseObj = await new AngularAppend1TSGenerator(_request).Generat(entity, entityFields);
+                    mdlResponseObj = await new AngularAppend1CSSGenerator(_request).Generat(entity, entityFields);
 
+                    mdlResponseObj = await new AngularAppend2HtmlGenerator(_request).Generat(entity, entityFields);
+                    mdlResponseObj = await new AngularAppend2TSGenerator(_request).Generat(entity, entityFields);
+                    mdlResponseObj = await new AngularAppend2CSSGenerator(_request).Generat(entity, entityFields);
+
+                }
 
                 mdlResponseObj = await new ComponentRegistry(_request).UpdateComponentRegistry(entity, entityFields);
                 #endregion

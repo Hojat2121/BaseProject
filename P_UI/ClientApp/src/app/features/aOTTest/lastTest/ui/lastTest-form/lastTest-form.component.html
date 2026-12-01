@@ -67,6 +67,25 @@
         <div class="form-group">
 
         <label class="LabelForField">
+            ماژول های دسته بندی:
+        </label>
+          <div class="form-group">
+            <moduleFolder-select
+                (onChanged)="onModuleFolderChange($event)"
+                ngDefaultControl
+                
+                [(ngModelValue)]="mainModel.moduleFolderRecordID"
+                name="moduleFolderRecordID"
+                alwaysFilterName="UseInLastTest">
+            </moduleFolder-select>
+
+          </div>
+
+        </div>
+
+        <div class="form-group">
+
+        <label class="LabelForField">
             فایل:
         </label>
           <div class="form-group">

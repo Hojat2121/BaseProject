@@ -12,6 +12,13 @@ namespace P_Model
 
 
         public string? FormDesigneJson { set; get; }
+
+
+        public Guid? ModuleFolderRecordID { set; get; }
+        public Boolean IsLinkTable { set; get; }
+        public Guid? LinkEntity1RecordID { set; get; }
+        public Guid? LinkEntity2RecordID { set; get; }
+
         
     }
 }

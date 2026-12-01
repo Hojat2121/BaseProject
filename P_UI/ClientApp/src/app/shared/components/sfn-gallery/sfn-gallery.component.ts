@@ -46,7 +46,7 @@ export class SfnGalleryComponent implements OnInit, AfterViewInit {
     private filesService: FilesService,
     private sfnAlertService: SfnAlertService,
     private sfnFileTypeService: SfnFileTypeService
-  ) {}
+  ) { }
 
   // -----------------------------------------
   // وضعیت کامپوننت
@@ -203,6 +203,11 @@ export class SfnGalleryComponent implements OnInit, AfterViewInit {
   // بارگذاری فایل‌ها
   // -----------------------------------------
 
+  loadData(): void {
+    this.refresh();
+  }
+
+
   refresh(): void {
     this.dataSource = [];
     this.currentFile = null;
@@ -267,94 +272,94 @@ export class SfnGalleryComponent implements OnInit, AfterViewInit {
 
 
 
-ngxGalleryDataSourceMapper(
-  selectedList: FilesMainModel[]
-): FilesMainModel[] {
+  ngxGalleryDataSourceMapper(
+    selectedList: FilesMainModel[]
+  ): FilesMainModel[] {
 
-  return (selectedList ?? []).map((selectedFile) => {
+    return (selectedList ?? []).map((selectedFile) => {
 
-    const file = Object.assign(
-      new FilesMainModel(),
-      selectedFile
-    );
+      const file = Object.assign(
+        new FilesMainModel(),
+        selectedFile
+      );
 
-    const base64 = String(file.systemFileBase64 ?? '').trim();
+      const base64 = String(file.systemFileBase64 ?? '').trim();
 
-    let imageUrl = '';
+      let imageUrl = '';
 
-    if (base64) {
+      if (base64) {
 
-      if (base64.startsWith('data:image/')) {
-        imageUrl = base64;
-      } else {
+        if (base64.startsWith('data:image/')) {
+          imageUrl = base64;
+        } else {
 
-        let mimeType = 'image/jpeg';
+          let mimeType = 'image/jpeg';
 
-        if (base64.startsWith('iVBORw0KGgo')) {
-          mimeType = 'image/png';
-        } else if (base64.startsWith('R0lGOD')) {
-          mimeType = 'image/gif';
-        } else if (base64.startsWith('UklGR')) {
-          mimeType = 'image/webp';
+          if (base64.startsWith('iVBORw0KGgo')) {
+            mimeType = 'image/png';
+          } else if (base64.startsWith('R0lGOD')) {
+            mimeType = 'image/gif';
+          } else if (base64.startsWith('UklGR')) {
+            mimeType = 'image/webp';
+          }
+
+          imageUrl = `data:${mimeType}; base64, ${base64} `;
         }
-
-        imageUrl = `data:${ mimeType }; base64, ${ base64 } `;
       }
+
+      return {
+        ...file,
+        big: imageUrl,
+        medium: imageUrl,
+        small: imageUrl,
+        thumbnail: imageUrl,
+        description: file.description || file.filesName || ''
+      } as FilesMainModel;
+    });
+  }
+
+
+
+
+  private getImageMimeType(
+    fileType: string,
+    base64: string
+  ): string {
+
+    const mimeTypes: { [key: string]: string } = {
+      png: 'image/png',
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      ico: 'image/x-icon',
+      gif: 'image/gif',
+      bmp: 'image/bmp',
+      webp: 'image/webp',
+      svg: 'image/svg+xml'
+    };
+
+    if (mimeTypes[fileType]) {
+      return mimeTypes[fileType];
     }
 
-    return {
-      ...file,
-      big: imageUrl,
-      medium: imageUrl,
-      small: imageUrl,
-      thumbnail: imageUrl,
-      description: file.description || file.filesName || ''
-    } as FilesMainModel;
-  });
-}
+    // تشخیص نوع تصویر از ابتدای Base64
+    if (base64.startsWith('/9j/')) {
+      return 'image/jpeg';
+    }
 
+    if (base64.startsWith('iVBORw0KGgo')) {
+      return 'image/png';
+    }
 
+    if (base64.startsWith('R0lGOD')) {
+      return 'image/gif';
+    }
 
+    if (base64.startsWith('UklGR')) {
+      return 'image/webp';
+    }
 
-private getImageMimeType(
-  fileType: string,
-  base64: string
-): string {
-
-  const mimeTypes: { [key: string]: string } = {
-    png: 'image/png',
-    jpg: 'image/jpeg',
-    jpeg: 'image/jpeg',
-    ico: 'image/x-icon',
-    gif: 'image/gif',
-    bmp: 'image/bmp',
-    webp: 'image/webp',
-    svg: 'image/svg+xml'
-  };
-
-  if (mimeTypes[fileType]) {
-    return mimeTypes[fileType];
+    return 'application/octet-stream';
   }
-
-  // تشخیص نوع تصویر از ابتدای Base64
-  if (base64.startsWith('/9j/')) {
-    return 'image/jpeg';
-  }
-
-  if (base64.startsWith('iVBORw0KGgo')) {
-    return 'image/png';
-  }
-
-  if (base64.startsWith('R0lGOD')) {
-    return 'image/gif';
-  }
-
-  if (base64.startsWith('UklGR')) {
-    return 'image/webp';
-  }
-
-  return 'application/octet-stream';
-}
 
 
   // -----------------------------------------
@@ -376,7 +381,7 @@ private getImageMimeType(
 
         onClick: () => {
           debugger;
-          this.filesService.showForm(this.filterModel, null, false);
+          this.filesService.showForm({ ...this.filterModel, recordID: null }, this, false);
 
 
           //this.filesService.showForm(
@@ -416,7 +421,7 @@ private getImageMimeType(
 
         onClick: () => {
           if (!this.currentFile) {
-            this.filesService.showForm({ ...this.filterModel, isActive: true }, null, false);
+            this.filesService.showForm({ ...this.filterModel, isActive: true }, this, false);
 
             //this.sfnAlertService.alert(
             //  'فایلی جهت ویرایش انتخاب نشده است.',
