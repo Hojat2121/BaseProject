@@ -1,0 +1,232 @@
+﻿<div class="sfn-entity-form">
+
+  <sfn-tabs [position]="position"
+             [type]="nzType">
+
+    <sfn-tab title="اطلاعات اصلی">
+
+        <div class="row">
+
+    <div class="TabColumn TabColumn_0
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            نام فاکتور:
+        </label>
+        <sfn-text-box
+            ngDefaultControl
+            
+            sfnValidator
+            [(ngModel)]="mainModel.factorName">
+        </sfn-text-box>
+
+        </div>
+
+                </div>
+            </div>
+
+    <div class="TabColumn TabColumn_1
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            توضیحات:
+        </label>
+        <sfn-text-area
+            ngDefaultControl
+            
+            sfnValidator
+            [(ngModel)]="mainModel.description">
+        </sfn-text-area>
+
+        </div>
+
+                </div>
+            </div>
+
+    <div class="TabColumn TabColumn_2
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+        <sfn-switch
+            ngDefaultControl
+            
+            label="وضعیت فعال"
+            [(ngModel)]="mainModel.isActive">
+        </sfn-switch>
+
+        </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+    <div class="TabColumn TabColumn_0
+                col-lg-12
+                col-md-12
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            اقلام فاکتور:
+        </label>
+    @if(mainModel.recordID != null)
+        {
+        <factorItem-list [filterModel]="{...factorItemfilterModel,factorRecordID: mainModel.recordID}"></factorItem-list>
+        }
+
+        </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </sfn-tab>
+
+    <sfn-tab title="اطلاعات سیستمی">
+
+        <div class="row">
+
+    <div class="TabColumn TabColumn_0
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            نام ایجاد کننده:
+        </label>
+        <sfn-text-box
+            ngDefaultControl
+            [disabled]="true"
+            sfnValidator
+            [(ngModel)]="mainModel.createByName">
+        </sfn-text-box>
+
+        </div>
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            تاریخ ایجاد:
+        </label>
+ <sfn-date-box
+            ngDefaultControl
+            [disabled]="true"
+  [(ngModel)]="mainModel.createByDate"
+  mode="day">
+</sfn-date-box>
+
+        </div>
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            نام ویرایش کننده:
+        </label>
+        <sfn-text-box
+            ngDefaultControl
+            [disabled]="true"
+            sfnValidator
+            [(ngModel)]="mainModel.modifyByName">
+        </sfn-text-box>
+
+        </div>
+
+        <div class="form-group">
+
+        <label class="LabelForField">
+            تاریخ ویرایش:
+        </label>
+ <sfn-date-box
+            ngDefaultControl
+            [disabled]="true"
+  [(ngModel)]="mainModel.modifyByDate"
+  mode="day">
+</sfn-date-box>
+
+        </div>
+
+                </div>
+            </div>
+
+    <div class="TabColumn TabColumn_1
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+                </div>
+            </div>
+
+    <div class="TabColumn TabColumn_2
+                col-lg-4
+                col-md-4
+                col-sm-12
+                col-12">
+
+                <div class="sfn_InnerTabColumn">
+
+                </div>
+            </div>
+
+        </div>
+
+    </sfn-tab>
+  </sfn-tabs>
+
+</div>
+
+
+<!-- دکمه‌های فرم -->
+
+<div class="button-group">
+  <sfn-button btnTitle="ذخیره"
+              icon="fontawesome"
+              iconClass="fas fa-save"
+              (onClick)="save()"
+              btnType="save"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+  <sfn-button btnTitle="حذف"
+              icon="fontawesome"
+              iconClass="fas fa-trash"
+              (onClick)="onDelete()"
+              btnType="delete"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+</div>

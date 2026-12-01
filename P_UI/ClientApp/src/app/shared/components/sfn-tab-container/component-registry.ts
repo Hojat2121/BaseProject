@@ -160,9 +160,6 @@ export const ComponentRegistry: { [key: string]: () => Promise<any> } = {
 
 
 
-  , 'usersTestTwo-list-append-users': () =>
-    import('../../../features/aOTTest/usersTestTwo/ui/usersTestTwo-list-append-users/usersTestTwo-list-append-users.component')
-      .then(m => m.UsersTestTwoListAppendUsersComponent)
 
   , 'testTwo-list': () =>
     import('../../../features/aOTTest/testTwo/ui/testTwo-list/testTwo-list.component')

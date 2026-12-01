@@ -1,0 +1,8 @@
+<app-sfn-select-box [apiUrl]="apiUrl"
+                    [displayExpr]="displayExpr"
+                    [valueExpr]="valueExpr"
+                    [(ngModelValue)]="ngModelValue"
+                    (ngModelValueChange)="ngModelValueChange.emit($event)"
+                    (onSelected)="onSelected.emit($event)"
+                    (onChanged)="onChanged.emit($event)"
+                    ></app-sfn-select-box>

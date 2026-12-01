@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  padding: 16px;
+}
+
+nz-form-item {
+  margin-bottom: 16px;
+}
+
+

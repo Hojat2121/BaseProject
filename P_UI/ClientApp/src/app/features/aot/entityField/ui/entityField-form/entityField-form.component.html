@@ -1,0 +1,139 @@
+<div class="sfn-entity-form">
+
+  <nz-tabs [nzTabPosition]="position" [nzType]="nzType">
+    <!-- تب 1: اطلاعات اصلی -->
+    <nz-tab nzTitle="اطلاعات اصلی">
+      <div class="row">
+
+
+        <div class="TabColumn TabColumn_0 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+          <div class="sfn_InnerTabColumn">
+            <fieldset class="FormGroup FormGroup_FullData FormGroup_0 FormGroup_f965cce0-2269-4307-bc39-56434256197c">
+              <div class="InnerGroupDiv GroupDiv_FullData">
+                <div class="form-group FieldDiv FieldDiv_EntityFieldName ">
+                  <label class="LabelForField" for="entityFieldName">عنوان فارسی:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityFieldName" name="entityFieldName"></sfn-text-box>
+                </div>
+                <div class="form-group">
+                  <label class="LabelForField" for="entityFieldEnName">عنوان انگلیسی:</label>
+                  <sfn-text-box ngDefaultControl [(ngModel)]="mainModel.entityFieldEnName"></sfn-text-box>
+                </div>
+                <div class="form-group" style="position: relative;">
+                  <label class="LabelForField" for="txtElementTypeInfoName">  نوع نمایش:</label>
+                  <info-select ngDefaultControl [filterModel]="{infoTypeEnName: 'EntityFieldViewType' ,pageSize : 100}" [(ngModelValue)]="mainModel.elementTypeInfoRecordID"></info-select>
+                </div>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="نمایش غیر فعال" [(ngModel)]="mainModel.isDisabled"></sfn-switch>
+                </div>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="الزام مقدار دهی" [(ngModel)]="mainModel.isNotNull"></sfn-switch>
+                </div>
+                <div class="form-group">
+                  <sfn-switch ngDefaultControl label="فیلد رابط" [(ngModel)]="mainModel.isRelationship"></sfn-switch>
+                </div>
+
+                <div [hidden]="!mainModel.isRelationship">
+                  <div class="form-group">
+                    <label class="LabelForField"> جدول ارتباطی:</label>
+                    <entity-select (onChanged)="onEntityChange($event)" ngDefaultControl [(ngModelValue)]="mainModel.relationshipEntityRecordID" name="relationshipEntityRecordID" alwaysFiltername="GetReocrdsForComboUseIn_CurrentEntityName"></entity-select>
+                  </div>
+                </div>
+
+                <div [hidden]="!(mainModel.elementTypeInfoRecordID == 'bbb61ce7-1133-4f8d-9905-9f287e1f1760' || mainModel.elementTypeInfoRecordID == 'a9e41f63-6e17-4f49-8103-e3ee3a0d1683' || mainModel.elementTypeInfoRecordID == '4f9bfb81-6499-4d0b-a6b9-fa9fce79b20f' || mainModel.elementTypeInfoRecordID == '83791e80-3305-4bd4-ac47-68ee75d9d257')">
+                  <div class="form-group">
+                    <label class="LabelForField">موارد لیست:</label>
+                    <sfn-text-area ngDefaultControl [(ngModel)]="mainModel.listValues"></sfn-text-area>
+                  </div>
+                </div>
+
+              </div>
+            </fieldset>
+          </div>
+        </div>
+      </div>
+      <div class="TabColumn TabColumn_1 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+        <div class="sfn_InnerTabColumn"></div>
+      </div>
+      <div class="TabColumn TabColumn_2 col-lg-4 col-md-4 col-sm-12 col-xs-12">
+
+
+
+
+      </div>
+    </nz-tab>
+
+    <!-- تب 2: اطلاعات سیستمی -->
+    <nz-tab nzTitle="اطلاعات سیستمی">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 col-sm-12">
+          <div class="form-group">
+            <label class="LabelForField" for="createByDate">تاریخ ایجاد:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.persianCreateByDate"
+                          name="createByDate">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="createByName">کاربر ایجاد کننده:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.createByName"
+                          name="createByName">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="modifyByDate">تاریخ ویرایش:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.persianModifyByDate"
+                          name="modifyByDate">
+            </sfn-text-box>
+          </div>
+
+          <div class="form-group">
+            <label class="LabelForField" for="modifyByName">کاربر ویرایش کننده:</label>
+            <sfn-text-box ngDefaultControl
+                          [disabled]="true"
+                          [(ngModel)]="mainModel.modifyByName"
+                          name="modifyByName">
+            </sfn-text-box>
+          </div>
+        </div>
+
+        <!-- ستون‌های اضافی در صورت نیاز برای آینده -->
+        <div class="col-lg-4 col-md-6 col-sm-12"></div>
+        <div class="col-lg-4 col-md-6 col-sm-12"></div>
+      </div>
+
+    </nz-tab>
+  </nz-tabs>
+
+
+</div>
+
+<div class="button-group">
+  <sfn-button btnTitle="ذخیره"
+              icon="fontawesome"
+              iconClass="fas fa-save"
+              (onClick)="save()"
+              btnType="save"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+  <sfn-button btnTitle="حذف"
+              icon="fontawesome"
+              iconClass="fas fa-trash"
+              (onClick)="onDelete()"
+              btnType="delete"
+              class="btn-small sfn-form-btn">
+  </sfn-button>
+
+
+</div>
+
+
+
+

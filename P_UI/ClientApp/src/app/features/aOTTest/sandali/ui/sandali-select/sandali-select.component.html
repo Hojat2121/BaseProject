@@ -1,0 +1,33 @@
+﻿
+<div class="sfh-selectBoxDiv">
+
+  <!-- SelectBox -->
+  <app-sfn-select-box [apiUrl]="apiUrl"
+                      [displayExpr]="displayExpr"
+                      [valueExpr]="valueExpr"
+                      [disabled]="disabled"
+                      [filterModel]="filterModel"
+                      [(ngModelValue)]="ngModelValue"
+                      (ngModelValueChange)="ngModelValueChange.emit($event)"
+                      (onselected)="onselectedInner($event)">
+  </app-sfn-select-box>
+
+
+  <!-- Toolbar -->
+  <div class="selectBoxToolbarDiv" [hidden]="disabled">
+
+    <!-- ویرایش -->
+    <i class="fas fa-pen selectBoxEditIcon base-color-hover"
+       [hidden]="ngModelValue == null"
+       (click)="edit()">
+    </i>
+
+    <!-- افزودن -->
+    <i class="fas fa-plus selectBoxPlusIcon base-color-hover"
+       (click)="add()">
+    </i>
+
+  </div>
+
+</div>
+
