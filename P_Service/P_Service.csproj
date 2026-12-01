@@ -28,9 +28,4 @@
     <ProjectReference Include="..\P_Model\P_Model.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="AOTTest\" />
-    <Folder Include="AOTTest\Pol\" />
-  </ItemGroup>
-
 </Project>
